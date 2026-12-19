@@ -25,9 +25,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
-.mg.loading [data-draw=total]{min-width:1.8em}
-.mg.loading [data-draw=lines]{min-width:2.6em}
-.mg.loading [data-draw=asof]{min-width:15em}
+.mg.loading span[data-draw=total]{min-width:1.8em}
+.mg.loading span[data-draw=lines]{min-width:2.6em}
+.mg.loading span[data-draw=asof]{min-width:15em}
 .mg.loading tbody{display:block;min-height:60vh}
 .mg .wall i{aspect-ratio:1;border-radius:4px;background:var(--todo)}
 .mg #checked{margin:8px 0 0}
@@ -260,7 +260,7 @@ async function refresh() {
   }
   try {
     const {workflow_runs: [run]} = await getJson(`https://api.github.com/repos/${own}/actions/workflows/update.yml/runs?status=success&per_page=1`);
-    show('checked', run ? `Last checked ${when(new Date(run.updated_at))}. Checks run about every hour.` : '');
+    show('checked', run ? `Last checked ${when(new Date(run.updated_at))}. Updates hourly.` : '');
   } catch (error) {
     console.error(error);
     show('checked', "Couldn't find out when this was last checked.");
