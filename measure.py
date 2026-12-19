@@ -2,8 +2,9 @@
 
 Usage: python3 measure.py <path to a simorgh checkout>
 
-A component is a folder in src/app/components with an index file and its own styling. Helper folders
-count towards the nearest component above them. Tests, stories, mocks, fixtures and the SCSS theme and
+In src/app/components, a component is a folder with an index file and its own styling, and helper
+folders count towards the nearest component above them. Other areas rarely use index files, so there
+every folder that contains styled files counts. Tests, stories, mocks, fixtures and the SCSS theme and
 example folders are ignored.
 """
 import collections
@@ -14,7 +15,15 @@ import re
 import subprocess
 import sys
 
-ROOT = 'src/app/components/'
+# The first matching area wins.
+AREAS = [
+    ('Components', ['src/app/components/']),
+    ('Legacy', ['src/app/legacy/']),
+    ('Next.js app', ['ws-nextjs-app/pages/[service]/', 'ws-nextjs-app/pages/', 'ws-nextjs-app/']),
+    ('Pages', ['src/app/pages/']),
+    ('Other', ['src/app/']),
+]
+ROOTS = ['src/app', 'ws-nextjs-app']
 PLAN = 'docs/SCSS-Modules-Migration.mdx'
 DATA = pathlib.Path(__file__).with_name('data.json')
 
@@ -25,6 +34,7 @@ USES_EMOTION = re.compile(
     r"""from\s+['"]@emotion/|import\s+['"]@emotion/|[\s{]css=[{"']|from\s+['"][^'"]*\.?styles?['"]"""
 )
 USES_SCSS = re.compile(r"""\.module\.s?css['"]""")
+EMOTION_TEMPLATE = re.compile(r'(?:\bstyled(?:\.\w+|\([^`]*?\))(?:\.attrs\([^`]*?\))?|\bcss|\bkeyframes)`[^`]*`')
 STYLE_FILE = re.compile(r'(^|[/.])styles?\.[tj]sx?$')
 
 
@@ -34,13 +44,12 @@ def git(repo, *args, stdin=None):
     ).stdout
 
 
-def read_files(repo):
-    """Returns {path relative to ROOT: contents} for the files that matter."""
+def read_files(repo, ref='HEAD'):
+    """Returns {path: contents} for the files that matter."""
     entries = []
-    for line in git(repo, 'ls-tree', '-r', 'HEAD', ROOT).decode().splitlines():
+    for line in git(repo, '-c', 'core.quotePath=false', 'ls-tree', '-r', ref, *ROOTS).decode().splitlines():
         meta, path = line.split('\t')
-        path = path[len(ROOT):]
-        if re.search(r'\.(tsx?|jsx?|scss)$', path) and not IGNORED.search('/' + path):
+        if re.search(r'\.(tsx?|jsx?|scss)$', path) and not IGNORED.search(path):
             entries.append((path, meta.split()[2]))
     out = git(repo, 'cat-file', '--batch', stdin=''.join(f'{sha}\n' for _, sha in entries).encode())
     files, position = {}, 0
@@ -52,31 +61,63 @@ def read_files(repo):
     return files
 
 
+def area_of(folder):
+    for area, prefixes in AREAS:
+        for prefix in prefixes:
+            if (folder + '/').startswith(prefix):
+                return area, folder[len(prefix):] or folder.rsplit('/', 1)[-1]
+    raise ValueError(f'{folder} is outside the areas being counted')
+
+
+def emotion_lines(path, text):
+    if STYLE_FILE.search(path):
+        return text.count('\n')
+    return sum(match.count('\n') + 1 for match in EMOTION_TEMPLATE.findall(text))
+
+
 def classify(files):
-    folders = {p.rsplit('/', 1)[0] for p in files if re.search(r'/index\.[tj]sx?$', p)}
+    """Returns {folder: {area, component, status, style_lines}} for every folder with its own styling."""
+    components = AREAS[0][1][0]
+    indexed = {p.rsplit('/', 1)[0] for p in files if re.search(r'/index\.[tj]sx?$', p)}
     found = collections.defaultdict(lambda: {'emotion': False, 'scss': False, 'lines': 0})
     for path, text in files.items():
-        folder = path.rsplit('/', 1)[0] if '/' in path else ''
-        while folder and folder not in folders and '/' in folder:
-            folder = folder.rsplit('/', 1)[0]
-        if not folder:
+        folder = path.rsplit('/', 1)[0]
+        if path.startswith(components):
+            while folder not in indexed and '/' in folder[len(components):]:
+                folder = folder.rsplit('/', 1)[0]
+        if folder + '/' == components:
             continue
         unit = found[folder]
         if path.endswith('.scss'):
             unit['scss'] = True
             continue
-        is_style_file = bool(STYLE_FILE.search(path))
-        unit['emotion'] |= is_style_file or bool(USES_EMOTION.search(text))
+        unit['emotion'] |= bool(STYLE_FILE.search(path) or USES_EMOTION.search(text))
         unit['scss'] |= bool(USES_SCSS.search(text))
-        if is_style_file:
-            unit['lines'] += text.count('\n')
+        unit['lines'] += emotion_lines(path, text)
+    result = {}
+    for folder, u in found.items():
+        if u['emotion'] or u['scss']:
+            area, name = area_of(folder)
+            result[folder] = {
+                'component': name,
+                'area': area,
+                'status': 'Partly' if u['emotion'] and u['scss'] else 'Emotion' if u['emotion'] else 'Done',
+                'style_lines': u['lines'] if u['emotion'] else 0,
+            }
+    return result
+
+
+def count(components):
+    """Totals for one week, overall and by area."""
+
+    def totals(items):
+        counts = collections.Counter(c['status'] for c in items)
+        return {'done': counts['Done'], 'partly': counts['Partly'], 'emotion': counts['Emotion'], 'total': len(items)}
+
+    items = list(components.values())
     return {
-        name: {
-            'status': 'Partly' if u['emotion'] and u['scss'] else 'Emotion' if u['emotion'] else 'Done',
-            'style_lines': u['lines'],
-        }
-        for name, u in found.items()
-        if u['emotion'] or u['scss']
+        **totals(items),
+        'areas': {area: totals([c for c in items if c['area'] == area]) for area, _ in AREAS},
     }
 
 
@@ -116,7 +157,7 @@ def main(repo):
         sys.exit(f'Only found {len(components)} components, so something is wrong. Nothing was updated.')
 
     ever_emotion = set(previous['ever_emotion']) | {
-        name for name, c in components.items() if c['status'] != 'Done'
+        path for path, c in components.items() if c['status'] != 'Done'
     }
     notes = plan_notes(git(repo, 'show', f'HEAD:{PLAN}').decode())
     plan_readable = notes is not None
@@ -125,27 +166,24 @@ def main(repo):
         notes = previous['plan_notes']
 
     rows = []
-    for name, c in components.items():
+    for path, c in components.items():
         done = c['status'] == 'Done'
+        in_plan = c['area'] == 'Components' and not done
         rows.append({
-            'component': name,
+            'path': path,
             **c,
-            'plan_note': '' if done else note_for(name, notes),
-            'converted': done and name in ever_emotion,
+            'plan_note': note_for(c['component'], notes) if in_plan else '',
+            'converted': done and path in ever_emotion,
         })
     order = ['Done', 'Partly', 'Emotion']
-    rows.sort(key=lambda r: (order.index(r['status']), -r['style_lines'], r['component']))
+    rows.sort(key=lambda r: (order.index(r['status']), -r['style_lines'], r['path']))
 
-    counts = collections.Counter(r['status'] for r in rows)
     day = datetime.date.fromisoformat(date)
     entry = {
         # Weeks end on a Friday. The current week's entry is replaced until the week is over.
         'week': str(day + datetime.timedelta((4 - day.weekday()) % 7)),
         'date': date,
-        'done': counts['Done'],
-        'partly': counts['Partly'],
-        'emotion': counts['Emotion'],
-        'total': len(rows),
+        **count(components),
     }
     history = [h for h in previous['history'] if h['week'] != entry['week']] + [entry]
 

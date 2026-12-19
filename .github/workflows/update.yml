@@ -23,7 +23,8 @@ jobs:
           path: simorgh
           filter: blob:none
           sparse-checkout: |
-            src/app/components
+            src/app
+            ws-nextjs-app
             docs
           persist-credentials: false
       - run: python3 measure.py simorgh
