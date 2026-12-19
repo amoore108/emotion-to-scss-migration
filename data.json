@@ -1,0 +1,1226 @@
+{
+ "commit": "6a57f07eb31d3bd5e50ed2bcd03e4c89733cdaf7",
+ "date": "2026-12-18",
+ "plan_readable": true,
+ "components": [
+  {
+   "component": "ATIAnalytics/amp",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Account/AccountActionButtons",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Account/AccountHeader",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ActionTooltip",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "ArticleLinksBlock",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ArticleLinksBlock/Promo",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ArticleLinksBlock/PromoList",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "BulletedList",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "CallToActionLink",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "CallToActionLink/ButtonLikeWrapper",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "CallToActionLink/Chevron",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "CallToActionLink/Text",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ContinueReadingButton",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Copyright",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Curation/CurationMessageBanner",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Curation/Subhead",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ElectionBanner",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Embeds/EmbedError",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Embeds/EmbedImages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Embeds/Uploader",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "EpisodeDescriptionFormatter",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "FollowTopicButton",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Footer/Link",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Fragment",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "GooglePreferredSource/GooglePreferredSourceDivider",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "GooglePreferredSource/GooglePreferredSourceLink",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Heading",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ImageAdapter",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "InlineLink",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "InlineSpan",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "LiteSiteSummary",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "LiteSwitch",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "LiveHeaderMedia",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "LiveLabel",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "LivePagePromoExperiment",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "LivePulse",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "LiveText",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "MyNewsSpinner",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "NielsenAnalytics/Amp",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "OnDemandFooterTimestamp",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "OnDemandImage",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "OnDemandParagraph",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Paragraph",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "PodcastExternalLinks",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "PortraitVideoCarousel/PortraitVideoCarouselNavigation",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "PortraitVideoCarousel/PortraitVideoNoJs",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "ReadTime",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "SaveArticleButton",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "SaveButton",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "SkipLinkWrapper",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Spinner",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Text",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "Timestamp",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "TopicTags",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "UserZoomIntercept",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "VisuallyHiddenText",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "component": "icons/shared",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Billboard",
+   "status": "Partly",
+   "style_lines": 179,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Account/AccountSignInModal",
+   "status": "Partly",
+   "style_lines": 164,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "PromotionalBanner",
+   "status": "Partly",
+   "style_lines": 141,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "PortraitVideoCarousel/PortraitVideoPromo",
+   "status": "Partly",
+   "style_lines": 126,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Byline/ArticleContributor",
+   "status": "Partly",
+   "style_lines": 117,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "SocialLinks",
+   "status": "Partly",
+   "style_lines": 102,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Byline/PostContributor",
+   "status": "Partly",
+   "style_lines": 66,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MessageBanner",
+   "status": "Partly",
+   "style_lines": 61,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "PortraitVideoCarousel",
+   "status": "Partly",
+   "style_lines": 59,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "EmbedConsentBanner",
+   "status": "Partly",
+   "style_lines": 57,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "UsefulLinks",
+   "status": "Partly",
+   "style_lines": 54,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Disclaimer",
+   "status": "Partly",
+   "style_lines": 47,
+   "plan_note": "Blocked: renders GridItemLarge from legacy/components/Grid",
+   "converted": false
+  },
+  {
+   "component": "Caption",
+   "status": "Partly",
+   "style_lines": 33,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "RelatedContentSection/RelatedContentItem",
+   "status": "Partly",
+   "style_lines": 18,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "FrostedGlassPromo",
+   "status": "Partly",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "icons",
+   "status": "Partly",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Curation/HierarchicalGrid",
+   "status": "Emotion",
+   "style_lines": 383,
+   "plan_note": "Deferred: largest components",
+   "converted": false
+  },
+  {
+   "component": "Navigation",
+   "status": "Emotion",
+   "style_lines": 288,
+   "plan_note": "Deferred: largest components",
+   "converted": false
+  },
+  {
+   "component": "MostRead/Canonical/Rank",
+   "status": "Emotion",
+   "style_lines": 253,
+   "plan_note": "Deferred: largest components",
+   "converted": false
+  },
+  {
+   "component": "CollapsibleNavigation",
+   "status": "Emotion",
+   "style_lines": 229,
+   "plan_note": "Deferred: largest components",
+   "converted": false
+  },
+  {
+   "component": "TopicDiscovery",
+   "status": "Emotion",
+   "style_lines": 189,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Curation/CurationGrid",
+   "status": "Emotion",
+   "style_lines": 180,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MaskedImage",
+   "status": "Emotion",
+   "style_lines": 180,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "PortraitVideoModal",
+   "status": "Emotion",
+   "style_lines": 176,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader",
+   "status": "Emotion",
+   "style_lines": 175,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "TopicDiscovery/ScrollableTabs",
+   "status": "Emotion",
+   "style_lines": 165,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Billboard/BillboardCurationGrid",
+   "status": "Emotion",
+   "style_lines": 162,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Ad",
+   "status": "Emotion",
+   "style_lines": 140,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Footer/List",
+   "status": "Emotion",
+   "style_lines": 133,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Curation/HighImpactPromo",
+   "status": "Emotion",
+   "style_lines": 118,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Pagination",
+   "status": "Emotion",
+   "style_lines": 109,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MostRead/Canonical/Item",
+   "status": "Emotion",
+   "style_lines": 103,
+   "plan_note": "Blocked: renders Grid from legacy/components/Grid",
+   "converted": false
+  },
+  {
+   "component": "Curation/CurationPromo",
+   "status": "Emotion",
+   "style_lines": 95,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Recommendations/RecommendationsItem",
+   "status": "Emotion",
+   "style_lines": 84,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "TopBarOJs/PromoList",
+   "status": "Emotion",
+   "style_lines": 79,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "TopBarOJs",
+   "status": "Emotion",
+   "style_lines": 76,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Header/ScriptLink",
+   "status": "Emotion",
+   "style_lines": 74,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader/Placeholder/PlayButton",
+   "status": "Emotion",
+   "style_lines": 68,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "RelatedContentSection",
+   "status": "Emotion",
+   "style_lines": 68,
+   "plan_note": "Blocked: imports a legacy Emotion styles file directly (OptimoPromos/PromoItem/index.styles)",
+   "converted": false
+  },
+  {
+   "component": "Footer",
+   "status": "Emotion",
+   "style_lines": 66,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Image",
+   "status": "Emotion",
+   "style_lines": 65,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader/Placeholder/Guidance",
+   "status": "Emotion",
+   "style_lines": 60,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader/Placeholder",
+   "status": "Emotion",
+   "style_lines": 58,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "TopBarOJs/Promo",
+   "status": "Emotion",
+   "style_lines": 50,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader/Message",
+   "status": "Emotion",
+   "style_lines": 44,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "AmpIframe",
+   "status": "Emotion",
+   "style_lines": 39,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Ad/Amp",
+   "status": "Emotion",
+   "style_lines": 38,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Embeds/EmbedHtml",
+   "status": "Emotion",
+   "style_lines": 37,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Recommendations",
+   "status": "Emotion",
+   "style_lines": 34,
+   "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+   "converted": false
+  },
+  {
+   "component": "MostRead/Canonical/List",
+   "status": "Emotion",
+   "style_lines": 33,
+   "plan_note": "Blocked: renders psammead-grid",
+   "converted": false
+  },
+  {
+   "component": "Byline",
+   "status": "Emotion",
+   "style_lines": 28,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MediaLoader/Amp",
+   "status": "Emotion",
+   "style_lines": 26,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Curation",
+   "status": "Emotion",
+   "style_lines": 24,
+   "plan_note": "Deferred: Components with heavy legacy coupling",
+   "converted": false
+  },
+  {
+   "component": "Embeds/FlourishEmbed",
+   "status": "Emotion",
+   "style_lines": 22,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "DecoratedInlineLink",
+   "status": "Emotion",
+   "style_lines": 18,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "RelatedTopics",
+   "status": "Emotion",
+   "style_lines": 17,
+   "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+   "converted": false
+  },
+  {
+   "component": "PageLayoutWrapper",
+   "status": "Emotion",
+   "style_lines": 16,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Embeds/ClientSideRiddleEmbed",
+   "status": "Emotion",
+   "style_lines": 15,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Ad/MPU",
+   "status": "Emotion",
+   "style_lines": 13,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "MostRead/Amp",
+   "status": "Emotion",
+   "style_lines": 13,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Account/AccountPromotionalBanner",
+   "status": "Emotion",
+   "style_lines": 12,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "ImageWithCaption",
+   "status": "Emotion",
+   "style_lines": 12,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "MostRead/Label",
+   "status": "Emotion",
+   "style_lines": 12,
+   "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+   "converted": false
+  },
+  {
+   "component": "Embeds/AmpIframeEmbed",
+   "status": "Emotion",
+   "style_lines": 11,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "Ad/Canonical",
+   "status": "Emotion",
+   "style_lines": 10,
+   "plan_note": "Deferred: AMP and Lite components",
+   "converted": false
+  },
+  {
+   "component": "DecoratedInline",
+   "status": "Emotion",
+   "style_lines": 9,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "GlobalStyles",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "LocationBasedTopicOJ",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "Metadata",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "component": "ThemeProvider",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  }
+ ],
+ "history": [
+  {
+   "week": "2026-07-03",
+   "date": "2026-07-03",
+   "done": 0,
+   "partly": 0,
+   "emotion": 105,
+   "total": 105
+  },
+  {
+   "week": "2026-07-10",
+   "date": "2026-07-10",
+   "done": 4,
+   "partly": 0,
+   "emotion": 101,
+   "total": 105
+  },
+  {
+   "week": "2026-07-17",
+   "date": "2026-07-17",
+   "done": 4,
+   "partly": 0,
+   "emotion": 101,
+   "total": 105
+  },
+  {
+   "week": "2026-07-24",
+   "date": "2026-07-24",
+   "done": 4,
+   "partly": 0,
+   "emotion": 101,
+   "total": 105
+  },
+  {
+   "week": "2026-07-31",
+   "date": "2026-07-31",
+   "done": 4,
+   "partly": 0,
+   "emotion": 101,
+   "total": 105
+  },
+  {
+   "week": "2026-08-07",
+   "date": "2026-08-07",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-08-14",
+   "date": "2026-08-14",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-08-21",
+   "date": "2026-08-21",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-08-28",
+   "date": "2026-08-28",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-09-04",
+   "date": "2026-09-04",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-09-11",
+   "date": "2026-09-11",
+   "done": 5,
+   "partly": 0,
+   "emotion": 101,
+   "total": 106
+  },
+  {
+   "week": "2026-09-18",
+   "date": "2026-09-18",
+   "done": 6,
+   "partly": 0,
+   "emotion": 101,
+   "total": 107
+  },
+  {
+   "week": "2026-09-25",
+   "date": "2026-09-25",
+   "done": 14,
+   "partly": 0,
+   "emotion": 97,
+   "total": 111
+  },
+  {
+   "week": "2026-10-02",
+   "date": "2026-10-02",
+   "done": 14,
+   "partly": 0,
+   "emotion": 97,
+   "total": 111
+  },
+  {
+   "week": "2026-10-09",
+   "date": "2026-10-09",
+   "done": 15,
+   "partly": 0,
+   "emotion": 97,
+   "total": 112
+  },
+  {
+   "week": "2026-10-16",
+   "date": "2026-10-16",
+   "done": 16,
+   "partly": 0,
+   "emotion": 96,
+   "total": 112
+  },
+  {
+   "week": "2026-10-23",
+   "date": "2026-10-23",
+   "done": 18,
+   "partly": 0,
+   "emotion": 94,
+   "total": 112
+  },
+  {
+   "week": "2026-10-30",
+   "date": "2026-10-30",
+   "done": 20,
+   "partly": 1,
+   "emotion": 92,
+   "total": 113
+  },
+  {
+   "week": "2026-11-06",
+   "date": "2026-11-06",
+   "done": 20,
+   "partly": 1,
+   "emotion": 91,
+   "total": 112
+  },
+  {
+   "week": "2026-11-13",
+   "date": "2026-11-13",
+   "done": 31,
+   "partly": 6,
+   "emotion": 78,
+   "total": 115
+  },
+  {
+   "week": "2026-11-20",
+   "date": "2026-11-20",
+   "done": 32,
+   "partly": 6,
+   "emotion": 78,
+   "total": 116
+  },
+  {
+   "week": "2026-11-27",
+   "date": "2026-11-27",
+   "done": 38,
+   "partly": 6,
+   "emotion": 73,
+   "total": 117
+  },
+  {
+   "week": "2026-12-04",
+   "date": "2026-12-04",
+   "done": 40,
+   "partly": 6,
+   "emotion": 73,
+   "total": 119
+  },
+  {
+   "week": "2026-12-11",
+   "date": "2026-12-11",
+   "done": 46,
+   "partly": 15,
+   "emotion": 61,
+   "total": 122
+  },
+  {
+   "week": "2026-12-18",
+   "date": "2026-12-18",
+   "done": 57,
+   "partly": 16,
+   "emotion": 54,
+   "total": 127
+  }
+ ],
+ "plan_notes": {
+  "Disclaimer": "Blocked: renders GridItemLarge from legacy/components/Grid",
+  "MostRead/Canonical/Item": "Blocked: renders Grid from legacy/components/Grid",
+  "MostRead/Canonical/List": "Blocked: renders psammead-grid",
+  "MostRead/Label": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+  "RelatedTopics": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+  "Recommendations": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
+  "RelatedContentSection": "Blocked: imports a legacy Emotion styles file directly (OptimoPromos/PromoItem/index.styles)",
+  "Ad/*": "Deferred: AMP and Lite components",
+  "MostRead/Amp": "Deferred: AMP and Lite components",
+  "AmpIframe": "Deferred: AMP and Lite components",
+  "Embeds/AmpIframeEmbed": "Deferred: AMP and Lite components",
+  "MediaLoader/Amp": "Deferred: AMP and Lite components",
+  "Curation/HierarchicalGrid": "Deferred: largest components",
+  "MostRead/Canonical/Rank": "Deferred: largest components",
+  "Navigation": "Deferred: largest components",
+  "CollapsibleNavigation": "Deferred: largest components",
+  "MostRead": "Deferred: Components with heavy legacy coupling",
+  "Curation": "Deferred: Components with heavy legacy coupling"
+ },
+ "ever_emotion": [
+  "Account/AccountActionButtons",
+  "Account/AccountHeader",
+  "Account/AccountPromotionalBanner",
+  "Account/AccountSignInModal",
+  "Ad",
+  "Ad/Amp",
+  "Ad/Canonical",
+  "Ad/MPU",
+  "AmpIframe",
+  "ArticleLinksBlock",
+  "ArticleLinksBlock/Promo",
+  "ArticleLinksBlock/PromoList",
+  "Billboard",
+  "Billboard/BillboardCurationGrid",
+  "BulletedList",
+  "Byline",
+  "Byline/ArticleContributor",
+  "Byline/PostContributor",
+  "CallToActionLink",
+  "CallToActionLink/ButtonLikeWrapper",
+  "CallToActionLink/Chevron",
+  "CallToActionLink/Text",
+  "Caption",
+  "CollapsibleNavigation",
+  "ContinueReadingButton",
+  "Copyright",
+  "Curation",
+  "Curation/CurationGrid",
+  "Curation/CurationMessageBanner",
+  "Curation/CurationPromo",
+  "Curation/HierarchicalGrid",
+  "Curation/HighImpactPromo",
+  "Curation/Subhead",
+  "DecoratedInline",
+  "DecoratedInlineLink",
+  "Disclaimer",
+  "EmbedConsentBanner",
+  "Embeds/AmpIframeEmbed",
+  "Embeds/ClientSideRiddleEmbed",
+  "Embeds/EmbedError",
+  "Embeds/EmbedHtml",
+  "Embeds/EmbedImages",
+  "Embeds/FlourishEmbed",
+  "Embeds/Uploader",
+  "Footer",
+  "Footer/Link",
+  "Footer/List",
+  "Fragment",
+  "FrostedGlassPromo",
+  "GlobalStyles",
+  "Header/ScriptLink",
+  "Heading",
+  "Image",
+  "ImageWithCaption",
+  "InlineLink",
+  "LiteSiteSummary",
+  "LiveHeaderMedia",
+  "LiveLabel",
+  "LivePulse",
+  "LiveText",
+  "LocationBasedTopicOJ",
+  "MaskedImage",
+  "MediaLoader",
+  "MediaLoader/Amp",
+  "MediaLoader/Message",
+  "MediaLoader/Placeholder",
+  "MediaLoader/Placeholder/Guidance",
+  "MediaLoader/Placeholder/PlayButton",
+  "MessageBanner",
+  "Metadata",
+  "MostRead/Amp",
+  "MostRead/Canonical/Item",
+  "MostRead/Canonical/List",
+  "MostRead/Canonical/Rank",
+  "MostRead/Label",
+  "Navigation",
+  "PageLayoutWrapper",
+  "Pagination",
+  "Paragraph",
+  "PortraitVideoCarousel",
+  "PortraitVideoCarousel/PortraitVideoCarouselNavigation",
+  "PortraitVideoCarousel/PortraitVideoNoJs",
+  "PortraitVideoCarousel/PortraitVideoPromo",
+  "PortraitVideoModal",
+  "PromotionalBanner",
+  "ReadTime",
+  "Recommendations",
+  "Recommendations/RecommendationsItem",
+  "RelatedContentSection",
+  "RelatedContentSection/RelatedContentItem",
+  "RelatedTopics",
+  "SaveArticleButton",
+  "SaveButton",
+  "SocialLinks",
+  "Spinner",
+  "Text",
+  "ThemeProvider",
+  "TopBarOJs",
+  "TopBarOJs/Promo",
+  "TopBarOJs/PromoList",
+  "TopicDiscovery",
+  "TopicDiscovery/ScrollableTabs",
+  "TopicTags",
+  "UsefulLinks",
+  "VisuallyHiddenText",
+  "icons"
+ ]
+}
