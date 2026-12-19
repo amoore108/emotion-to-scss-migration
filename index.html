@@ -26,6 +26,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 130px;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
 .mg h3{font-size:16px;line-height:1.4;font-weight:500;margin:0}
 .mg .areas .sub{font-size:14px}
+.mg .areas code{display:block}
 .mg .split{display:flex;gap:2px;height:16px}
 .mg .split i{display:block;border-radius:3px;min-width:3px}
 .mg .score{text-align:end;font-variant-numeric:tabular-nums}
@@ -37,6 +38,8 @@ body{margin:0;background:var(--color-bg)}
 .mg .hint{font-size:14px;margin-bottom:10px}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
 .mg.loading span[data-draw=total]{min-width:1.8em}
+.mg.loading h1 span[data-draw=done]{min-width:1.1em}
+.mg.loading h1 span[data-draw=total]{min-width:1.65em}
 .mg.loading span[data-draw=lines]{min-width:2.6em}
 .mg.loading span[data-draw=asof]{min-width:15em}
 .mg.loading tbody{display:block;min-height:60vh}
@@ -62,12 +65,12 @@ body{margin:0;background:var(--color-bg)}
 .mg th{text-align:start;font-weight:500;font-size:13px;color:var(--color-fg-muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line)}
 .mg td{padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);line-height:1.35;overflow-wrap:anywhere;vertical-align:top}
 .mg .c1{width:38%}.mg .c2{width:13%}.mg .c3{width:25%}
-.mg td.n{font-variant-numeric:tabular-nums;background:linear-gradient(var(--partly),var(--partly)) 44px 50%/calc((100% - 60px)*var(--w,0)) 10px no-repeat}
+.mg td.n{font-variant-numeric:tabular-nums;background:linear-gradient(var(--partly),var(--partly)) 44px 14px/calc((100% - 60px)*var(--w,0)) 10px no-repeat}
 .mg td.m{color:var(--color-fg-muted)}
 .mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
 .mg summary{cursor:pointer;font-weight:500}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
-@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) auto}.mg .areas .split{grid-row:2;grid-column:1/-1}.mg table{font-size:13px}.mg .c1{width:36%}.mg .c2{width:17%}.mg .c3{width:18%}.mg td.n{background:none}}
+@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) 125px}.mg .areas .split{grid-row:2;grid-column:1/-1}.mg table{font-size:13px}.mg .c1{width:36%}.mg .c2{width:17%}.mg .c3{width:18%}.mg td.n{background:none}}
 </style>
 </head>
 <body>
