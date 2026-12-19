@@ -50,7 +50,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall a{aspect-ratio:1;border-radius:4px;display:block}
 .mg .wall a.on,.mg .wall a:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
-.mg .menu{position:fixed;inset:auto;margin:0;width:250px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
+.mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
 .mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
 .mg .menu p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
 .mg .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--color-fg);text-decoration:none}
@@ -92,7 +92,7 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partly migrated</span></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
-    <p class="sub hint">Select a square to open its code on <code>latest</code>, or to migrate it with GitHub Copilot if it's ready.</p>
+    <p class="sub hint">Select a square to open its code on <code>latest</code>. Some can also be migrated with GitHub Copilot.</p>
     <div class="box" data-draw="wall"></div>
     <script>
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
@@ -205,10 +205,14 @@ function line(cls, text) {
 }
 const repo = 'https://github.com/bbc/simorgh/tree/latest/';
 let closeOnScroll;
-const canMigrate = (c) => c.area === 'Components' && c.status !== 'Done' && !c.plan_note.startsWith('Blocked');
+const canMigrate = (c) => c.status === 'Partly' || (c.area === 'Components' && c.status === 'Emotion' && !c.plan_note.startsWith('Blocked'));
 function copilotLink(c) {
-  const start = c.status === 'Partly' ? 'Finish migrating' : 'Migrate';
-  const prompt = `${start} \`${c.path}\` from Emotion to SCSS Modules using the \`migrate-component-to-scss-modules\` skill. Stop and report if its triage step says the component is blocked.`;
+  const start = c.status === 'Partly' ? 'Complete the migration of' : 'Migrate';
+  const guidance = {
+    Components: 'using the `migrate-component-to-scss-modules` skill. Stop and report if its triage step says the component is blocked.',
+    Legacy: 'This is legacy code, so plan it with the `modernise-legacy-component` skill and check with me before moving any files.',
+  }[c.area] ?? 'Follow `.github/instructions/styling-standards.instructions.md` and the SCSS already in the folder. The `migrate-component-to-scss-modules` skill doesn\'t cover this folder, so only use it as a reference for mapping tokens.';
+  const prompt = `${start} \`${c.path}\` from Emotion to SCSS Modules${c.area === 'Components' ? ' ' : '. '}${guidance}`;
   const session = Object.entries({repo: 'bbc/simorgh', branch: 'latest', mode: 'interactive', prompt})
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
   return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);
@@ -217,7 +221,7 @@ function openMenu(menu, square) {
   const c = square.__c, title = document.createElement('p'), name = document.createElement('b');
   name.textContent = c.component;
   title.append(name, c.plan_note || label[c.status]);
-  const links = [['Migrate with Copilot', copilotLink(c)], ['View code', square.href]].map(([text, href]) => {
+  const links = [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)], ['View code', square.href]].map(([text, href]) => {
     const a = document.createElement('a');
     a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
     a.onclick = () => menu.hidePopover();
@@ -267,9 +271,12 @@ draw('wall', (el) => {
     if (!e.target.__c || modified || !canMigrate(e.target.__c)) return;
     e.preventDefault();
     off();
+    openedAt = scrollY;
     openMenu(menu, e.target);
   };
-  const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  // A tap can land while the page is still finishing a scroll, so ignore small movements.
+  let openedAt = 0;
+  const closeMenu = () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); };
   closeOnScroll?.abort();
   closeOnScroll = new AbortController();
   addEventListener('scroll', closeMenu, {passive: true, signal: closeOnScroll.signal});
