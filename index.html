@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Emotion to SCSS migration</title>
+<link rel="preload" as="fetch" crossorigin href="https://raw.githubusercontent.com/amoore108/emotion-to-scss-migration/main/data.json">
+<link rel="preload" as="script" crossorigin="anonymous" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" href="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js">
 <style>
 :root{--accent:#4a8ae6;color-scheme:light dark;--color-bg:light-dark(#fff,#0b0b0b);--color-fg:light-dark(#141413,#f5f5f3);--color-fg-muted:light-dark(#5f5e5a,#a3a29d);--color-border-line:light-dark(#dddcd7,#30302e);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:var(--color-border-line);--cds-surface-popover:light-dark(#fff,#1c1c1b);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0/.18);--font-anthropic-sans:system-ui,sans-serif}
 body{margin:0;background:var(--color-bg)}
@@ -22,6 +24,12 @@ body{margin:0;background:var(--color-bg)}
 .mg .i-Done{background:var(--done)}.mg .i-Partly{background:var(--partly)}.mg .i-Emotion{background:var(--todo)}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px}
+.mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
+.mg.loading [data-draw=total]{min-width:1.8em}
+.mg.loading [data-draw=lines]{min-width:2.6em}
+.mg.loading [data-draw=asof]{min-width:15em}
+.mg.loading tbody{display:block;min-height:60vh}
+.mg .wall i{aspect-ratio:1;border-radius:4px;background:var(--todo)}
 .mg #checked{margin:8px 0 0}
 .mg .problem{margin-top:12px;padding:10px 14px;border:1px solid var(--color-border-line);border-radius:8px}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
@@ -52,10 +60,11 @@ body{margin:0;background:var(--color-bg)}
 </head>
 <body>
 <div class="mg">
+<script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components are fully on SCSS</h1>
     <p class="sub">That's <span data-draw="pct">—</span>% of styled components in <code>src/app/components</code>, up from <span data-draw="before">—</span> components four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
-    <p class="sub hint" id="checked" aria-live="polite" hidden></p>
+    <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
       <div class="key"><b data-draw="done">—</b><span><i class="i-Done"></i>Fully on SCSS</span></div>
@@ -64,6 +73,10 @@ body{margin:0;background:var(--color-bg)}
     </div>
     <p class="sub hint">Select a square to open the component's code on <code>latest</code>.</p>
     <div class="box" data-draw="wall"></div>
+    <script>
+      // Roughly one placeholder per component, so the page doesn't jump when the real squares arrive.
+      document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(127)}</div>`;
+    </script>
   </section>
 
   <section id="trend">
@@ -237,11 +250,12 @@ async function refresh() {
     const latest = await getJson(`https://raw.githubusercontent.com/${own}/main/data.json`);
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
     if (latest.commit !== data?.commit) {
-      data = latest;
-      Object.keys(drawings).forEach(redraw);
+      render(latest);
+      remember(latest);
     }
   } catch (error) {
     console.error(error);
+    page.classList.remove('loading');
     show('problem', data ? "Couldn't check for newer numbers." : "Couldn't load the numbers from GitHub. Try again in a few minutes.");
   }
   try {
@@ -253,6 +267,31 @@ async function refresh() {
   }
 }
 const when = (date) => date.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const page = document.querySelector('.mg');
+function render(next) {
+  data = next;
+  page.classList.remove('loading');
+  Object.keys(drawings).forEach(redraw);
+}
+// Change the key if the shape of data.json changes, so old copies aren't used.
+const savedKey = 'migration-data-1';
+function remember(next) {
+  try {
+    localStorage.setItem(savedKey, JSON.stringify(next));
+  } catch (error) {
+    console.warn("Couldn't save the numbers for the next visit.", error);
+  }
+}
+function recall() {
+  try {
+    return JSON.parse(localStorage.getItem(savedKey));
+  } catch (error) {
+    console.warn("Couldn't read the numbers from the last visit.", error);
+    return null;
+  }
+}
+const saved = recall();
+if (saved) render(saved);
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
