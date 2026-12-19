@@ -22,6 +22,17 @@ body{margin:0;background:var(--color-bg)}
 .mg .key span{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:15px;line-height:1.3}
 .mg .key i,.mg .tip i{flex:none;width:11px;height:11px;border-radius:3px;display:inline-block}
 .mg .i-Done{background:var(--done)}.mg .i-Partly{background:var(--partly)}.mg .i-Emotion{background:var(--todo)}
+.mg .areas{list-style:none;margin:12px 0 0;padding:0}
+.mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 130px;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
+.mg h3{font-size:16px;line-height:1.4;font-weight:500;margin:0}
+.mg .areas .sub{font-size:14px}
+.mg .split{display:flex;gap:2px;height:16px}
+.mg .split i{display:block;border-radius:3px;min-width:3px}
+.mg .score{text-align:end;font-variant-numeric:tabular-nums}
+.mg .score b{font-weight:500}
+.mg.loading .split{background:var(--todo);border-radius:3px}
+.mg.loading .areas b[data-draw]{min-width:7em}
+.mg td small{display:block;font-size:13px;color:var(--color-fg-muted)}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
@@ -43,9 +54,10 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart text{font-size:13px;font-family:var(--font-anthropic-sans);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
 .mg .chart .lab{fill:var(--color-fg)}
 .mg .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.mg .tabs select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
 .mg .tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg);cursor:pointer}
 .mg .tabs button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
-.mg .tabs button:focus-visible{outline:2px solid var(--done);outline-offset:2px}
+.mg .tabs :is(button,select):focus-visible{outline:2px solid var(--done);outline-offset:2px}
 .mg table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
 .mg th{text-align:start;font-weight:500;font-size:13px;color:var(--color-fg-muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line)}
 .mg td{padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);line-height:1.35;overflow-wrap:anywhere;vertical-align:top}
@@ -55,15 +67,15 @@ body{margin:0;background:var(--color-bg)}
 .mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
 .mg summary{cursor:pointer;font-weight:500}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
-@media(max-width:620px){.mg table{font-size:13px}.mg .c1{width:36%}.mg .c2{width:17%}.mg .c3{width:18%}.mg td.n{background:none}}
+@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) auto}.mg .areas .split{grid-row:2;grid-column:1/-1}.mg table{font-size:13px}.mg .c1{width:36%}.mg .c2{width:17%}.mg .c3{width:18%}.mg td.n{background:none}}
 </style>
 </head>
 <body>
 <div class="mg">
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
-    <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components are fully on SCSS</h1>
-    <p class="sub">That's <span data-draw="pct">—</span>% of styled components in <code>src/app/components</code>, up from <span data-draw="before">—</span> components four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
+    <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components and pages are fully on SCSS</h1>
+    <p class="sub">That's <span data-draw="pct">—</span>% of everything with its own styling in simorgh, up from <span data-draw="before">—</span> four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
     <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
@@ -71,40 +83,81 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partly migrated</span></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
-    <p class="sub hint">Select a square to open the component's code on <code>latest</code>.</p>
+    <p class="sub hint">Select a square to open its code on <code>latest</code>.</p>
     <div class="box" data-draw="wall"></div>
     <script>
-      // Roughly one placeholder per component, so the page doesn't jump when the real squares arrive.
-      document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(127)}</div>`;
+      // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
+      document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(234)}</div>`;
     </script>
+  </section>
+
+  <section id="areas">
+    <h2 id="areas-title">By area</h2>
+    <p class="sub">Each bar shows how much of that area is done, partly migrated and still on Emotion.</p>
+    <ul class="areas">
+      <li>
+        <div><h3>Components</h3><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
+        <div class="split" data-draw="split" data-area="Components"></div>
+        <p class="score"><b data-draw="score" data-area="Components">—</b></p>
+      </li>
+      <li>
+        <div><h3>Legacy</h3><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
+        <div class="split" data-draw="split" data-area="Legacy"></div>
+        <p class="score"><b data-draw="score" data-area="Legacy">—</b></p>
+      </li>
+      <li>
+        <div><h3>Next.js app</h3><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
+        <div class="split" data-draw="split" data-area="Next.js app"></div>
+        <p class="score"><b data-draw="score" data-area="Next.js app">—</b></p>
+      </li>
+      <li>
+        <div><h3>Pages</h3><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
+        <div class="split" data-draw="split" data-area="Pages"></div>
+        <p class="score"><b data-draw="score" data-area="Pages">—</b></p>
+      </li>
+      <li>
+        <div><h3>Other</h3><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
+        <div class="split" data-draw="split" data-area="Other"></div>
+        <p class="score"><b data-draw="score" data-area="Other">—</b></p>
+      </li>
+    </ul>
   </section>
 
   <section id="trend">
     <h2 id="trend-title">Progress by week</h2>
-    <p class="sub">Number of components. The total grows as new ones are added.</p>
+    <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
     <div class="box chart" data-draw="trend"></div>
   </section>
 
   <section id="list">
-    <h2 id="list-title">Component list</h2>
-    <p class="sub">Largest first, by lines in Emotion style files. <span data-draw="lines">—</span> lines are left in total.</p>
-    <div class="tabs" role="group" aria-label="Show components">
+    <h2 id="list-title">Full list</h2>
+    <p class="sub">Largest first, by lines of Emotion styling. <span data-draw="lines">—</span> lines are left in total.</p>
+    <div class="tabs" role="group" aria-label="Filter the list">
+      <select id="area" aria-label="Area">
+        <option value="">All areas</option>
+        <option>Components</option>
+        <option>Legacy</option>
+        <option>Next.js app</option>
+        <option>Pages</option>
+        <option>Other</option>
+      </select>
       <button type="button" data-show="left" aria-pressed="true">To do</button>
       <button type="button" data-show="partly" aria-pressed="false">Partly migrated</button>
       <button type="button" data-show="blocked" aria-pressed="false">Blocked</button>
       <button type="button" data-show="done" aria-pressed="false">Done</button>
     </div>
     <table id="component-table">
-      <thead><tr><th class="c1">Component</th><th class="c2">Status</th><th class="c3">Style lines</th><th>Note from the plan</th></tr></thead>
+      <thead><tr><th class="c1">Name</th><th class="c2">Status</th><th class="c3">Style lines</th><th>Note from the plan</th></tr></thead>
       <tbody data-draw="rows"></tbody>
     </table>
   </section>
 
   <details id="method">
-    <summary>How components are counted</summary>
-    <p>A component is a folder with an index file that has its own styling, so sub-components count separately. It's done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the definition of done in the migration plan. It's partly migrated when it uses both approaches.</p>
-    <p>Done includes <span data-draw="converted">—</span> components converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved into this folder, with SCSS. Tests, stories and the SCSS theme and example folders are ignored. Legacy code and page-level styles are out of scope in the plan.</p>
-    <p>A zero in the style lines column means Emotion is only used inside the component file. Blocked and deferred notes are copied from <code>docs/SCSS-Modules-Migration.mdx</code>.</p>
+    <summary>How this is counted</summary>
+    <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
+    <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
+    <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, Storybook's own code and the SCSS theme and example folders are ignored.</p>
+    <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. A zero means Emotion is only used in some other way. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
   </details>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
@@ -141,19 +194,19 @@ function line(cls, text) {
   const d = document.createElement('div'), i = document.createElement('i'), s = document.createElement('span');
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
-const repo = 'https://github.com/bbc/simorgh/tree/latest/src/app/components/';
+const repo = 'https://github.com/bbc/simorgh/tree/latest/';
 draw('wall', (el) => {
   el.replaceChildren();
   const wall = document.createElement('div'), tip = document.createElement('div');
   wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
   wall.setAttribute('role', 'group');
-  wall.setAttribute('aria-label', 'Components, linked to their code on latest');
+  wall.setAttribute('aria-label', 'Components and pages, linked to their code on latest');
   for (const c of data.components) {
     const a = document.createElement('a');
     a.className = 'i-' + c.status;
-    a.href = repo + c.component.split('/').map(encodeURIComponent).join('/');
+    a.href = repo + c.path.split('/').map(encodeURIComponent).join('/');
     a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', `${c.component}, ${label[c.status]}`);
+    a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}`);
     a.__c = c; wall.append(a);
   }
   let on;
@@ -164,13 +217,29 @@ draw('wall', (el) => {
     if (t === on) return;
     off(); on = t; t.classList.add('on');
     const b = document.createElement('b'); b.textContent = t.__c.component;
-    tip.replaceChildren(b, line('i-' + t.__c.status, label[t.__c.status]));
+    const area = document.createElement('div'); area.textContent = t.__c.area;
+    tip.replaceChildren(b, area, line('i-' + t.__c.status, label[t.__c.status]));
     if (t.__c.plan_note) { const n = document.createElement('div'); n.textContent = t.__c.plan_note; tip.append(n); }
     place(tip, el, t.offsetLeft + t.offsetWidth / 2, t.offsetTop);
   };
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
   el.append(wall, tip);
+});
+const areaTotals = (el) => data.history[data.history.length - 1].areas[el.dataset.area];
+draw('split', (el) => {
+  const a = areaTotals(el);
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `${a.done} done, ${a.partly} partly migrated, ${a.emotion} still on Emotion`);
+  el.replaceChildren(...[['done', 'Done'], ['partly', 'Partly'], ['emotion', 'Emotion']].filter(([key]) => a[key]).map(([key, status]) => {
+    const i = document.createElement('i');
+    i.className = 'i-' + status; i.style.flex = `${a[key]} 0 0`; i.title = `${a[key]} ${label[status].toLowerCase().replace('scss', 'SCSS').replace('emotion', 'Emotion')}`;
+    return i;
+  }));
+});
+draw('score', (el) => {
+  const a = areaTotals(el);
+  el.textContent = `${a.done} of ${a.total} (${a.total ? Math.round(100 * a.done / a.total) : 0}%)`;
 });
 draw('trend', (el) => {
   el.replaceChildren();
@@ -180,7 +249,7 @@ draw('trend', (el) => {
   const x = d3.scaleUtc(d3.extent(weeks, (d) => day(d.date)), [m.l, W - m.r]);
   const y = d3.scaleLinear([0, d3.max(weeks, (d) => d.total)], [H - m.b, m.t]).nice(4);
   const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
-    .attr('aria-label', `Weekly components by status. The latest week has ${last.done} on SCSS, ${last.partly} partly migrated and ${last.emotion} on Emotion.`);
+    .attr('aria-label', `Weekly totals by status. The latest week has ${last.done} on SCSS, ${last.partly} partly migrated and ${last.emotion} on Emotion.`);
   for (const t of y.ticks(4)) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t);
@@ -212,17 +281,20 @@ draw('trend', (el) => {
   svg.on('pointermove', move).on('pointerdown', move).on('pointerleave', off);
 });
 let showing = 'left';
+const areaFilter = document.getElementById('area');
+areaFilter.addEventListener('change', () => { if (data) redraw('rows'); });
 const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.append(td); body.replaceChildren(tr); };
-  const rows = data.components.filter(keep[showing]).sort((a, b) => b.style_lines - a.style_lines || d3.ascending(a.component, b.component));
-  if (!rows.length) return full('No components in this group.');
+  const rows = data.components.filter((c) => keep[showing](c) && (!areaFilter.value || c.area === areaFilter.value)).sort((a, b) => b.style_lines - a.style_lines || d3.ascending(a.component, b.component));
+  if (!rows.length) return full('Nothing matches these filters.');
   const max = d3.max(data.components, (c) => c.style_lines) || 1;
   body.replaceChildren(...rows.map((c) => {
     const tr = document.createElement('tr');
     for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['plan_note', 'm']]) {
       const td = document.createElement('td');
       td.className = cls; td.textContent = c[f];
+      if (f === 'component' && c.area !== 'Components') { const s = document.createElement('small'); s.textContent = c.area; td.append(s); }
       if (f === 'style_lines') td.style.setProperty('--w', c.style_lines / max);
       tr.append(td);
     }
@@ -274,7 +346,7 @@ function render(next) {
   Object.keys(drawings).forEach(redraw);
 }
 // Change the key if the shape of data.json changes, so old copies aren't used.
-const savedKey = 'migration-data-1';
+const savedKey = 'migration-data-2';
 function remember(next) {
   try {
     localStorage.setItem(savedKey, JSON.stringify(next));
