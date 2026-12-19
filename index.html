@@ -271,9 +271,12 @@ draw('wall', (el) => {
     if (!e.target.__c || modified || !canMigrate(e.target.__c)) return;
     e.preventDefault();
     off();
+    openedAt = scrollY;
     openMenu(menu, e.target);
   };
-  const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  // A tap can land while the page is still finishing a scroll, so ignore small movements.
+  let openedAt = 0;
+  const closeMenu = () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); };
   closeOnScroll?.abort();
   closeOnScroll = new AbortController();
   addEventListener('scroll', closeMenu, {passive: true, signal: closeOnScroll.signal});
