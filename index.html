@@ -50,6 +50,12 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall a{aspect-ratio:1;border-radius:4px;display:block}
 .mg .wall a.on,.mg .wall a:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
+.mg .menu{position:fixed;inset:auto;margin:0;width:250px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
+.mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
+.mg .menu p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
+.mg .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--color-fg);text-decoration:none}
+.mg .menu a:hover{background:var(--todo)}
+.mg .menu a:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
 .mg .tip b{display:block;font-weight:500}
 .mg .tip div{display:flex;gap:7px;align-items:center}
 .mg .chart{min-height:280px;margin-top:16px}
@@ -86,7 +92,7 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partly migrated</span></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
-    <p class="sub hint">Select a square to open its code on <code>latest</code>.</p>
+    <p class="sub hint">Select a square to open its code on <code>latest</code>, or to migrate it with GitHub Copilot if it's ready.</p>
     <div class="box" data-draw="wall"></div>
     <script>
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
@@ -198,9 +204,37 @@ function line(cls, text) {
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
 const repo = 'https://github.com/bbc/simorgh/tree/latest/';
+let closeOnScroll;
+const canMigrate = (c) => c.area === 'Components' && c.status !== 'Done' && !c.plan_note.startsWith('Blocked');
+function copilotLink(c) {
+  const start = c.status === 'Partly' ? 'Finish migrating' : 'Migrate';
+  const prompt = `${start} \`${c.path}\` from Emotion to SCSS Modules using the \`migrate-component-to-scss-modules\` skill. Stop and report if its triage step says the component is blocked.`;
+  const session = Object.entries({repo: 'bbc/simorgh', branch: 'latest', mode: 'interactive', prompt})
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
+  return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);
+}
+function openMenu(menu, square) {
+  const c = square.__c, title = document.createElement('p'), name = document.createElement('b');
+  name.textContent = c.component;
+  title.append(name, c.plan_note || label[c.status]);
+  const links = [['Migrate with Copilot', copilotLink(c)], ['View code', square.href]].map(([text, href]) => {
+    const a = document.createElement('a');
+    a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.onclick = () => menu.hidePopover();
+    return a;
+  });
+  menu.setAttribute('aria-label', c.component);
+  menu.replaceChildren(title, ...links);
+  menu.showPopover();
+  const at = square.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, W = document.documentElement.clientWidth;
+  menu.style.left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, W - w - 8)) + 'px';
+  menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
+  links[0].focus({preventScroll: true});
+}
 draw('wall', (el) => {
   el.replaceChildren();
-  const wall = document.createElement('div'), tip = document.createElement('div');
+  const wall = document.createElement('div'), tip = document.createElement('div'), menu = document.createElement('div');
+  menu.className = 'menu'; menu.popover = 'auto'; menu.setAttribute('role', 'dialog');
   wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
   wall.setAttribute('role', 'group');
   wall.setAttribute('aria-label', 'Components and pages, linked to their code on latest');
@@ -210,6 +244,7 @@ draw('wall', (el) => {
     a.href = repo + c.path.split('/').map(encodeURIComponent).join('/');
     a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}`);
+    if (canMigrate(c)) a.setAttribute('aria-haspopup', 'dialog');
     a.__c = c; wall.append(a);
   }
   let on;
@@ -227,7 +262,18 @@ draw('wall', (el) => {
   };
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
-  el.append(wall, tip);
+  wall.onclick = (e) => {
+    const modified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+    if (!e.target.__c || modified || !canMigrate(e.target.__c)) return;
+    e.preventDefault();
+    off();
+    openMenu(menu, e.target);
+  };
+  const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  closeOnScroll?.abort();
+  closeOnScroll = new AbortController();
+  addEventListener('scroll', closeMenu, {passive: true, signal: closeOnScroll.signal});
+  el.append(wall, tip, menu);
 });
 const areaTotals = (el) => data.history[data.history.length - 1].areas[el.dataset.area];
 draw('split', (el) => {
