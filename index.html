@@ -48,6 +48,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .problem{margin-top:12px;padding:10px 14px;border:1px solid var(--color-border-line);border-radius:8px}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
 .mg .wall a{aspect-ratio:1;border-radius:4px;display:block}
+.mg :is(.wall,.menu) a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg .wall a:active{opacity:.6}
+.mg .menu a:active{background:var(--todo)}
 .mg .wall a.on,.mg .wall a:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
 .mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
@@ -255,6 +258,8 @@ draw('wall', (el) => {
   const off = () => { on?.classList.remove('on'); on = null; tip.hidden = true; };
   const show = (e) => {
     const t = e.target;
+    // On touch screens the tooltip would flash up just before the menu or the code opens.
+    if (e.pointerType === 'touch' || (e.type === 'focusin' && !t.matches(':focus-visible'))) return;
     if (!t.__c) return off();
     if (t === on) return;
     off(); on = t; t.classList.add('on');
