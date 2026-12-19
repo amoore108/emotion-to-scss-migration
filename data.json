@@ -4,889 +4,2106 @@
  "plan_readable": true,
  "components": [
   {
+   "path": "src/app/components/ATIAnalytics/amp",
    "component": "ATIAnalytics/amp",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Account/AccountActionButtons",
    "component": "Account/AccountActionButtons",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Account/AccountHeader",
    "component": "Account/AccountHeader",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ActionTooltip",
    "component": "ActionTooltip",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/ArticleLinksBlock",
    "component": "ArticleLinksBlock",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ArticleLinksBlock/Promo",
    "component": "ArticleLinksBlock/Promo",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ArticleLinksBlock/PromoList",
    "component": "ArticleLinksBlock/PromoList",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/BulletedList",
    "component": "BulletedList",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/CallToActionLink",
    "component": "CallToActionLink",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/CallToActionLink/ButtonLikeWrapper",
    "component": "CallToActionLink/ButtonLikeWrapper",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/CallToActionLink/Chevron",
    "component": "CallToActionLink/Chevron",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/CallToActionLink/Text",
    "component": "CallToActionLink/Text",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ContinueReadingButton",
    "component": "ContinueReadingButton",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Copyright",
    "component": "Copyright",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Curation/CurationMessageBanner",
    "component": "Curation/CurationMessageBanner",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Curation/Subhead",
    "component": "Curation/Subhead",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ElectionBanner",
    "component": "ElectionBanner",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Embeds/EmbedError",
    "component": "Embeds/EmbedError",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Embeds/EmbedImages",
    "component": "Embeds/EmbedImages",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Embeds/Uploader",
    "component": "Embeds/Uploader",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/EpisodeDescriptionFormatter",
    "component": "EpisodeDescriptionFormatter",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/FollowTopicButton",
    "component": "FollowTopicButton",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Footer/Link",
    "component": "Footer/Link",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Fragment",
    "component": "Fragment",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/GooglePreferredSource/GooglePreferredSourceDivider",
    "component": "GooglePreferredSource/GooglePreferredSourceDivider",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/GooglePreferredSource/GooglePreferredSourceLink",
    "component": "GooglePreferredSource/GooglePreferredSourceLink",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Heading",
    "component": "Heading",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ImageAdapter",
    "component": "ImageAdapter",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/InlineLink",
    "component": "InlineLink",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/InlineSpan",
    "component": "InlineSpan",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/LiteSiteSummary",
    "component": "LiteSiteSummary",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/LiteSwitch",
    "component": "LiteSwitch",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/LiveHeaderMedia",
    "component": "LiveHeaderMedia",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/LiveLabel",
    "component": "LiveLabel",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/LivePagePromoExperiment",
    "component": "LivePagePromoExperiment",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/LivePulse",
    "component": "LivePulse",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/LiveText",
    "component": "LiveText",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/MyNewsSpinner",
    "component": "MyNewsSpinner",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/NielsenAnalytics/Amp",
    "component": "NielsenAnalytics/Amp",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/OnDemandFooterTimestamp",
    "component": "OnDemandFooterTimestamp",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/OnDemandImage",
    "component": "OnDemandImage",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/OnDemandParagraph",
    "component": "OnDemandParagraph",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Paragraph",
    "component": "Paragraph",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/PodcastExternalLinks",
    "component": "PodcastExternalLinks",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/PortraitVideoCarousel/PortraitVideoCarouselNavigation",
    "component": "PortraitVideoCarousel/PortraitVideoCarouselNavigation",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/PortraitVideoCarousel/PortraitVideoNoJs",
    "component": "PortraitVideoCarousel/PortraitVideoNoJs",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/ReadTime",
    "component": "ReadTime",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/SaveArticleButton",
    "component": "SaveArticleButton",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/SaveButton",
    "component": "SaveButton",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/SkipLinkWrapper",
    "component": "SkipLinkWrapper",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Spinner",
    "component": "Spinner",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Text",
    "component": "Text",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/Timestamp",
    "component": "Timestamp",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/TopicTags",
    "component": "TopicTags",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/UserZoomIntercept",
    "component": "UserZoomIntercept",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/VisuallyHiddenText",
    "component": "VisuallyHiddenText",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": true
   },
   {
+   "path": "src/app/components/icons/shared",
    "component": "icons/shared",
+   "area": "Components",
    "status": "Done",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/FauxHeadline",
+   "component": "containers/FauxHeadline",
+   "area": "Legacy",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/legacy/containers/Headings",
+   "component": "containers/Headings",
+   "area": "Legacy",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/legacy/containers/OnDemandHeading",
+   "component": "containers/OnDemandHeading",
+   "area": "Legacy",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/lib/locales/numerals",
+   "component": "lib/locales/numerals",
+   "area": "Other",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/lib/utilities/episodeAvailability/ErrorMessage",
+   "component": "lib/utilities/episodeAvailability/ErrorMessage",
+   "area": "Other",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/pages/HomePage/HomePageElectionBanner",
+   "component": "HomePage/HomePageElectionBanner",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/LiveRadioPage",
+   "component": "LiveRadioPage",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/TopicPage",
+   "component": "TopicPage",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/pages/TopicPage/TopicImage",
+   "component": "TopicPage/TopicImage",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "src/app/pages/TopicPage/TopicPageElectionBanner",
+   "component": "TopicPage/TopicPageElectionBanner",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveElectionBanner",
+   "component": "live/[id]/Header/LiveElectionBanner",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/LatestPostButton",
+   "component": "live/[id]/LatestPostButton",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/ShareButton",
+   "component": "live/[id]/ShareButton",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/liveRadio",
+   "component": "liveRadio",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/ClosedScreen",
+   "component": "send/[id]/ClosedScreen",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/GenericMessage",
+   "component": "send/[id]/GenericMessage",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/SignInRequiredScreen",
+   "component": "send/[id]/SignInRequiredScreen",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header",
+   "component": "live/[id]/Header",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 218,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Billboard",
    "component": "Billboard",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 179,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField",
+   "component": "send/[id]/FormField",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 170,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/EpisodeList",
+   "component": "containers/EpisodeList",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 168,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Account/AccountSignInModal",
    "component": "Account/AccountSignInModal",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 164,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/PromotionalBanner",
    "component": "PromotionalBanner",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 141,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/PortraitVideoCarousel/PortraitVideoPromo",
    "component": "PortraitVideoCarousel/PortraitVideoPromo",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 126,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Post",
+   "component": "live/[id]/Post",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 126,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Byline/ArticleContributor",
    "component": "Byline/ArticleContributor",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 117,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File",
+   "component": "send/[id]/FormField/File",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 107,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/SocialLinks",
    "component": "SocialLinks",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 102,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/onDemandAudio",
+   "component": "onDemandAudio",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 98,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/Header",
+   "component": "containers/Header",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 87,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/my-news/MyNewsPage",
+   "component": "my-news/MyNewsPage",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 85,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormScreen",
+   "component": "send/[id]/FormScreen",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 79,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/MessageBox",
+   "component": "send/[id]/MessageBox",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 73,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Byline/PostContributor",
    "component": "Byline/PostContributor",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 66,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/watch/[id]/[live]",
+   "component": "watch/[id]/[live]",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 65,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaItem",
+   "component": "MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaItem",
+   "area": "Pages",
+   "status": "Partly",
+   "style_lines": 63,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/MessageBanner",
    "component": "MessageBanner",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 61,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/PortraitVideoCarousel",
    "component": "PortraitVideoCarousel",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 59,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/downloads",
+   "component": "downloads",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 58,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveLabelHeader",
+   "component": "live/[id]/Header/LiveLabelHeader",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 58,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/EmbedConsentBanner",
    "component": "EmbedConsentBanner",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 57,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/UsefulLinks",
    "component": "UsefulLinks",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 54,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-brand/src",
+   "component": "psammead/psammead-brand/src",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 50,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Disclaimer",
    "component": "Disclaimer",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 47,
    "plan_note": "Blocked: renders GridItemLarge from legacy/components/Grid",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/KeyPoints",
+   "component": "live/[id]/KeyPoints",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 39,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/SuccessScreen",
+   "component": "send/[id]/SuccessScreen",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 38,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Caption",
    "component": "Caption",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 33,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Stream",
+   "component": "live/[id]/Stream",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 29,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/components/RadioSchedule/StartTime",
+   "component": "components/RadioSchedule/StartTime",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 21,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/EpisodeList/RecentAudioEpisodes",
+   "component": "containers/EpisodeList/RecentAudioEpisodes",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 19,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/my-news/MyNewsPage/MyNewsPageGuest",
+   "component": "my-news/MyNewsPage/MyNewsPageGuest",
+   "area": "Next.js app",
+   "status": "Partly",
+   "style_lines": 19,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/RelatedContentSection/RelatedContentItem",
    "component": "RelatedContentSection/RelatedContentItem",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 18,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/ErrorMain",
+   "component": "components/ErrorMain",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 17,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/ArticlePage/ArticleMessageBanner",
+   "component": "ArticlePage/ArticleMessageBanner",
+   "area": "Pages",
+   "status": "Partly",
+   "style_lines": 17,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
+   "component": "ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
+   "area": "Pages",
+   "status": "Partly",
+   "style_lines": 13,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/ArticlePage/ArticleHeadline",
+   "component": "ArticlePage/ArticleHeadline",
+   "area": "Pages",
+   "status": "Partly",
+   "style_lines": 12,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/FrostedGlassPromo",
    "component": "FrostedGlassPromo",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/icons",
    "component": "icons",
+   "area": "Components",
    "status": "Partly",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2",
+   "area": "Other",
+   "status": "Emotion",
+   "style_lines": 603,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Curation/HierarchicalGrid",
    "component": "Curation/HierarchicalGrid",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 383,
    "plan_note": "Deferred: largest components",
    "converted": false
   },
   {
+   "path": "src/app/components/Navigation",
    "component": "Navigation",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 288,
    "plan_note": "Deferred: largest components",
    "converted": false
   },
   {
+   "path": "src/app/components/MostRead/Canonical/Rank",
    "component": "MostRead/Canonical/Rank",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 253,
    "plan_note": "Deferred: largest components",
    "converted": false
   },
   {
+   "path": "src/app/pages/ArticlePage",
+   "component": "ArticlePage",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 246,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/CollapsibleNavigation",
    "component": "CollapsibleNavigation",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 229,
    "plan_note": "Deferred: largest components",
    "converted": false
   },
   {
+   "path": "src/app/components/TopicDiscovery",
    "component": "TopicDiscovery",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 189,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Curation/CurationGrid",
    "component": "Curation/CurationGrid",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 180,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MaskedImage",
    "component": "MaskedImage",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 180,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/PortraitVideoModal",
    "component": "PortraitVideoModal",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 176,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MediaLoader",
    "component": "MediaLoader",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 175,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/TopicDiscovery/ScrollableTabs",
    "component": "TopicDiscovery/ScrollableTabs",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 165,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Billboard/BillboardCurationGrid",
    "component": "Billboard/BillboardCurationGrid",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 162,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-consent-banner/src",
+   "component": "psammead/psammead-consent-banner/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 153,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/MediaArticlePage",
+   "component": "MediaArticlePage",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 151,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Ad",
    "component": "Ad",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 140,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/components/Footer/List",
    "component": "Footer/List",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 133,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/PodcastPromo",
+   "component": "containers/PodcastPromo",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 124,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Curation/HighImpactPromo",
    "component": "Curation/HighImpactPromo",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 118,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/PodcastPromo/components",
+   "component": "containers/PodcastPromo/components",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 112,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Pagination",
    "component": "Pagination",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 109,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MostRead/Canonical/Item",
    "component": "MostRead/Canonical/Item",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 103,
    "plan_note": "Blocked: renders Grid from legacy/components/Grid",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-story-promo/src",
+   "component": "psammead/psammead-story-promo/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 99,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]",
+   "component": "send/[id]",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 98,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Curation/CurationPromo",
    "component": "Curation/CurationPromo",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 95,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaIndicator",
+   "component": "MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaIndicator",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 89,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Recommendations/RecommendationsItem",
    "component": "Recommendations/RecommendationsItem",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 84,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-section-label/src",
+   "component": "psammead/psammead-section-label/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 81,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/components/Promo",
+   "component": "components/Promo",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 80,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/TopBarOJs/PromoList",
    "component": "TopBarOJs/PromoList",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 79,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/TopBarOJs",
    "component": "TopBarOJs",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 76,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Header/ScriptLink",
    "component": "Header/ScriptLink",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 74,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MediaLoader/Placeholder/PlayButton",
    "component": "MediaLoader/Placeholder/PlayButton",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 68,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/RelatedContentSection",
    "component": "RelatedContentSection",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 68,
    "plan_note": "Blocked: imports a legacy Emotion styles file directly (OptimoPromos/PromoItem/index.styles)",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-navigation/src",
+   "component": "psammead/psammead-navigation/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 67,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Footer",
    "component": "Footer",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 66,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/ThemeProvider",
+   "component": "ThemeProvider",
+   "area": "Components",
+   "status": "Emotion",
+   "style_lines": 66,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Image",
    "component": "Image",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 65,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/RadioSchedule/ProgramCard",
+   "component": "components/RadioSchedule/ProgramCard",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 63,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/RadioSchedule/Canonical",
+   "component": "containers/RadioSchedule/Canonical",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 62,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-navigation/src/DropdownNavigation",
+   "component": "psammead/psammead-navigation/src/DropdownNavigation",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 61,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/MediaLoader/Placeholder/Guidance",
    "component": "MediaLoader/Placeholder/Guidance",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 60,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MediaLoader/Placeholder",
    "component": "MediaLoader/Placeholder",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 58,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]",
+   "component": "live/[id]",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 53,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection",
+   "component": "MediaArticlePage/PagePromoSections/LatestMediaSection",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 52,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/TopBarOJs/Promo",
    "component": "TopBarOJs/Promo",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 50,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MediaLoader/Message",
    "component": "MediaLoader/Message",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 44,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-navigation/src/ScrollableNavigation",
+   "component": "psammead/psammead-navigation/src/ScrollableNavigation",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 44,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection",
+   "component": "ArticlePage/PagePromoSections/TopStoriesSection",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 42,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-social-embed/src/SkipLinkWrapper",
+   "component": "psammead/psammead-social-embed/src/SkipLinkWrapper",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 40,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/AmpIframe",
    "component": "AmpIframe",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 39,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/components/Ad/Amp",
    "component": "Ad/Amp",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 38,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-social-embed/src/Notice",
+   "component": "psammead/psammead-social-embed/src/Notice",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 38,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Embeds/EmbedHtml",
    "component": "Embeds/EmbedHtml",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 37,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/Gist",
+   "component": "containers/Gist",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 37,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/SocialEmbed/common",
+   "component": "containers/SocialEmbed/common",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 37,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/HomePage",
+   "component": "HomePage",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 36,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Recommendations",
    "component": "Recommendations",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 34,
    "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/OptimoPromos/Link",
+   "component": "components/OptimoPromos/Link",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 34,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/CpsFeaturesAnalysis",
+   "component": "containers/CpsFeaturesAnalysis",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 34,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-story-promo/src/IndexAlsos",
+   "component": "psammead/psammead-story-promo/src/IndexAlsos",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 34,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/MostRead/Canonical/List",
    "component": "MostRead/Canonical/List",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 33,
    "plan_note": "Blocked: renders psammead-grid",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/CpsOnwardJourney",
+   "component": "containers/CpsOnwardJourney",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 32,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/Navigation",
+   "component": "containers/Navigation",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 31,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-story-promo-list/src",
+   "component": "psammead/psammead-story-promo-list/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 31,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/OnDemandTvPage",
+   "component": "OnDemandTvPage",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 31,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/topics",
+   "component": "topics",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 31,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Byline",
    "component": "Byline",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 28,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/OptimoPromos",
+   "component": "components/OptimoPromos",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 28,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/MediaLoader/Amp",
    "component": "MediaLoader/Amp",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 26,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/Grid",
+   "component": "components/Grid",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 26,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Curation",
    "component": "Curation",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 24,
    "plan_note": "Deferred: Components with heavy legacy coupling",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/RadioSchedule/ScheduleItemHeader",
+   "component": "components/RadioSchedule/ScheduleItemHeader",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 24,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Embeds/FlourishEmbed",
    "component": "Embeds/FlourishEmbed",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 22,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-brand/src/SkipLink",
+   "component": "psammead/psammead-brand/src/SkipLink",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 22,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/SubmitButton",
+   "component": "send/[id]/SubmitButton",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 21,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/DecoratedInlineLink",
    "component": "DecoratedInlineLink",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 18,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/OptimoPromos/MediaIndicator",
+   "component": "components/OptimoPromos/MediaIndicator",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 18,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/components/RadioSchedule",
+   "component": "components/RadioSchedule",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 18,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/RelatedTopics",
    "component": "RelatedTopics",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 17,
    "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/Footer",
+   "component": "containers/Footer",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 17,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/PageLayoutWrapper",
    "component": "PageLayoutWrapper",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 16,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Embeds/ClientSideRiddleEmbed",
    "component": "Embeds/ClientSideRiddleEmbed",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 15,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-media-indicator/src",
+   "component": "psammead/psammead-media-indicator/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 14,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/av-embeds",
+   "component": "av-embeds",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 14,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Ad/MPU",
    "component": "Ad/MPU",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 13,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/components/MostRead/Amp",
    "component": "MostRead/Amp",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 13,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/EpisodeList/RecentVideoEpisodes",
+   "component": "containers/EpisodeList/RecentVideoEpisodes",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 13,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Account/AccountPromotionalBanner",
    "component": "Account/AccountPromotionalBanner",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 12,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/ImageWithCaption",
    "component": "ImageWithCaption",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 12,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/MostRead/Label",
    "component": "MostRead/Label",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 12,
    "plan_note": "Blocked: passes a css prop into psammead-section-label, and uses a palette value as a runtime prop",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/OptimoPromos/PromoItem",
+   "component": "components/OptimoPromos/PromoItem",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 12,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/TopicPage/TopicTitle",
+   "component": "TopicPage/TopicTitle",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 12,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Embeds/AmpIframeEmbed",
    "component": "Embeds/AmpIframeEmbed",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 11,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/legacy/containers/ConsentBanner/Banner",
+   "component": "containers/ConsentBanner/Banner",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 11,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Ad/Canonical",
    "component": "Ad/Canonical",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 10,
    "plan_note": "Deferred: AMP and Lite components",
    "converted": false
   },
   {
+   "path": "src/app/legacy/psammead/psammead-social-embed/src/CaptionWrapper",
+   "component": "psammead/psammead-social-embed/src/CaptionWrapper",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 10,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/DecoratedInline",
    "component": "DecoratedInline",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 9,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/OptimoPromos/PromoList",
+   "component": "components/OptimoPromos/PromoList",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 9,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/components/OptimoPromos/Title",
+   "component": "components/OptimoPromos/Title",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 9,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/TopicPage/TopicDescription",
+   "component": "TopicPage/TopicDescription",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 8,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-grid/src",
+   "component": "psammead/psammead-grid/src",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 7,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/psammead/psammead-social-embed/src/Canonical",
+   "component": "psammead/psammead-social-embed/src/Canonical",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 6,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/Paragraph",
+   "component": "containers/Paragraph",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 5,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/GlobalStyles",
    "component": "GlobalStyles",
+   "area": "Components",
+   "status": "Emotion",
+   "style_lines": 4,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/Brand",
+   "component": "containers/Brand",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 4,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/Blocks",
+   "component": "containers/Blocks",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 3,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/BulletedList",
+   "component": "containers/BulletedList",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 3,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2/components",
+   "area": "Other",
    "status": "Emotion",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
+   "area": "Other",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/components/LocationBasedTopicOJ",
    "component": "LocationBasedTopicOJ",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
+   "path": "src/app/components/Metadata",
    "component": "Metadata",
+   "area": "Components",
    "status": "Emotion",
    "style_lines": 0,
    "plan_note": "",
    "converted": false
   },
   {
-   "component": "ThemeProvider",
+   "path": "src/app/legacy/containers/SocialEmbed",
+   "component": "containers/SocialEmbed",
+   "area": "Legacy",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/lib/styles.const",
+   "component": "lib/styles.const",
+   "area": "Other",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/pages/ErrorPage",
+   "component": "ErrorPage",
+   "area": "Pages",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "src/app/utilities/imageSrcSets",
+   "component": "utilities/imageSrcSets",
+   "area": "Other",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages",
+   "component": "pages",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]",
+   "component": "[service]",
+   "area": "Next.js app",
+   "status": "Emotion",
+   "style_lines": 0,
+   "plan_note": "",
+   "converted": false
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File/FileList",
+   "component": "send/[id]/FormField/File/FileList",
+   "area": "Next.js app",
    "status": "Emotion",
    "style_lines": 0,
    "plan_note": "",
@@ -899,200 +2116,1000 @@
    "date": "2026-07-03",
    "done": 0,
    "partly": 0,
-   "emotion": 105,
-   "total": 105
+   "emotion": 230,
+   "total": 230,
+   "areas": {
+    "Components": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 105,
+     "total": 105
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-07-10",
    "date": "2026-07-10",
    "done": 4,
    "partly": 0,
-   "emotion": 101,
-   "total": 105
+   "emotion": 226,
+   "total": 230,
+   "areas": {
+    "Components": {
+     "done": 4,
+     "partly": 0,
+     "emotion": 101,
+     "total": 105
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-07-17",
    "date": "2026-07-17",
    "done": 4,
    "partly": 0,
-   "emotion": 101,
-   "total": 105
+   "emotion": 226,
+   "total": 230,
+   "areas": {
+    "Components": {
+     "done": 4,
+     "partly": 0,
+     "emotion": 101,
+     "total": 105
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-07-24",
    "date": "2026-07-24",
    "done": 4,
    "partly": 0,
-   "emotion": 101,
-   "total": 105
+   "emotion": 226,
+   "total": 230,
+   "areas": {
+    "Components": {
+     "done": 4,
+     "partly": 0,
+     "emotion": 101,
+     "total": 105
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-07-31",
    "date": "2026-07-31",
    "done": 4,
    "partly": 0,
-   "emotion": 101,
-   "total": 105
+   "emotion": 226,
+   "total": 230,
+   "areas": {
+    "Components": {
+     "done": 4,
+     "partly": 0,
+     "emotion": 101,
+     "total": 105
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-08-07",
    "date": "2026-08-07",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-08-14",
    "date": "2026-08-14",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-08-21",
    "date": "2026-08-21",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-08-28",
    "date": "2026-08-28",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-09-04",
    "date": "2026-09-04",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-09-11",
    "date": "2026-09-11",
    "done": 5,
    "partly": 0,
-   "emotion": 101,
-   "total": 106
+   "emotion": 226,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 101,
+     "total": 106
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-09-18",
    "date": "2026-09-18",
    "done": 6,
    "partly": 0,
-   "emotion": 101,
-   "total": 107
+   "emotion": 226,
+   "total": 232,
+   "areas": {
+    "Components": {
+     "done": 6,
+     "partly": 0,
+     "emotion": 101,
+     "total": 107
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 73,
+     "total": 73
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-09-25",
    "date": "2026-09-25",
    "done": 14,
    "partly": 0,
-   "emotion": 97,
-   "total": 111
+   "emotion": 219,
+   "total": 233,
+   "areas": {
+    "Components": {
+     "done": 14,
+     "partly": 0,
+     "emotion": 97,
+     "total": 111
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 70,
+     "total": 70
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-10-02",
    "date": "2026-10-02",
    "done": 14,
    "partly": 0,
-   "emotion": 97,
-   "total": 111
+   "emotion": 219,
+   "total": 233,
+   "areas": {
+    "Components": {
+     "done": 14,
+     "partly": 0,
+     "emotion": 97,
+     "total": 111
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 70,
+     "total": 70
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 19,
+     "total": 19
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-10-09",
    "date": "2026-10-09",
    "done": 15,
    "partly": 0,
-   "emotion": 97,
-   "total": 112
+   "emotion": 216,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 15,
+     "partly": 0,
+     "emotion": 97,
+     "total": 112
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 68,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 18,
+     "total": 18
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-10-16",
    "date": "2026-10-16",
    "done": 16,
    "partly": 0,
-   "emotion": 96,
-   "total": 112
+   "emotion": 215,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 16,
+     "partly": 0,
+     "emotion": 96,
+     "total": 112
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 68,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 18,
+     "total": 18
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-10-23",
    "date": "2026-10-23",
    "done": 18,
    "partly": 0,
-   "emotion": 94,
-   "total": 112
+   "emotion": 213,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 18,
+     "partly": 0,
+     "emotion": 94,
+     "total": 112
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 68,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 27,
+     "total": 27
+    },
+    "Pages": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 18,
+     "total": 18
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-10-30",
    "date": "2026-10-30",
-   "done": 20,
+   "done": 23,
    "partly": 1,
-   "emotion": 92,
-   "total": 113
+   "emotion": 211,
+   "total": 235,
+   "areas": {
+    "Components": {
+     "done": 20,
+     "partly": 1,
+     "emotion": 92,
+     "total": 113
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 68,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 1,
+     "partly": 0,
+     "emotion": 27,
+     "total": 28
+    },
+    "Pages": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 18,
+     "total": 20
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-11-06",
    "date": "2026-11-06",
-   "done": 20,
+   "done": 23,
    "partly": 1,
-   "emotion": 91,
-   "total": 112
+   "emotion": 210,
+   "total": 234,
+   "areas": {
+    "Components": {
+     "done": 20,
+     "partly": 1,
+     "emotion": 91,
+     "total": 112
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 68,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 1,
+     "partly": 0,
+     "emotion": 27,
+     "total": 28
+    },
+    "Pages": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 18,
+     "total": 20
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-11-13",
    "date": "2026-11-13",
-   "done": 31,
-   "partly": 6,
-   "emotion": 78,
-   "total": 115
+   "done": 36,
+   "partly": 12,
+   "emotion": 189,
+   "total": 237,
+   "areas": {
+    "Components": {
+     "done": 31,
+     "partly": 6,
+     "emotion": 78,
+     "total": 115
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 2,
+     "emotion": 66,
+     "total": 68
+    },
+    "Next.js app": {
+     "done": 3,
+     "partly": 3,
+     "emotion": 22,
+     "total": 28
+    },
+    "Pages": {
+     "done": 2,
+     "partly": 1,
+     "emotion": 17,
+     "total": 20
+    },
+    "Other": {
+     "done": 0,
+     "partly": 0,
+     "emotion": 6,
+     "total": 6
+    }
+   }
   },
   {
    "week": "2026-11-20",
    "date": "2026-11-20",
-   "done": 32,
-   "partly": 6,
-   "emotion": 78,
-   "total": 116
+   "done": 40,
+   "partly": 12,
+   "emotion": 182,
+   "total": 234,
+   "areas": {
+    "Components": {
+     "done": 32,
+     "partly": 6,
+     "emotion": 78,
+     "total": 116
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 2,
+     "emotion": 63,
+     "total": 65
+    },
+    "Next.js app": {
+     "done": 3,
+     "partly": 3,
+     "emotion": 22,
+     "total": 28
+    },
+    "Pages": {
+     "done": 3,
+     "partly": 1,
+     "emotion": 14,
+     "total": 18
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
   },
   {
    "week": "2026-11-27",
    "date": "2026-11-27",
-   "done": 38,
-   "partly": 6,
-   "emotion": 73,
-   "total": 117
+   "done": 48,
+   "partly": 19,
+   "emotion": 164,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 38,
+     "partly": 6,
+     "emotion": 73,
+     "total": 117
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 5,
+     "emotion": 56,
+     "total": 61
+    },
+    "Next.js app": {
+     "done": 4,
+     "partly": 5,
+     "emotion": 19,
+     "total": 28
+    },
+    "Pages": {
+     "done": 4,
+     "partly": 3,
+     "emotion": 11,
+     "total": 18
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
   },
   {
    "week": "2026-12-04",
    "date": "2026-12-04",
-   "done": 40,
-   "partly": 6,
-   "emotion": 73,
-   "total": 119
+   "done": 50,
+   "partly": 19,
+   "emotion": 164,
+   "total": 233,
+   "areas": {
+    "Components": {
+     "done": 40,
+     "partly": 6,
+     "emotion": 73,
+     "total": 119
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 5,
+     "emotion": 56,
+     "total": 61
+    },
+    "Next.js app": {
+     "done": 4,
+     "partly": 5,
+     "emotion": 19,
+     "total": 28
+    },
+    "Pages": {
+     "done": 4,
+     "partly": 3,
+     "emotion": 11,
+     "total": 18
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
   },
   {
    "week": "2026-12-11",
    "date": "2026-12-11",
-   "done": 46,
-   "partly": 15,
-   "emotion": 61,
-   "total": 122
+   "done": 56,
+   "partly": 34,
+   "emotion": 142,
+   "total": 232,
+   "areas": {
+    "Components": {
+     "done": 46,
+     "partly": 15,
+     "emotion": 61,
+     "total": 122
+    },
+    "Legacy": {
+     "done": 0,
+     "partly": 5,
+     "emotion": 52,
+     "total": 57
+    },
+    "Next.js app": {
+     "done": 4,
+     "partly": 10,
+     "emotion": 14,
+     "total": 28
+    },
+    "Pages": {
+     "done": 4,
+     "partly": 4,
+     "emotion": 10,
+     "total": 18
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
   },
   {
    "week": "2026-12-18",
    "date": "2026-12-18",
-   "done": 57,
-   "partly": 16,
-   "emotion": 54,
-   "total": 127
+   "done": 74,
+   "partly": 41,
+   "emotion": 119,
+   "total": 234,
+   "areas": {
+    "Components": {
+     "done": 57,
+     "partly": 16,
+     "emotion": 54,
+     "total": 127
+    },
+    "Legacy": {
+     "done": 3,
+     "partly": 6,
+     "emotion": 42,
+     "total": 51
+    },
+    "Next.js app": {
+     "done": 7,
+     "partly": 15,
+     "emotion": 8,
+     "total": 30
+    },
+    "Pages": {
+     "done": 5,
+     "partly": 4,
+     "emotion": 10,
+     "total": 19
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
   }
  ],
  "plan_notes": {
@@ -1116,111 +3133,239 @@
   "Curation": "Deferred: Components with heavy legacy coupling"
  },
  "ever_emotion": [
-  "Account/AccountActionButtons",
-  "Account/AccountHeader",
-  "Account/AccountPromotionalBanner",
-  "Account/AccountSignInModal",
-  "Ad",
-  "Ad/Amp",
-  "Ad/Canonical",
-  "Ad/MPU",
-  "AmpIframe",
-  "ArticleLinksBlock",
-  "ArticleLinksBlock/Promo",
-  "ArticleLinksBlock/PromoList",
-  "Billboard",
-  "Billboard/BillboardCurationGrid",
-  "BulletedList",
-  "Byline",
-  "Byline/ArticleContributor",
-  "Byline/PostContributor",
-  "CallToActionLink",
-  "CallToActionLink/ButtonLikeWrapper",
-  "CallToActionLink/Chevron",
-  "CallToActionLink/Text",
-  "Caption",
-  "CollapsibleNavigation",
-  "ContinueReadingButton",
-  "Copyright",
-  "Curation",
-  "Curation/CurationGrid",
-  "Curation/CurationMessageBanner",
-  "Curation/CurationPromo",
-  "Curation/HierarchicalGrid",
-  "Curation/HighImpactPromo",
-  "Curation/Subhead",
-  "DecoratedInline",
-  "DecoratedInlineLink",
-  "Disclaimer",
-  "EmbedConsentBanner",
-  "Embeds/AmpIframeEmbed",
-  "Embeds/ClientSideRiddleEmbed",
-  "Embeds/EmbedError",
-  "Embeds/EmbedHtml",
-  "Embeds/EmbedImages",
-  "Embeds/FlourishEmbed",
-  "Embeds/Uploader",
-  "Footer",
-  "Footer/Link",
-  "Footer/List",
-  "Fragment",
-  "FrostedGlassPromo",
-  "GlobalStyles",
-  "Header/ScriptLink",
-  "Heading",
-  "Image",
-  "ImageWithCaption",
-  "InlineLink",
-  "LiteSiteSummary",
-  "LiveHeaderMedia",
-  "LiveLabel",
-  "LivePulse",
-  "LiveText",
-  "LocationBasedTopicOJ",
-  "MaskedImage",
-  "MediaLoader",
-  "MediaLoader/Amp",
-  "MediaLoader/Message",
-  "MediaLoader/Placeholder",
-  "MediaLoader/Placeholder/Guidance",
-  "MediaLoader/Placeholder/PlayButton",
-  "MessageBanner",
-  "Metadata",
-  "MostRead/Amp",
-  "MostRead/Canonical/Item",
-  "MostRead/Canonical/List",
-  "MostRead/Canonical/Rank",
-  "MostRead/Label",
-  "Navigation",
-  "PageLayoutWrapper",
-  "Pagination",
-  "Paragraph",
-  "PortraitVideoCarousel",
-  "PortraitVideoCarousel/PortraitVideoCarouselNavigation",
-  "PortraitVideoCarousel/PortraitVideoNoJs",
-  "PortraitVideoCarousel/PortraitVideoPromo",
-  "PortraitVideoModal",
-  "PromotionalBanner",
-  "ReadTime",
-  "Recommendations",
-  "Recommendations/RecommendationsItem",
-  "RelatedContentSection",
-  "RelatedContentSection/RelatedContentItem",
-  "RelatedTopics",
-  "SaveArticleButton",
-  "SaveButton",
-  "SocialLinks",
-  "Spinner",
-  "Text",
-  "ThemeProvider",
-  "TopBarOJs",
-  "TopBarOJs/Promo",
-  "TopBarOJs/PromoList",
-  "TopicDiscovery",
-  "TopicDiscovery/ScrollableTabs",
-  "TopicTags",
-  "UsefulLinks",
-  "VisuallyHiddenText",
-  "icons"
+  "src/app/components-webcore/SportDataHeader/head-to-head-v2",
+  "src/app/components-webcore/SportDataHeader/head-to-head-v2/components",
+  "src/app/components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
+  "src/app/components/Account/AccountActionButtons",
+  "src/app/components/Account/AccountHeader",
+  "src/app/components/Account/AccountPromotionalBanner",
+  "src/app/components/Account/AccountSignInModal",
+  "src/app/components/Ad",
+  "src/app/components/Ad/Amp",
+  "src/app/components/Ad/Canonical",
+  "src/app/components/Ad/MPU",
+  "src/app/components/AmpIframe",
+  "src/app/components/ArticleLinksBlock",
+  "src/app/components/ArticleLinksBlock/Promo",
+  "src/app/components/ArticleLinksBlock/PromoList",
+  "src/app/components/Billboard",
+  "src/app/components/Billboard/BillboardCurationGrid",
+  "src/app/components/BulletedList",
+  "src/app/components/Byline",
+  "src/app/components/Byline/ArticleContributor",
+  "src/app/components/Byline/PostContributor",
+  "src/app/components/CallToActionLink",
+  "src/app/components/CallToActionLink/ButtonLikeWrapper",
+  "src/app/components/CallToActionLink/Chevron",
+  "src/app/components/CallToActionLink/Text",
+  "src/app/components/Caption",
+  "src/app/components/CollapsibleNavigation",
+  "src/app/components/ContinueReadingButton",
+  "src/app/components/Copyright",
+  "src/app/components/Curation",
+  "src/app/components/Curation/CurationGrid",
+  "src/app/components/Curation/CurationMessageBanner",
+  "src/app/components/Curation/CurationPromo",
+  "src/app/components/Curation/HierarchicalGrid",
+  "src/app/components/Curation/HighImpactPromo",
+  "src/app/components/Curation/Subhead",
+  "src/app/components/DecoratedInline",
+  "src/app/components/DecoratedInlineLink",
+  "src/app/components/Disclaimer",
+  "src/app/components/EmbedConsentBanner",
+  "src/app/components/Embeds/AmpIframeEmbed",
+  "src/app/components/Embeds/ClientSideRiddleEmbed",
+  "src/app/components/Embeds/EmbedError",
+  "src/app/components/Embeds/EmbedHtml",
+  "src/app/components/Embeds/EmbedImages",
+  "src/app/components/Embeds/FlourishEmbed",
+  "src/app/components/Embeds/Uploader",
+  "src/app/components/Footer",
+  "src/app/components/Footer/Link",
+  "src/app/components/Footer/List",
+  "src/app/components/Fragment",
+  "src/app/components/FrostedGlassPromo",
+  "src/app/components/GlobalStyles",
+  "src/app/components/Header/ScriptLink",
+  "src/app/components/Heading",
+  "src/app/components/Image",
+  "src/app/components/ImageWithCaption",
+  "src/app/components/InlineLink",
+  "src/app/components/LiteSiteSummary",
+  "src/app/components/LiveHeaderMedia",
+  "src/app/components/LiveLabel",
+  "src/app/components/LivePulse",
+  "src/app/components/LiveText",
+  "src/app/components/LocationBasedTopicOJ",
+  "src/app/components/MaskedImage",
+  "src/app/components/MediaLoader",
+  "src/app/components/MediaLoader/Amp",
+  "src/app/components/MediaLoader/Message",
+  "src/app/components/MediaLoader/Placeholder",
+  "src/app/components/MediaLoader/Placeholder/Guidance",
+  "src/app/components/MediaLoader/Placeholder/PlayButton",
+  "src/app/components/MessageBanner",
+  "src/app/components/Metadata",
+  "src/app/components/MostRead/Amp",
+  "src/app/components/MostRead/Canonical/Item",
+  "src/app/components/MostRead/Canonical/List",
+  "src/app/components/MostRead/Canonical/Rank",
+  "src/app/components/MostRead/Label",
+  "src/app/components/Navigation",
+  "src/app/components/PageLayoutWrapper",
+  "src/app/components/Pagination",
+  "src/app/components/Paragraph",
+  "src/app/components/PersonalisedContent",
+  "src/app/components/PortraitVideoCarousel",
+  "src/app/components/PortraitVideoCarousel/PortraitVideoCarouselNavigation",
+  "src/app/components/PortraitVideoCarousel/PortraitVideoNoJs",
+  "src/app/components/PortraitVideoCarousel/PortraitVideoPromo",
+  "src/app/components/PortraitVideoModal",
+  "src/app/components/PromotionalBanner",
+  "src/app/components/ReadTime",
+  "src/app/components/Recommendations",
+  "src/app/components/Recommendations/RecommendationsItem",
+  "src/app/components/RelatedContentSection",
+  "src/app/components/RelatedContentSection/RelatedContentItem",
+  "src/app/components/RelatedTopics",
+  "src/app/components/SaveArticleButton",
+  "src/app/components/SaveArticleButton/SaveArticleButtonAuthenticated",
+  "src/app/components/SaveButton",
+  "src/app/components/SocialLinks",
+  "src/app/components/Spinner",
+  "src/app/components/Text",
+  "src/app/components/ThemeProvider",
+  "src/app/components/TopBarOJs",
+  "src/app/components/TopBarOJs/Promo",
+  "src/app/components/TopBarOJs/PromoList",
+  "src/app/components/TopicDiscovery",
+  "src/app/components/TopicDiscovery/ScrollableTabs",
+  "src/app/components/TopicTags",
+  "src/app/components/UsefulLinks",
+  "src/app/components/VisuallyHiddenText",
+  "src/app/components/icons",
+  "src/app/legacy/components/ErrorMain",
+  "src/app/legacy/components/Grid",
+  "src/app/legacy/components/InlineSpan",
+  "src/app/legacy/components/OptimoPromos",
+  "src/app/legacy/components/OptimoPromos/Link",
+  "src/app/legacy/components/OptimoPromos/MediaIndicator",
+  "src/app/legacy/components/OptimoPromos/PromoItem",
+  "src/app/legacy/components/OptimoPromos/PromoList",
+  "src/app/legacy/components/OptimoPromos/Title",
+  "src/app/legacy/components/PageLayout",
+  "src/app/legacy/components/Promo",
+  "src/app/legacy/components/RadioSchedule",
+  "src/app/legacy/components/RadioSchedule/ProgramCard",
+  "src/app/legacy/components/RadioSchedule/ScheduleItemHeader",
+  "src/app/legacy/components/RadioSchedule/StartTime",
+  "src/app/legacy/components/SkipLinkWrapper",
+  "src/app/legacy/containers/Blocks",
+  "src/app/legacy/containers/Brand",
+  "src/app/legacy/containers/BulletedList",
+  "src/app/legacy/containers/ConsentBanner/Banner",
+  "src/app/legacy/containers/CpsFeaturesAnalysis",
+  "src/app/legacy/containers/CpsOnwardJourney",
+  "src/app/legacy/containers/EpisodeList",
+  "src/app/legacy/containers/EpisodeList/RecentAudioEpisodes",
+  "src/app/legacy/containers/EpisodeList/RecentVideoEpisodes",
+  "src/app/legacy/containers/FauxHeadline",
+  "src/app/legacy/containers/Footer",
+  "src/app/legacy/containers/Fragment",
+  "src/app/legacy/containers/Gist",
+  "src/app/legacy/containers/Header",
+  "src/app/legacy/containers/Headings",
+  "src/app/legacy/containers/ImageWithPlaceholder",
+  "src/app/legacy/containers/Navigation",
+  "src/app/legacy/containers/NielsenAnalytics/Amp",
+  "src/app/legacy/containers/OnDemandFooterTimestamp",
+  "src/app/legacy/containers/OnDemandHeading",
+  "src/app/legacy/containers/OnDemandImage",
+  "src/app/legacy/containers/OnDemandParagraph",
+  "src/app/legacy/containers/Paragraph",
+  "src/app/legacy/containers/PodcastExternalLinks",
+  "src/app/legacy/containers/PodcastPromo",
+  "src/app/legacy/containers/PodcastPromo/components",
+  "src/app/legacy/containers/RadioSchedule/Canonical",
+  "src/app/legacy/containers/SocialEmbed",
+  "src/app/legacy/containers/SocialEmbed/common",
+  "src/app/legacy/containers/StoryPromo",
+  "src/app/legacy/containers/StoryPromo/MediaIndicator",
+  "src/app/legacy/psammead/psammead-assets/src/svgs",
+  "src/app/legacy/psammead/psammead-brand/src",
+  "src/app/legacy/psammead/psammead-brand/src/SkipLink",
+  "src/app/legacy/psammead/psammead-bulletin/src",
+  "src/app/legacy/psammead/psammead-consent-banner/src",
+  "src/app/legacy/psammead/psammead-grid/src",
+  "src/app/legacy/psammead/psammead-heading-index/src",
+  "src/app/legacy/psammead/psammead-headings/src",
+  "src/app/legacy/psammead/psammead-image-placeholder/src",
+  "src/app/legacy/psammead/psammead-image/src",
+  "src/app/legacy/psammead/psammead-inline-link/src",
+  "src/app/legacy/psammead/psammead-media-indicator/src",
+  "src/app/legacy/psammead/psammead-navigation/src",
+  "src/app/legacy/psammead/psammead-navigation/src/DropdownNavigation",
+  "src/app/legacy/psammead/psammead-navigation/src/ScrollableNavigation",
+  "src/app/legacy/psammead/psammead-paragraph/src",
+  "src/app/legacy/psammead/psammead-section-label/src",
+  "src/app/legacy/psammead/psammead-social-embed/src/Canonical",
+  "src/app/legacy/psammead/psammead-social-embed/src/CaptionWrapper",
+  "src/app/legacy/psammead/psammead-social-embed/src/Notice",
+  "src/app/legacy/psammead/psammead-social-embed/src/SkipLinkWrapper",
+  "src/app/legacy/psammead/psammead-story-promo-list/src",
+  "src/app/legacy/psammead/psammead-story-promo/src",
+  "src/app/legacy/psammead/psammead-story-promo/src/IndexAlsos",
+  "src/app/legacy/psammead/psammead-styles/src",
+  "src/app/legacy/psammead/psammead-timestamp/src",
+  "src/app/lib/styles.const",
+  "src/app/lib/utilities/episodeAvailability/ErrorMessage",
+  "src/app/pages/ArticlePage",
+  "src/app/pages/ArticlePage/ArticleHeadline",
+  "src/app/pages/ArticlePage/ArticleMessageBanner",
+  "src/app/pages/ArticlePage/ElectionBanner",
+  "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection",
+  "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
+  "src/app/pages/ErrorPage",
+  "src/app/pages/HomePage",
+  "src/app/pages/MediaArticlePage",
+  "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection",
+  "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaIndicator",
+  "src/app/pages/MediaArticlePage/PagePromoSections/LatestMediaSection/LatestMediaItem",
+  "src/app/pages/MostReadPage",
+  "src/app/pages/OnDemandAudioPage",
+  "src/app/pages/OnDemandTvPage",
+  "src/app/pages/TopicPage",
+  "src/app/pages/TopicPage/TopicDescription",
+  "src/app/pages/TopicPage/TopicImage",
+  "src/app/pages/TopicPage/TopicTitle",
+  "src/app/utilities/getSrcSets",
+  "src/app/utilities/imageSrcSets",
+  "ws-nextjs-app/pages",
+  "ws-nextjs-app/pages/[service]",
+  "ws-nextjs-app/pages/[service]/av-embeds",
+  "ws-nextjs-app/pages/[service]/downloads",
+  "ws-nextjs-app/pages/[service]/live/[id]",
+  "ws-nextjs-app/pages/[service]/live/[id]/Header",
+  "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveLabelHeader",
+  "ws-nextjs-app/pages/[service]/live/[id]/KeyPoints",
+  "ws-nextjs-app/pages/[service]/live/[id]/LatestPostButton",
+  "ws-nextjs-app/pages/[service]/live/[id]/Post",
+  "ws-nextjs-app/pages/[service]/live/[id]/ShareButton",
+  "ws-nextjs-app/pages/[service]/live/[id]/Stream",
+  "ws-nextjs-app/pages/[service]/my-news/MyNewsPage",
+  "ws-nextjs-app/pages/[service]/my-news/MyNewsPage/MyNewsPageGuest",
+  "ws-nextjs-app/pages/[service]/onDemandAudio",
+  "ws-nextjs-app/pages/[service]/send/[id]",
+  "ws-nextjs-app/pages/[service]/send/[id]/ClosedScreen",
+  "ws-nextjs-app/pages/[service]/send/[id]/FormField",
+  "ws-nextjs-app/pages/[service]/send/[id]/FormField/File",
+  "ws-nextjs-app/pages/[service]/send/[id]/FormField/File/FileList",
+  "ws-nextjs-app/pages/[service]/send/[id]/FormScreen",
+  "ws-nextjs-app/pages/[service]/send/[id]/GenericMessage",
+  "ws-nextjs-app/pages/[service]/send/[id]/MessageBox",
+  "ws-nextjs-app/pages/[service]/send/[id]/SubmitButton",
+  "ws-nextjs-app/pages/[service]/send/[id]/SuccessScreen",
+  "ws-nextjs-app/pages/[service]/topics",
+  "ws-nextjs-app/pages/[service]/watch/[id]/[live]"
  ]
 }
