@@ -92,18 +92,20 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall .picked{outline:2px solid var(--color-fg);outline-offset:2px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
 .mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
-.mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
-.mg .menu p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
-.mg .menu .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.mg .menu .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 9%,var(--cds-surface-popover))}
-.mg .menu .pill.review{background:color-mix(in srgb,var(--review) 24%,var(--cds-surface-popover))}
-.mg .menu .pill i{flex:none;width:10px;height:10px;border-radius:3px}
+.mg :is(.menu,.card) p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
+.mg :is(.menu,.card) p .area{display:block}
+.mg :is(.menu,.card) p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
+.mg :is(.menu,.card) .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mg :is(.menu,.card) .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 9%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) .pill.review{background:color-mix(in srgb,var(--review) 24%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) .pill i{flex:none;width:10px;height:10px;border-radius:3px}
 /* The Emotion grey is close to the pill's, so use a stronger grey here. A filled square, not an outline, so it doesn't look like a checkbox. */
-.mg .menu .pill i.i-Emotion{background:color-mix(in srgb,var(--color-fg) 35%,var(--color-bg))}
+.mg :is(.menu,.card) .pill i.i-Emotion{background:color-mix(in srgb,var(--color-fg) 35%,var(--color-bg))}
 .mg .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--color-fg);text-decoration:none}
 .mg .menu a:hover{background:var(--todo)}
 .mg .menu a:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
 .mg .tip b{display:block;font-weight:500}
+.mg .tip.card{width:270px;max-width:100%;padding:6px;border-radius:12px;font-size:15px}
 .mg .tip div{display:flex;gap:7px;align-items:center}
 .mg .chart{min-height:280px;margin-top:16px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
@@ -293,6 +295,26 @@ const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.sp
 const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
+// The name, area and notes at the top of the menu, and in the tooltip over a square, so they match.
+function cardTitle(c) {
+  const title = document.createElement('p'), name = document.createElement('b'), area = document.createElement('span');
+  name.textContent = c.component;
+  area.className = 'area'; area.textContent = c.area;
+  // Each note in its own pill: reviews in yellow, like their outline, otherwise the plan's note or the status.
+  const pills = document.createElement('span');
+  pills.className = 'pills';
+  const pill = (text, kind) => {
+    const p = document.createElement('span');
+    p.className = 'pill' + (kind ? ' ' + kind : ''); p.append(text);
+    pills.append(p);
+    return p;
+  };
+  if (c.reviews.length) for (const r of c.reviews) pill(reviewNote(r), 'review');
+  else if (c.plan_note) pill(c.plan_note);
+  else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
+  title.append(name, area, pills);
+  return title;
+}
 function copilotLink(c) {
   const start = c.status === 'Partly' ? 'Complete the migration of' : 'Migrate';
   const task = `${start} \`${c.path}\` from Emotion to SCSS Modules`;
@@ -344,21 +366,7 @@ function openMenu(c, from) {
   picked?.classList.remove('picked');
   picked = from.closest('.wall') ? from : null;
   picked?.classList.add('picked');
-  const title = document.createElement('p'), name = document.createElement('b');
-  name.textContent = c.component;
-  // Each note in its own pill: reviews in yellow, like their outline, otherwise the plan's note or the status.
-  const pills = document.createElement('span');
-  pills.className = 'pills';
-  const pill = (text, kind) => {
-    const p = document.createElement('span');
-    p.className = 'pill' + (kind ? ' ' + kind : ''); p.append(text);
-    pills.append(p);
-    return p;
-  };
-  if (c.reviews.length) for (const r of c.reviews) pill(reviewNote(r), 'review');
-  else if (c.plan_note) pill(c.plan_note);
-  else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
-  title.append(name, pills);
+  const title = cardTitle(c);
   const actions = c.reviews.length
     ? c.reviews.map((r) => [`View pull request #${r.pull}`, pullUrl(r)])
     : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)]] : [];
@@ -381,7 +389,7 @@ let wallStop;
 draw('wall', (el) => {
   el.replaceChildren();
   const wall = document.createElement('div'), tip = document.createElement('div');
-  wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
+  wall.className = 'wall'; tip.className = 'tip card'; tip.hidden = true;
   wall.setAttribute('role', 'group');
   wall.setAttribute('aria-label', 'Components and pages. Use the arrow keys to move between them.');
   for (const c of data.components) {
@@ -421,10 +429,7 @@ draw('wall', (el) => {
     if (!t.__c) return off();
     if (t === on) return;
     off(); on = t; t.classList.add('on');
-    const b = document.createElement('b'); b.textContent = t.__c.component;
-    const area = document.createElement('div'); area.textContent = t.__c.area;
-    tip.replaceChildren(b, area, line('i-' + t.__c.status, label[t.__c.status]));
-    for (const note of [...t.__c.reviews.map(reviewNote), t.__c.plan_note].filter(Boolean)) { const n = document.createElement('div'); n.textContent = note; tip.append(n); }
+    tip.replaceChildren(cardTitle(t.__c));
     place(tip, el, t.offsetLeft + t.offsetWidth / 2, t.offsetTop);
   };
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
