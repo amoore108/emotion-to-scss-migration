@@ -488,6 +488,12 @@ draw('score', (el) => {
   const a = areaTotals(el);
   el.textContent = `${a.done} of ${a.total} (${a.total ? Math.round(100 * a.done / a.total) : 0}%)`;
 });
+// What the chart shows, for screen readers.
+function summary(weeks) {
+  const first = weeks[0], last = weeks[weeks.length - 1], left = (w) => w.partly + w.emotion;
+  return `Weekly totals by status since ${short(day(first.date))}. Fully on SCSS went from ${first.done} to ${last.done}, and the number left to do went from ${left(first)} to ${left(last)}. `
+    + `The latest week has ${last.done} fully on SCSS, ${last.partly} partially migrated and ${last.emotion} still on Emotion.`;
+}
 draw('trend', (el) => {
   el.replaceChildren();
   const weeks = data.history, W = el.clientWidth, H = 280, last = weeks[weeks.length - 1];
@@ -496,7 +502,7 @@ draw('trend', (el) => {
   const x = d3.scaleUtc(d3.extent(weeks, (d) => day(d.date)), [m.l, W - m.r]);
   const y = d3.scaleLinear([0, d3.max(weeks, (d) => d.total)], [H - m.b, m.t]).nice(4);
   const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
-    .attr('aria-label', `Weekly totals by status. The latest week has ${last.done} on SCSS, ${last.partly} partially migrated and ${last.emotion} on Emotion.`);
+    .attr('aria-label', summary(weeks));
   for (const t of y.ticks(4)) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t);
