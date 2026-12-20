@@ -61,11 +61,15 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall button{aspect-ratio:1;border-radius:4px;display:block}
 .mg .wall button{width:100%;border:0;padding:0;cursor:pointer}
 .mg :is(.wall button,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--color-fg)}
+/* GitHub's attention yellow, as on its pending review dot. */
+.mg{--review:light-dark(#bf8700,#d29922)}
+.mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--review)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
 .mg .menu a:active{background:var(--todo)}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+/* The square whose menu is open. */
+.mg .wall .picked{outline:2px solid var(--color-fg);outline-offset:2px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
 .mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
 .mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
@@ -248,8 +252,14 @@ document.querySelector('.mg').append(menu);
 // A tap can land while the page is still finishing a scroll, so ignore small movements.
 let openedAt = 0;
 addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
+// Keeps the square whose menu is open highlighted until the menu closes.
+let picked;
+menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { picked?.classList.remove('picked'); picked = null; } });
 function openMenu(c, from) {
   openedAt = scrollY;
+  picked?.classList.remove('picked');
+  picked = from.closest('.wall') ? from : null;
+  picked?.classList.add('picked');
   const title = document.createElement('p'), name = document.createElement('b');
   name.textContent = c.component;
   title.append(name, c.reviews.map(reviewNote).join('. ') || c.plan_note || label[c.status]);
