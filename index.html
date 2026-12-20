@@ -93,7 +93,7 @@ body{margin:0;background:var(--color-bg)}
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components and pages are fully on SCSS</h1>
-    <p class="sub">That's <span data-draw="pct">—</span>% of everything with its own styling in simorgh, up from <span data-draw="before">—</span> four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
+    <p class="sub">That's <span data-draw="pct">—</span>% of everything with its own styling in simorgh, up from <span data-draw="before">—</span>% four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
     <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
@@ -193,7 +193,7 @@ function totals() {
   const monthAgo = d3.utcDay.offset(day(last.date), -28);
   const before = history.filter((h) => day(h.date) <= monthAgo).pop() ?? history[0];
   const converted = components.filter((c) => c.converted).length;
-  return {...last, pct: Math.round(100 * last.done / last.total), before: before.done, converted, fresh: last.done - converted,
+  return {...last, pct: Math.round(100 * last.done / last.total), before: Math.round(100 * before.done / before.total), converted, fresh: last.done - converted,
     lines: d3.sum(components, (c) => c.style_lines)};
 }
 for (const name of ['done', 'total', 'pct', 'before', 'partly', 'emotion', 'lines', 'converted', 'fresh'])
