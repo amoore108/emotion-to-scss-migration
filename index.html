@@ -25,7 +25,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .key b{display:block;font-size:clamp(34px,6vw,56px);line-height:1;font-weight:500}
 .mg .key span{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:15px;line-height:1.3}
 .mg .key i,.mg .tip i{flex:none;width:11px;height:11px;border-radius:3px;display:inline-block}
-/* Partly sits midway between done and the Emotion grey: done mixed into the background, 63% in light mode and 58% in dark. */
+/* Partially migrated sits midway between done and the Emotion grey: done mixed into the background, 63% in light mode and 58% in dark. */
 .mg .i-Done{background:var(--done)}.mg .i-Partly{background:var(--partly)}.mg .i-Emotion{background:var(--todo)}
 .mg .areas{list-style:none;margin:12px 0 0;padding:0}
 .mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 130px;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
@@ -137,7 +137,7 @@ body{margin:0;background:var(--color-bg)}
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
       <div class="key"><b data-draw="done">—</b><span><i class="i-Done"></i>Fully on SCSS</span></div>
-      <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partly migrated</span></div>
+      <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partially migrated</span></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
     <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b> These only count as progress once their pull request merges.</span></p>
@@ -166,7 +166,7 @@ body{margin:0;background:var(--color-bg)}
         <option>Other</option>
       </select>
       <button type="button" data-show="left" aria-pressed="true">To do <span data-draw="count" data-count="left">—</span></button>
-      <button type="button" data-show="partly" aria-pressed="false">Partly migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
+      <button type="button" data-show="partly" aria-pressed="false">Partially migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
       <button type="button" data-show="review" aria-pressed="false">In review <span data-draw="count" data-count="review" style="--digits:.65em">—</span></button>
       <button type="button" data-show="blocked" aria-pressed="false">Blocked <span data-draw="count" data-count="blocked" style="--digits:.65em">—</span></button>
       <button type="button" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
@@ -182,7 +182,7 @@ body{margin:0;background:var(--color-bg)}
     <h2 id="stats-title">Progress</h2>
     <section id="areas">
       <h3 id="areas-title">By area</h3>
-      <p class="sub">Each bar shows how much of that area is done, partly migrated and still on Emotion.</p>
+      <p class="sub">Each bar shows how much of that area is done, partially migrated and still on Emotion.</p>
       <ul class="areas">
         <li>
           <div><h4>Components</h3><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
@@ -223,7 +223,7 @@ body{margin:0;background:var(--color-bg)}
   <details id="method">
     <summary>How this is counted</summary>
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
-    <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
+    <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partially migrated when it uses both approaches.</p>
     <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
@@ -253,7 +253,9 @@ for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 
 draw('percent', (el) => { const {done, total} = totals(); el.textContent = total ? Math.round(100 * done / total) : 0; });
 const day = (s) => new Date(s + 'T00:00:00Z');
 const short = d3.utcFormat('%-d %b');
-const label = {Done: 'Fully on SCSS', Partly: 'Partly migrated', Emotion: 'Still on Emotion'};
+const label = {Done: 'Fully on SCSS', Partly: 'Partially migrated', Emotion: 'Still on Emotion'};
+// The status as shown in the list. data.json keeps the shorter Partly.
+const statusName = {Done: 'Done', Partly: 'Partially', Emotion: 'Emotion'};
 function place(tip, box, x, y) {
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -381,7 +383,7 @@ const areaTotals = (el) => data.history[data.history.length - 1].areas[el.datase
 draw('split', (el) => {
   const a = areaTotals(el);
   el.setAttribute('role', 'img');
-  el.setAttribute('aria-label', `${a.done} done, ${a.partly} partly migrated, ${a.emotion} still on Emotion`);
+  el.setAttribute('aria-label', `${a.done} done, ${a.partly} partially migrated, ${a.emotion} still on Emotion`);
   el.replaceChildren(...[['done', 'Done'], ['partly', 'Partly'], ['emotion', 'Emotion']].filter(([key]) => a[key]).map(([key, status]) => {
     const i = document.createElement('i');
     i.className = 'i-' + status; i.style.flex = `${a[key]} 0 0`; i.title = `${a[key]} ${label[status].toLowerCase().replace('scss', 'SCSS').replace('emotion', 'Emotion')}`;
@@ -396,11 +398,11 @@ draw('trend', (el) => {
   el.replaceChildren();
   const weeks = data.history, W = el.clientWidth, H = 280, last = weeks[weeks.length - 1];
   const narrow = W < 560, m = {t: 12, r: narrow ? 92 : 150, b: 28, l: 34};
-  const keys = [['done', 'Done', 'SCSS'], ['partly', 'Partly', 'Partly'], ['emotion', 'Emotion', 'Emotion']];
+  const keys = [['done', 'Done', 'SCSS'], ['partly', 'Partly', 'Partially'], ['emotion', 'Emotion', 'Emotion']];
   const x = d3.scaleUtc(d3.extent(weeks, (d) => day(d.date)), [m.l, W - m.r]);
   const y = d3.scaleLinear([0, d3.max(weeks, (d) => d.total)], [H - m.b, m.t]).nice(4);
   const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
-    .attr('aria-label', `Weekly totals by status. The latest week has ${last.done} on SCSS, ${last.partly} partly migrated and ${last.emotion} on Emotion.`);
+    .attr('aria-label', `Weekly totals by status. The latest week has ${last.done} on SCSS, ${last.partly} partially migrated and ${last.emotion} on Emotion.`);
   for (const t of y.ticks(4)) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t);
@@ -445,7 +447,7 @@ draw('rows', (body) => {
     const tr = document.createElement('tr');
     for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['notes', 'm']]) {
       const td = document.createElement('td');
-      td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : f === 'component' ? '' : c[f];
+      td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : f === 'component' ? '' : f === 'status' ? statusName[c.status] : c[f];
       if (f === 'component') {
         // Opens the same menu as the squares.
         const name = document.createElement('button');
