@@ -58,8 +58,11 @@ body{margin:0;background:var(--color-bg)}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
 .mg .hint b{font-weight:500;color:var(--color-fg)}
-.mg .review-note{display:inline-flex;gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
-.mg .review-note b{font-weight:500;color:var(--color-fg)}
+.mg :is(.review-note,.pace){gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
+.mg .review-note{display:inline-flex}
+.mg .pace{display:inline-block;margin:14px 0 0}
+.mg .pace[hidden]{display:none}
+.mg :is(.review-note,.pace) b{font-weight:500;color:var(--color-fg)}
 .mg .review-note .ring{flex:none;align-self:center;margin:0}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
 .mg.loading span[data-draw=total]{min-width:1.8em}
@@ -226,6 +229,7 @@ body{margin:0;background:var(--color-bg)}
       <h3 id="trend-title">By week</h3>
       <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
       <div class="box chart" data-draw="trend"></div>
+      <p class="pace" data-draw="pace" hidden></p>
     </section>
   </section>
 
@@ -301,7 +305,20 @@ let openedAt = 0;
 addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
 // Keeps the square whose menu is open highlighted until the menu closes.
 let picked, openFrom, closing;
-menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { picked?.classList.remove('picked'); picked = null; } });
+let waiting;
+menu.addEventListener('toggle', (e) => {
+  if (e.newState !== 'closed') return;
+  picked?.classList.remove('picked'); picked = null;
+  if (waiting) {
+    const next = waiting; waiting = null;
+    setTimeout(() => {
+      // Put focus back on the redrawn copy of the square or name it was on.
+      const at = document.activeElement, path = at?.__c?.path, where = at?.closest('.wall') ? '.wall button' : '#component-table [aria-haspopup]';
+      render(next);
+      if (path) [...document.querySelectorAll(where)].find((b) => b.__c.path === path)?.focus();
+    });
+  }
+});
 // The browser closes the menu as a tap outside it starts, before the tap's click arrives. Note
 // whether that tap is on the element the menu came from, so the click can leave it closed.
 addEventListener('pointerdown', (e) => {
@@ -464,6 +481,20 @@ draw('trend', (el) => {
   };
   svg.on('pointermove', move).on('pointerdown', move).on('pointerleave', off);
 });
+// A rough finish date from the last 4 weeks. Hidden when there's no progress to go on.
+draw('pace', (el) => {
+  const weeks = data.history, last = weeks[weeks.length - 1], then = weeks[weeks.length - 5];
+  const left = (w) => w.partly + w.emotion;
+  const span = then && (day(last.date) - day(then.date)) / (7 * 24 * 60 * 60 * 1000);
+  const rate = span ? (left(then) - left(last)) / span : 0;
+  el.hidden = !(rate > 0 && left(last) > 0);
+  if (el.hidden) return;
+  const togo = Math.ceil(left(last) / rate);
+  const finish = new Date(day(last.date).getTime() + togo * 7 * 24 * 60 * 60 * 1000);
+  const b = document.createElement('b');
+  b.textContent = `About ${togo} more ${togo === 1 ? 'week' : 'weeks'} to go, finishing around ${finish.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})}.`;
+  el.replaceChildren(b, ` That's at the last 4 weeks' pace of about ${Math.round(rate)} a week, with ${num(left(last))} left to do.`);
+});
 let showing = 'left';
 const areaFilter = document.getElementById('area');
 const inArea = (c) => !areaFilter.value || c.area === areaFilter.value;
@@ -483,7 +514,7 @@ draw('rows', (body) => {
         // Opens the same menu as the squares.
         const name = document.createElement('button');
         name.className = 'name'; name.textContent = c.component; name.type = 'button';
-        name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
+        name.__c = c; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
         td.append(name);
       }
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
@@ -522,7 +553,8 @@ async function refresh() {
     });
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
     if (JSON.stringify(latest) !== JSON.stringify(data)) {
-      render(latest);
+      // Redrawing would replace the square the open menu belongs to, so wait for it to close.
+      if (menu.matches(':popover-open')) waiting = latest; else render(latest);
       remember(latest);
     }
   } catch (error) {
@@ -588,6 +620,12 @@ if (saved) render(saved);
 if (lastChecked) showChecked();
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
+// Updates start on the hour and take about a minute, and the numbers are cached for a minute or two,
+// so check again at 3 minutes past.
+(function afterUpdate() {
+  const hour = 60 * 60 * 1000, wait = (hour - (Date.now() - 3 * 60 * 1000) % hour) % hour || hour;
+  setTimeout(() => { if (!document.hidden) refresh(); afterUpdate(); }, wait);
+})();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
 </body>
