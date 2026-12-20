@@ -190,7 +190,7 @@ body{margin:0;background:var(--color-bg)}
     <summary>How this is counted</summary>
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
-    <p>In review means an open pull request, not a draft, would finish the migration, remove some of the Emotion styling or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
+    <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, remove some of the Emotion styling or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, Storybook's own code and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
   </details>
@@ -253,9 +253,20 @@ document.querySelector('.mg').append(menu);
 let openedAt = 0;
 addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
 // Keeps the square whose menu is open highlighted until the menu closes.
-let picked;
+let picked, openFrom, closing;
 menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { picked?.classList.remove('picked'); picked = null; } });
+// The browser closes the menu as a tap outside it starts, before the tap's click arrives. Note
+// whether that tap is on the element the menu came from, so the click can leave it closed.
+addEventListener('pointerdown', (e) => {
+  closing = menu.matches(':popover-open') && openFrom?.contains(e.target) ? openFrom : null;
+}, {capture: true});
+// Only that tap's click should use it: not a later click, or a key press on the square.
+addEventListener('click', () => { closing = null; });
+addEventListener('keydown', () => { closing = null; }, {capture: true});
 function openMenu(c, from) {
+  // Selecting the square or name whose menu is open closes it.
+  if (from === closing) { closing = null; if (menu.matches(':popover-open')) menu.hidePopover(); return; }
+  openFrom = from;
   openedAt = scrollY;
   picked?.classList.remove('picked');
   picked = from.closest('.wall') ? from : null;
