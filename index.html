@@ -62,7 +62,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
 .mg .hint b{font-weight:500;color:var(--color-fg)}
 .mg .review-note{gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
-.mg .review-note{display:inline-flex}
+.mg .review-note{display:inline-flex;margin:16px 0 0}
 .mg .pace{margin:0;font-size:17px;line-height:1.4;color:var(--color-fg-muted);text-wrap:pretty}
 .mg .pace b{font-weight:500;color:var(--color-fg)}
 .mg .review-note b{font-weight:500;color:var(--color-fg)}
@@ -160,13 +160,13 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partially migrated</span><small data-draw="week" data-key="partly"></small></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span><small data-draw="week" data-key="emotion"></small></div>
     </div>
-    <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b> These only count as progress once their pull request merges.</span></p>
     <p class="sub hint"><b>Select a square</b> to migrate it with Copilot or view its code.</p>
     <div class="box" data-draw="wall"></div>
     <script>
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
       document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(234)}</div>`;
     </script>
+    <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b> These only count as progress once their pull request merges.</span></p>
   </section>
 
   <details id="list" class="panel">
