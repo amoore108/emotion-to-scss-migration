@@ -78,6 +78,8 @@ body{margin:0;background:var(--color-bg)}
 .mg .menu .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 9%,var(--cds-surface-popover))}
 .mg .menu .pill.review{background:color-mix(in srgb,var(--review) 24%,var(--cds-surface-popover))}
 .mg .menu .pill i{flex:none;width:10px;height:10px;border-radius:3px}
+/* The Emotion grey is close to the pill's, so use a stronger grey here. A filled square, not an outline, so it doesn't look like a checkbox. */
+.mg .menu .pill i.i-Emotion{background:color-mix(in srgb,var(--color-fg) 35%,var(--color-bg))}
 .mg .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--color-fg);text-decoration:none}
 .mg .menu a:hover{background:var(--todo)}
 .mg .menu a:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
