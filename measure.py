@@ -34,6 +34,8 @@ AREAS = [
 ROOTS = ['src/app', 'ws-nextjs-app']
 PLAN = 'docs/SCSS-Modules-Migration.mdx'
 SIMORGH = 'bbc/simorgh'
+# The branch the numbers are measured on. Only pull requests into it count as in review.
+BRANCH = 'latest'
 DATA = pathlib.Path(__file__).with_name('data.json')
 
 IGNORED = re.compile(
@@ -226,10 +228,11 @@ def effect_of(before, after):
 
 
 def find_reviews(files, components):
-    """Returns {folder: [{pull, effect}]} for open pull requests that aren't drafts."""
+    """Returns {folder: [{pull, effect}]} for open pull requests into BRANCH that aren't drafts."""
     reviews = collections.defaultdict(list)
     for pull in github_pages('pulls'):
-        if pull['draft']:
+        # A pull request into another branch wouldn't change BRANCH when it merges.
+        if pull['draft'] or pull['base']['ref'] != BRANCH:
             continue
         after = classify(apply_pull(files, pull))
         for path, before in components.items():

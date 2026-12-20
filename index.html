@@ -190,7 +190,7 @@ body{margin:0;background:var(--color-bg)}
     <summary>How this is counted</summary>
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
-    <p>In review means an open pull request, not a draft, would finish the migration, remove some of the Emotion styling or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
+    <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, remove some of the Emotion styling or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, Storybook's own code and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
   </details>
