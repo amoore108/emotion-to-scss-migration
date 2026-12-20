@@ -28,7 +28,11 @@ body{margin:0;background:var(--color-bg)}
 .mg .i-Done{background:var(--done)}.mg .i-Partly{background:var(--partly)}.mg .i-Emotion{background:var(--todo)}
 .mg .areas{list-style:none;margin:12px 0 0;padding:0}
 .mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 130px;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
-.mg h3{font-size:16px;line-height:1.4;font-weight:500;margin:0}
+/* By area and By week, inside the Progress group, look like the other section headings. */
+.mg h3{font-size:20px;line-height:1.3;font-weight:500;margin:0 0 4px}
+.mg h4{font-size:16px;line-height:1.4;font-weight:500;margin:0}
+.mg #stats{display:grid;gap:32px}
+.mg #stats-title{font-size:clamp(24px,3vw,28px);line-height:1.2;margin:0;border-top:1px solid var(--color-border-line);padding-top:24px}
 .mg .areas .sub{font-size:14px}
 .mg .areas code{display:block}
 .mg .split{display:flex;gap:2px;height:16px}
@@ -144,44 +148,6 @@ body{margin:0;background:var(--color-bg)}
     </script>
   </section>
 
-  <section id="areas">
-    <h2 id="areas-title">By area</h2>
-    <p class="sub">Each bar shows how much of that area is done, partly migrated and still on Emotion.</p>
-    <ul class="areas">
-      <li>
-        <div><h3>Components</h3><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
-        <div class="split" data-draw="split" data-area="Components"></div>
-        <p class="score"><b data-draw="score" data-area="Components">—</b></p>
-      </li>
-      <li>
-        <div><h3>Legacy</h3><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
-        <div class="split" data-draw="split" data-area="Legacy"></div>
-        <p class="score"><b data-draw="score" data-area="Legacy">—</b></p>
-      </li>
-      <li>
-        <div><h3>Next.js app</h3><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
-        <div class="split" data-draw="split" data-area="Next.js app"></div>
-        <p class="score"><b data-draw="score" data-area="Next.js app">—</b></p>
-      </li>
-      <li>
-        <div><h3>Pages</h3><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
-        <div class="split" data-draw="split" data-area="Pages"></div>
-        <p class="score"><b data-draw="score" data-area="Pages">—</b></p>
-      </li>
-      <li>
-        <div><h3>Other</h3><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
-        <div class="split" data-draw="split" data-area="Other"></div>
-        <p class="score"><b data-draw="score" data-area="Other">—</b></p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="trend">
-    <h2 id="trend-title">Progress by week</h2>
-    <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
-    <div class="box chart" data-draw="trend"></div>
-  </section>
-
   <details id="list" class="panel">
     <summary>
       <h2 id="list-title">Full list</h2>
@@ -210,6 +176,48 @@ body{margin:0;background:var(--color-bg)}
     </table>
     </div>
   </details>
+
+  <section id="stats" aria-labelledby="stats-title">
+    <h2 id="stats-title">Progress</h2>
+    <section id="areas">
+      <h3 id="areas-title">By area</h3>
+      <p class="sub">Each bar shows how much of that area is done, partly migrated and still on Emotion.</p>
+      <ul class="areas">
+        <li>
+          <div><h4>Components</h3><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
+          <div class="split" data-draw="split" data-area="Components"></div>
+          <p class="score"><b data-draw="score" data-area="Components">—</b></p>
+        </li>
+        <li>
+          <div><h4>Legacy</h3><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
+          <div class="split" data-draw="split" data-area="Legacy"></div>
+          <p class="score"><b data-draw="score" data-area="Legacy">—</b></p>
+        </li>
+        <li>
+          <div><h4>Next.js app</h3><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
+          <div class="split" data-draw="split" data-area="Next.js app"></div>
+          <p class="score"><b data-draw="score" data-area="Next.js app">—</b></p>
+        </li>
+        <li>
+          <div><h4>Pages</h3><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
+          <div class="split" data-draw="split" data-area="Pages"></div>
+          <p class="score"><b data-draw="score" data-area="Pages">—</b></p>
+        </li>
+        <li>
+          <div><h4>Other</h3><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
+          <div class="split" data-draw="split" data-area="Other"></div>
+          <p class="score"><b data-draw="score" data-area="Other">—</b></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="trend">
+      <h3 id="trend-title">By week</h3>
+      <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
+      <div class="box chart" data-draw="trend"></div>
+    </section>
+  </section>
+
 
   <details id="method">
     <summary>How this is counted</summary>
