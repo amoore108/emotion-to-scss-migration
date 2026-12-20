@@ -414,8 +414,8 @@ async function refresh() {
     show('problem', data ? "Couldn't check for newer numbers." : "Couldn't load the numbers from GitHub. Try again in a few minutes.");
   }
   try {
-    const {workflow_runs: [run]} = await getJson(`https://api.github.com/repos/${own}/actions/workflows/update.yml/runs?status=success&per_page=1`);
-    show('checked', run ? `Last checked ${when(new Date(run.updated_at))}. Updates hourly.` : '');
+    const {checked_at} = await getJson('/api/checked');
+    show('checked', checked_at ? `Last checked ${when(new Date(checked_at))}. Updates hourly.` : '');
   } catch (error) {
     console.error(error);
     show('checked', "Couldn't find out when this was last checked.");
