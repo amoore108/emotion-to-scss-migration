@@ -58,11 +58,11 @@ body{margin:0;background:var(--color-bg)}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
 .mg .hint b{font-weight:500;color:var(--color-fg)}
-.mg :is(.review-note,.pace){gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
+.mg .review-note{gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
 .mg .review-note{display:inline-flex}
-.mg .pace{display:inline-block;margin:14px 0 0}
-.mg .pace[hidden]{display:none}
-.mg :is(.review-note,.pace) b{font-weight:500;color:var(--color-fg)}
+.mg .pace{margin:0;font-size:17px;line-height:1.4;color:var(--color-fg-muted);text-wrap:pretty}
+.mg .pace b{font-weight:500;color:var(--color-fg)}
+.mg .review-note b{font-weight:500;color:var(--color-fg)}
 .mg .review-note .ring{flex:none;align-self:center;margin:0}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
 .mg.loading span[data-draw=total]{min-width:1.8em}
@@ -146,6 +146,7 @@ body{margin:0;background:var(--color-bg)}
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="percent">—</span>% of components and pages are fully on SCSS</h1>
+    <p class="pace" data-draw="pace" hidden></p>
     <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
@@ -229,7 +230,6 @@ body{margin:0;background:var(--color-bg)}
       <h3 id="trend-title">By week</h3>
       <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
       <div class="box chart" data-draw="trend"></div>
-      <p class="pace" data-draw="pace" hidden></p>
     </section>
   </section>
 
@@ -241,6 +241,7 @@ body{margin:0;background:var(--color-bg)}
     <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
+    <p>The finish estimate divides what's left to do, everything not fully on SCSS, by how much that fell each week over the last 4 weeks. It's hidden when it hasn't fallen.</p>
   </details>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
@@ -492,8 +493,8 @@ draw('pace', (el) => {
   const togo = Math.ceil(left(last) / rate);
   const finish = new Date(day(last.date).getTime() + togo * 7 * 24 * 60 * 60 * 1000);
   const b = document.createElement('b');
-  b.textContent = `About ${togo} more ${togo === 1 ? 'week' : 'weeks'} to go, finishing around ${finish.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})}.`;
-  el.replaceChildren(b, ` That's at the last 4 weeks' pace of about ${Math.round(rate)} a week, with ${num(left(last))} left to do.`);
+  b.textContent = `About ${togo} more ${togo === 1 ? 'week' : 'weeks'} to go, finishing around ${finish.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})}`;
+  el.replaceChildren(b, `, at the last 4 weeks' pace of about ${Math.round(rate)} a week.`);
 });
 let showing = 'left';
 const areaFilter = document.getElementById('area');
