@@ -74,6 +74,10 @@ body{margin:0;background:var(--color-bg)}
 .mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
 .mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
 .mg .menu p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
+.mg .menu .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mg .menu .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 9%,var(--cds-surface-popover))}
+.mg .menu .pill.review{background:color-mix(in srgb,var(--review) 24%,var(--cds-surface-popover))}
+.mg .menu .pill i{flex:none;width:10px;height:10px;border-radius:3px}
 .mg .menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--color-fg);text-decoration:none}
 .mg .menu a:hover{background:var(--todo)}
 .mg .menu a:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
@@ -273,7 +277,19 @@ function openMenu(c, from) {
   picked?.classList.add('picked');
   const title = document.createElement('p'), name = document.createElement('b');
   name.textContent = c.component;
-  title.append(name, c.reviews.map(reviewNote).join('. ') || c.plan_note || label[c.status]);
+  // Each note in its own pill: reviews in yellow, like their outline, otherwise the plan's note or the status.
+  const pills = document.createElement('span');
+  pills.className = 'pills';
+  const pill = (text, kind) => {
+    const p = document.createElement('span');
+    p.className = 'pill' + (kind ? ' ' + kind : ''); p.append(text);
+    pills.append(p);
+    return p;
+  };
+  if (c.reviews.length) for (const r of c.reviews) pill(reviewNote(r), 'review');
+  else if (c.plan_note) pill(c.plan_note);
+  else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
+  title.append(name, pills);
   const actions = c.reviews.length
     ? c.reviews.map((r) => [`View pull request #${r.pull}`, pullUrl(r)])
     : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)]] : [];
