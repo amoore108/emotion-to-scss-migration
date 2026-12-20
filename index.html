@@ -51,13 +51,14 @@ body{margin:0;background:var(--color-bg)}
 .mg #checked{margin:8px 0 0}
 .mg .problem{margin-top:12px;padding:10px 14px;border:1px solid var(--color-border-line);border-radius:8px}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
-.mg .wall a{aspect-ratio:1;border-radius:4px;display:block}
-.mg :is(.wall,.menu) a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.mg .wall a.reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--color-fg)}
+.mg .wall :is(a,button){aspect-ratio:1;border-radius:4px;display:block}
+.mg .wall button{width:100%;border:0;padding:0;cursor:pointer}
+.mg :is(.wall button,.wall a,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--color-fg)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
-.mg .wall a:active{opacity:.6}
+.mg .wall :is(a,button):active{opacity:.6}
 .mg .menu a:active{background:var(--todo)}
-.mg .wall a.on,.mg .wall a:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
 .mg .menu{position:fixed;inset:auto;margin:0;width:270px;background:var(--cds-surface-popover);color:var(--color-fg);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:12px;padding:6px;font-size:15px;line-height:1.5}
 .mg .menu p{margin:0;padding:6px 10px;font-size:13px;color:var(--color-fg-muted);overflow-wrap:anywhere}
@@ -102,7 +103,7 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partly migrated</span></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
-    <p class="sub hint">Select a square to open its code on <code>latest</code>. Some can also be migrated with GitHub Copilot.</p>
+    <p class="sub hint">Select an unfinished square to migrate it with GitHub Copilot or view its code. Finished squares open their code on <code>latest</code>.</p>
     <p class="sub hint"><i class="ring"></i> In review: <span data-draw="reviewing">—</span>. These only count as progress once their pull request merges.</p>
     <div class="box" data-draw="wall"></div>
     <script>
@@ -214,10 +215,10 @@ function line(cls, text) {
   const d = document.createElement('div'), i = document.createElement('i'), s = document.createElement('span');
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
-const repo = 'https://github.com/bbc/simorgh/tree/latest/';
+const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
 let closeOnScroll;
-const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.area === 'Components' && c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
-const hasMenu = (c) => canMigrate(c) || c.reviews.length > 0;
+const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
+const hasMenu = (c) => c.status !== 'Done';
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
 function copilotLink(c) {
@@ -238,8 +239,8 @@ function openMenu(menu, square) {
   title.append(name, c.reviews.map(reviewNote).join('. ') || c.plan_note || label[c.status]);
   const actions = c.reviews.length
     ? c.reviews.map((r) => [`View pull request #${r.pull}`, pullUrl(r)])
-    : [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)]];
-  const links = [...actions, ['View code', square.href]].map(([text, href]) => {
+    : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)]] : [];
+  const links = [...actions, ['View code', codeUrl(c)]].map(([text, href]) => {
     const a = document.createElement('a');
     a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
     a.onclick = () => menu.hidePopover();
@@ -259,12 +260,13 @@ draw('wall', (el) => {
   menu.className = 'menu'; menu.popover = 'auto'; menu.setAttribute('role', 'dialog');
   wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
   wall.setAttribute('role', 'group');
-  wall.setAttribute('aria-label', 'Components and pages, linked to their code on latest');
+  wall.setAttribute('aria-label', 'Components and pages');
   for (const c of data.components) {
-    const a = document.createElement('a');
+    // Unfinished squares are buttons, so selecting one can only ever open its menu.
+    const a = document.createElement(hasMenu(c) ? 'button' : 'a');
     a.className = 'i-' + c.status + (c.reviews.length ? ' reviewing' : '');
-    a.href = repo + c.path.split('/').map(encodeURIComponent).join('/');
-    a.target = '_blank'; a.rel = 'noopener';
+    if (hasMenu(c)) a.type = 'button';
+    else { a.href = codeUrl(c); a.target = '_blank'; a.rel = 'noopener'; }
     a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${c.reviews.length ? ', in review' : ''}`);
     if (hasMenu(c)) a.setAttribute('aria-haspopup', 'dialog');
     a.__c = c; wall.append(a);
@@ -287,9 +289,7 @@ draw('wall', (el) => {
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
   wall.onclick = (e) => {
-    const modified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
-    if (!e.target.__c || modified || !hasMenu(e.target.__c)) return;
-    e.preventDefault();
+    if (!e.target.__c || !hasMenu(e.target.__c)) return;
     off();
     openedAt = scrollY;
     openMenu(menu, e.target);
