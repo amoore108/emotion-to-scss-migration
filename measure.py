@@ -36,6 +36,15 @@ USES_EMOTION = re.compile(
 USES_SCSS = re.compile(r"""\.module\.s?css['"]""")
 EMOTION_TEMPLATE = re.compile(r'(?:\bstyled(?:\.\w+|\([^`]*?\))(?:\.attrs\([^`]*?\))?|\bcss|\bkeyframes)`[^`]*`')
 STYLE_FILE = re.compile(r'(^|[/.])styles?\.[tj]sx?$')
+# Why an item can use Emotion but have no style lines. The first match wins.
+NO_LINES_NOTES = [
+    (r'\bcss\(\{', 'Has Emotion styles that the line count misses'),
+    (r'@emotion/(server|cache)', 'Sets up Emotion for the app'),
+    (r'\bcss\?:', 'No Emotion styles of its own, but accepts them from other components'),
+    (r"""[\s{]css=\{|from\s+['"][^'"]*styles?['"]""", 'Uses Emotion styles from another folder'),
+    (r'\buseTheme\b', 'No Emotion styles of its own, but reads the theme from Emotion'),
+    (r'\bTheme\b', "Only uses Emotion's theme type"),
+]
 
 
 def git(repo, *args, stdin=None):
@@ -75,11 +84,15 @@ def emotion_lines(path, text):
     return sum(match.count('\n') + 1 for match in EMOTION_TEMPLATE.findall(text))
 
 
+def no_lines_note(text):
+    return next((note for pattern, note in NO_LINES_NOTES if re.search(pattern, text)), '')
+
+
 def classify(files):
-    """Returns {folder: {area, component, status, style_lines}} for every folder with its own styling."""
+    """Returns {folder: {area, component, status, style_lines, lines_note}} for every folder with its own styling."""
     components = AREAS[0][1][0]
     indexed = {p.rsplit('/', 1)[0] for p in files if re.search(r'/index\.[tj]sx?$', p)}
-    found = collections.defaultdict(lambda: {'emotion': False, 'scss': False, 'lines': 0})
+    found = collections.defaultdict(lambda: {'emotion': False, 'scss': False, 'lines': 0, 'text': ''})
     for path, text in files.items():
         folder = path.rsplit('/', 1)[0]
         if path.startswith(components):
@@ -91,7 +104,9 @@ def classify(files):
         if path.endswith('.scss'):
             unit['scss'] = True
             continue
-        unit['emotion'] |= bool(STYLE_FILE.search(path) or USES_EMOTION.search(text))
+        if STYLE_FILE.search(path) or USES_EMOTION.search(text):
+            unit['emotion'] = True
+            unit['text'] += text
         unit['scss'] |= bool(USES_SCSS.search(text))
         unit['lines'] += emotion_lines(path, text)
     result = {}
@@ -103,6 +118,7 @@ def classify(files):
                 'area': area,
                 'status': 'Partly' if u['emotion'] and u['scss'] else 'Emotion' if u['emotion'] else 'Done',
                 'style_lines': u['lines'] if u['emotion'] else 0,
+                'lines_note': no_lines_note(u['text']) if u['emotion'] and not u['lines'] else '',
             }
     return result
 
