@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/update.mjs": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "update-numbers": {
+      "schedule": "0 * * * *",
+      "function": "api/update"
+    }
+  }
+}
