@@ -139,7 +139,7 @@ body{margin:0;background:var(--color-bg)}
 .mg summary{cursor:pointer;font-weight:500}
 .mg :is(.foot,details) a{color:var(--color-fg);text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px}
 .mg :is(.foot,details) a:hover{text-decoration-color:currentColor}
-.mg .foot a svg{width:12px;height:12px;margin-left:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
+.mg :is(.foot,details) a svg{width:12px;height:12px;margin-left:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
 .mg .foot{margin-top:28px;font-size:14px;color:var(--color-fg-muted)}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
 /* The full list: a bordered panel with a heading, so it stands out more than How this is counted. */
@@ -260,7 +260,7 @@ body{margin:0;background:var(--color-bg)}
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
     <p>The finish estimate divides what's left to do, everything not fully on SCSS, by how much that fell each week over the last 4 weeks. It's hidden when it hasn't fallen.</p>
-    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py"><code>measure.py</code></a>, which runs every hour.</p>
+    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every hour.</p>
   </details>
   <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
 </div>
