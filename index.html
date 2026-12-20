@@ -283,11 +283,16 @@ const short = d3.utcFormat('%-d %b');
 const label = {Done: 'Fully on SCSS', Partly: 'Partially migrated', Emotion: 'Still on Emotion'};
 // The status as shown in the list. data.json keeps the shorter Partly.
 const statusName = {Done: 'Done', Partly: 'Partially', Emotion: 'Emotion'};
-function place(tip, box, x, y) {
+// Below the square, like the menu, unless there's no room for the menu's links there too.
+// Selecting the square then opens the menu in the same place, so the links just appear.
+const LINKS = 110;
+function place(tip, box, sq) {
   tip.hidden = false;
-  const w = tip.offsetWidth, h = tip.offsetHeight;
-  tip.style.left = Math.max(0, Math.min(x - w / 2, box.clientWidth - w)) + 'px';
-  tip.style.top = (y - h - 10 < -60 ? y + 34 : y - h - 10) + 'px';
+  const w = tip.offsetWidth, h = tip.offsetHeight, at = sq.getBoundingClientRect();
+  const below = at.bottom + 6 + h + LINKS <= innerHeight || at.top - 6 - h < 0;
+  tip.dataset.side = below ? 'below' : 'above';
+  tip.style.left = Math.max(0, Math.min(sq.offsetLeft + sq.offsetWidth / 2 - w / 2, box.clientWidth - w)) + 'px';
+  tip.style.top = (below ? sq.offsetTop + sq.offsetHeight + 6 : sq.offsetTop - h - 6) + 'px';
 }
 function line(cls, text) {
   const d = document.createElement('div'), i = document.createElement('i'), s = document.createElement('span');
@@ -369,7 +374,7 @@ addEventListener('pointerdown', (e) => {
 // Only that tap's click should use it: not a later click, or a key press on the square.
 addEventListener('click', () => { closing = null; });
 addEventListener('keydown', () => { closing = null; }, {capture: true});
-function openMenu(c, from) {
+function openMenu(c, from, like) {
   // Selecting the square or name whose menu is open closes it.
   if (from === closing) { closing = null; if (menu.matches(':popover-open')) menu.hidePopover(); return; }
   openFrom = from;
@@ -391,8 +396,14 @@ function openMenu(c, from) {
   menu.replaceChildren(title, ...links);
   menu.showPopover();
   const at = from.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, W = document.documentElement.clientWidth;
-  menu.style.left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, W - w - 8)) + 'px';
-  menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
+  if (like) {
+    // Same left edge, and the edge next to the square stays put.
+    menu.style.left = Math.max(8, Math.min(like.at.left, W - w - 8)) + 'px';
+    menu.style.top = Math.max(8, like.side === 'below' ? like.at.top : like.at.bottom - h) + 'px';
+  } else {
+    menu.style.left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, W - w - 8)) + 'px';
+    menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
+  }
   links[0].focus({preventScroll: true});
 }
 // The squares are one Tab stop: arrow keys move between them. Remember which one had it across redraws.
@@ -441,14 +452,22 @@ draw('wall', (el) => {
     if (t === on) return;
     off(); on = t; t.classList.add('on');
     tip.replaceChildren(cardTitle(t.__c));
-    place(tip, el, t.offsetLeft + t.offsetWidth / 2, t.offsetTop);
+    place(tip, el, t);
   };
+  const tooltipAt = () => tip.hidden ? null : {at: tip.getBoundingClientRect(), side: tip.dataset.side};
+  let pressed;
+  wall.addEventListener('pointerdown', () => { pressed = tooltipAt(); }, {capture: true});
+  wall.addEventListener('keydown', () => { pressed = undefined; }, {capture: true});
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
   wall.onclick = (e) => {
     if (!e.target.__c) return;
+    // Open the menu where the tooltip is, if it's showing. Moving focus from another square can
+    // hide it before the click, so use where it was when the press started.
+    const like = pressed !== undefined ? pressed : tooltipAt();
+    pressed = undefined;
     off();
-    openMenu(e.target.__c, e.target);
+    openMenu(e.target.__c, e.target, like);
   };
   el.append(wall, tip);
 });
