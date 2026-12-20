@@ -58,12 +58,12 @@ body{margin:0;background:var(--color-bg)}
 .mg #checked{margin:8px 0 0}
 .mg .problem{margin-top:12px;padding:10px 14px;border:1px solid var(--color-border-line);border-radius:8px}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
-.mg .wall :is(a,button){aspect-ratio:1;border-radius:4px;display:block}
+.mg .wall button{aspect-ratio:1;border-radius:4px;display:block}
 .mg .wall button{width:100%;border:0;padding:0;cursor:pointer}
-.mg :is(.wall button,.wall a,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg :is(.wall button,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--color-fg)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
-.mg .wall :is(a,button):active{opacity:.6}
+.mg .wall button:active{opacity:.6}
 .mg .menu a:active{background:var(--todo)}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
@@ -227,7 +227,6 @@ function line(cls, text) {
 }
 const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
 const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
-const hasMenu = (c) => c.status !== 'Done';
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
 function copilotLink(c) {
@@ -278,13 +277,12 @@ draw('wall', (el) => {
   wall.setAttribute('role', 'group');
   wall.setAttribute('aria-label', 'Components and pages');
   for (const c of data.components) {
-    // Unfinished squares are buttons, so selecting one can only ever open its menu.
-    const a = document.createElement(hasMenu(c) ? 'button' : 'a');
+    // Every square is a button that opens its menu, so nothing opens a new tab by surprise.
+    const a = document.createElement('button');
     a.className = 'i-' + c.status + (c.reviews.length ? ' reviewing' : '');
-    if (hasMenu(c)) a.type = 'button';
-    else { a.href = codeUrl(c); a.target = '_blank'; a.rel = 'noopener'; }
+    a.type = 'button';
     a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${c.reviews.length ? ', in review' : ''}`);
-    if (hasMenu(c)) a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-haspopup', 'dialog');
     a.__c = c; wall.append(a);
   }
   let on;
@@ -305,7 +303,7 @@ draw('wall', (el) => {
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
   wall.onclick = (e) => {
-    if (!e.target.__c || !hasMenu(e.target.__c)) return;
+    if (!e.target.__c) return;
     off();
     openMenu(e.target.__c, e.target);
   };
@@ -381,11 +379,10 @@ draw('rows', (body) => {
       const td = document.createElement('td');
       td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : f === 'component' ? '' : c[f];
       if (f === 'component') {
-        // Like the squares: unfinished ones open the menu, finished ones open their code.
-        const name = document.createElement(hasMenu(c) ? 'button' : 'a');
-        name.className = 'name'; name.textContent = c.component;
-        if (hasMenu(c)) { name.type = 'button'; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name); }
-        else { name.href = codeUrl(c); name.target = '_blank'; name.rel = 'noopener'; }
+        // Opens the same menu as the squares.
+        const name = document.createElement('button');
+        name.className = 'name'; name.textContent = c.component; name.type = 'button';
+        name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
         td.append(name);
       }
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
