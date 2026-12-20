@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Emotion to SCSS migration</title>
+<meta name="description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated hourly.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Emotion to SCSS migration">
+<meta property="og:description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated hourly.">
+<meta property="og:url" content="https://emotion-to-scss-migration.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="fetch" crossorigin href="/api/data">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist.woff2">
 <link rel="preload" as="script" crossorigin="anonymous" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" href="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js">
@@ -12,7 +19,7 @@
 @font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Arial sized to match Geist, so the layout doesn't move when the font arrives. */
 @font-face{font-family:"Geist Fallback";src:local("Arial");size-adjust:104.76%;ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%}
-:root{--accent:light-dark(#1f9254,#3fb950);color-scheme:light dark;--color-bg:light-dark(#fff,#0b0b0b);--color-fg:light-dark(#141413,#f5f5f3);--color-fg-muted:light-dark(#5f5e5a,#a3a29d);--color-border-line:light-dark(#dddcd7,#30302e);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:var(--color-border-line);--cds-surface-popover:light-dark(#fff,#1c1c1b);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0/.18);--font:Geist,"Geist Fallback",system-ui,sans-serif}
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%;--accent:light-dark(#1f9254,#3fb950);color-scheme:light dark;--color-bg:light-dark(#fff,#0b0b0b);--color-fg:light-dark(#141413,#f5f5f3);--color-fg-muted:light-dark(#5f5e5a,#a3a29d);--color-border-line:light-dark(#dddcd7,#30302e);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:var(--color-border-line);--cds-surface-popover:light-dark(#fff,#1c1c1b);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0/.18);--font:Geist,"Geist Fallback",system-ui,sans-serif}
 body{margin:0;background:var(--color-bg)}
 .mg{max-width:1200px;margin:auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px)}
 .mg{--done:var(--accent);--partly:light-dark(#72ba93,#297033);--todo:color-mix(in srgb,var(--color-fg) 13%,var(--color-bg));color:var(--color-fg);font-family:var(--font);display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
@@ -104,6 +111,7 @@ body{margin:0;background:var(--color-bg)}
 .mg th{text-align:start;font-weight:500;font-size:13px;color:var(--color-fg-muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line)}
 .mg td{padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);line-height:1.35;overflow-wrap:anywhere;vertical-align:top}
 .mg .c1{width:42%}.mg .c2{width:13%}.mg .c3{width:13%}
+.mg td.s{overflow-wrap:normal}
 .mg :is(th.c3,td.n){text-align:end;padding-inline-end:24px}
 .mg td.n{font-variant-numeric:tabular-nums}
 .mg td.m{color:var(--color-fg-muted)}
@@ -125,7 +133,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .panel-body{padding:0 20px 8px}
 .mg .panel-body>p.sub{margin-top:0}
 @media(prefers-reduced-motion:reduce){.mg .panel>summary::after{transition:none}}
-@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) 125px}.mg .areas .split{grid-row:2;grid-column:1/-1}.mg table{font-size:13px}.mg .c1{width:34%}.mg .c2{width:19%}.mg .c3{width:18%}.mg :is(th.c3,td.n){padding-inline-end:12px}}
+@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) 125px}.mg .areas .split{grid-row:2;grid-column:1/-1}.mg table{font-size:13px}.mg :is(th,td){padding-inline-end:8px}.mg .c1{width:30%}.mg .c2{width:24%}.mg .c3{width:18%}.mg :is(th.c3,td.n){padding-inline-end:12px}}
 </style>
 </head>
 <body>
@@ -340,12 +348,14 @@ function openMenu(c, from) {
   menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
   links[0].focus({preventScroll: true});
 }
+// The squares are one Tab stop: arrow keys move between them. Remember which one had it across redraws.
+let wallStop;
 draw('wall', (el) => {
   el.replaceChildren();
   const wall = document.createElement('div'), tip = document.createElement('div');
   wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
   wall.setAttribute('role', 'group');
-  wall.setAttribute('aria-label', 'Components and pages');
+  wall.setAttribute('aria-label', 'Components and pages. Use the arrow keys to move between them.');
   for (const c of data.components) {
     // Every square is a button that opens its menu, so nothing opens a new tab by surprise.
     const a = document.createElement('button');
@@ -353,8 +363,27 @@ draw('wall', (el) => {
     a.type = 'button';
     a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${c.reviews.length ? ', in review' : ''}`);
     a.setAttribute('aria-haspopup', 'dialog');
+    a.tabIndex = -1;
     a.__c = c; wall.append(a);
   }
+  const squares = [...wall.children];
+  const stop = squares.find((b) => b.__c.path === wallStop) || squares[0];
+  if (stop) stop.tabIndex = 0;
+  const move = (to) => {
+    for (const b of squares) b.tabIndex = -1;
+    to.tabIndex = 0; to.focus(); wallStop = to.__c.path;
+  };
+  wall.addEventListener('focusin', (e) => { if (e.target.__c) { for (const b of squares) b.tabIndex = b === e.target ? 0 : -1; wallStop = e.target.__c.path; } });
+  wall.addEventListener('keydown', (e) => {
+    const i = squares.indexOf(e.target);
+    if (i < 0) return;
+    // Squares in the first row share its top edge, which gives the number of columns.
+    const columns = squares.filter((b) => b.offsetTop === squares[0].offsetTop).length;
+    const j = {ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + columns, ArrowUp: i - columns, Home: 0, End: squares.length - 1}[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    if (j >= 0 && j < squares.length) move(squares[j]);
+  });
   let on;
   const off = () => { on?.classList.remove('on'); on = null; tip.hidden = true; };
   const show = (e) => {
@@ -445,7 +474,7 @@ draw('rows', (body) => {
   if (!rows.length) return full('Nothing matches these filters.');
   body.replaceChildren(...rows.map((c) => {
     const tr = document.createElement('tr');
-    for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['notes', 'm']]) {
+    for (const [f, cls] of [['component', ''], ['status', 's'], ['style_lines', 'n'], ['notes', 'm']]) {
       const td = document.createElement('td');
       td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : f === 'component' ? '' : f === 'status' ? statusName[c.status] : c[f];
       if (f === 'component') {
