@@ -2,7 +2,7 @@
 
 A dashboard showing how much of [bbc/simorgh](https://github.com/bbc/simorgh) has moved from Emotion to SCSS Modules: https://emotion-to-scss-migration.vercel.app
 
-- `measure.py` counts every styled component and page, by area, and writes `data.json`.
+- `measure.py` counts every styled component and page, by area, and writes `data.json`. It also checks simorgh's open pull requests, apart from drafts, for migrations that are in review.
 - `.github/workflows/update.yml` runs it against simorgh's `latest` branch and commits `data.json` if it changed.
 - `api/update.mjs` starts that workflow. Vercel Schedules calls it every hour, as set in `vercel.json`.
 - `index.html` is the page. It reads `data.json` from this repo's `main` branch, so new numbers don't need a deployment.

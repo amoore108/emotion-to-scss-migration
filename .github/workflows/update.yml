@@ -26,6 +26,8 @@ jobs:
             docs
           persist-credentials: false
       - run: python3 measure.py simorgh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Commit the new numbers
         run: |
           if git diff --quiet data.json; then
