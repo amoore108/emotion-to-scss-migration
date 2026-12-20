@@ -918,7 +918,12 @@
    "style_lines": 117,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14868,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -1011,7 +1016,12 @@
    "style_lines": 66,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14868,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -2038,7 +2048,12 @@
    "style_lines": 28,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14868,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
