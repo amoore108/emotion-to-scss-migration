@@ -82,7 +82,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall button{width:100%;border:0;padding:0;cursor:pointer}
 .mg :is(.wall button,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* GitHub's attention yellow, as on its pending review dot. */
-.mg{--review:light-dark(#bf8700,#d29922)}
+.mg{--review:light-dark(#bf8700,#d29922);--blocked:light-dark(#cf222e,#f85149)}
 .mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--review)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
@@ -97,6 +97,8 @@ body{margin:0;background:var(--color-bg)}
 .mg :is(.menu,.card) p b{display:block;font-size:15px;font-weight:500;color:var(--color-fg)}
 .mg :is(.menu,.card) .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mg :is(.menu,.card) .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;font-size:13px;line-height:1.4;color:var(--color-fg);background:color-mix(in srgb,var(--color-fg) 9%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) .pill.blocked{background:color-mix(in srgb,var(--blocked) 20%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) .pill svg{flex:none;width:14px;height:14px;align-self:flex-start;margin-top:2px;fill:var(--blocked)}
 .mg :is(.menu,.card) .pill.review{background:color-mix(in srgb,var(--review) 24%,var(--cds-surface-popover))}
 .mg :is(.menu,.card) .pill i{flex:none;width:10px;height:10px;border-radius:3px}
 /* The Emotion grey is close to the pill's, so use a stronger grey here. A filled square, not an outline, so it doesn't look like a checkbox. */
@@ -292,9 +294,17 @@ function line(cls, text) {
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
 const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
-const canMigrate = (c) => !c.reviews.length && c.status !== 'Done' && !c.plan_note.startsWith('Blocked');
+// Blocked items still get the link: their note is shown as a warning above it.
+const canMigrate = (c) => !c.reviews.length && c.status !== 'Done';
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
+// A warning triangle for blocked notes.
+function warning() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<path d="M6.46 1.9a1.75 1.75 0 0 1 3.08 0l6.23 11.13A1.75 1.75 0 0 1 14.23 15.6H1.77a1.75 1.75 0 0 1-1.54-2.57ZM8 5a.75.75 0 0 0-.75.75v3.5a.75.75 0 0 0 1.5 0v-3.5A.75.75 0 0 0 8 5Zm0 7.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/>';
+  return svg;
+}
 // The name, area and notes at the top of the menu, and in the tooltip over a square, so they match.
 function cardTitle(c) {
   const title = document.createElement('p'), name = document.createElement('b'), area = document.createElement('span');
@@ -310,6 +320,7 @@ function cardTitle(c) {
     return p;
   };
   if (c.reviews.length) for (const r of c.reviews) pill(reviewNote(r), 'review');
+  else if (c.plan_note.startsWith('Blocked')) pill(c.plan_note, 'blocked').prepend(warning());
   else if (c.plan_note) pill(c.plan_note);
   else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
   title.append(name, area, pills);
