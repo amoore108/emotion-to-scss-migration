@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Emotion to SCSS migration</title>
-<link rel="preload" as="fetch" crossorigin href="https://raw.githubusercontent.com/amoore108/emotion-to-scss-migration/main/data.json">
+<link rel="preload" as="fetch" crossorigin href="/api/data">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist.woff2">
 <link rel="preload" as="script" crossorigin="anonymous" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" href="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js">
 <style>
@@ -402,7 +402,11 @@ async function getJson(url) {
 }
 async function refresh() {
   try {
-    const latest = await getJson(`https://raw.githubusercontent.com/${own}/main/data.json`);
+    // GitHub is the backup, in case this site's endpoint is down.
+    const latest = await getJson('/api/data').catch((error) => {
+      console.warn(error);
+      return getJson(`https://raw.githubusercontent.com/${own}/main/data.json`);
+    });
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
     if (JSON.stringify(latest) !== JSON.stringify(data)) {
       render(latest);
