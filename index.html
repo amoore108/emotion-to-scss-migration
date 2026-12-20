@@ -292,7 +292,7 @@ function line(cls, text) {
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
 const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
-const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
+const canMigrate = (c) => !c.reviews.length && c.status !== 'Done' && !c.plan_note.startsWith('Blocked');
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
 // The name, area and notes at the top of the menu, and in the tooltip over a square, so they match.
