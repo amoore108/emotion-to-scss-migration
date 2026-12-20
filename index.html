@@ -403,7 +403,8 @@ async function refresh() {
     show('checked', "Couldn't find out when this was last checked.");
   }
 }
-const when = (date) => date.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const when = (date) => {
+  const time = {hour: '2-digit', minute: '2-digit'};
   return date.toDateString() === new Date().toDateString()
     ? `today at ${date.toLocaleTimeString('en-GB', time)}`
     : date.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', ...time});
