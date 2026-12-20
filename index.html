@@ -46,7 +46,6 @@ body{margin:0;background:var(--color-bg)}
 .mg.loading h1 span[data-draw=total]{min-width:1.65em}
 .mg.loading span[data-draw=lines]{min-width:2.6em}
 .mg.loading .tabs span[data-draw]{min-width:var(--digits)}
-.mg.loading span[data-draw=asof]{min-width:15em}
 .mg.loading tbody{display:block;min-height:60vh}
 .mg .wall i{aspect-ratio:1;border-radius:4px;background:var(--todo)}
 .mg #checked{margin:8px 0 0}
@@ -93,7 +92,6 @@ body{margin:0;background:var(--color-bg)}
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components and pages are fully on SCSS</h1>
-    <p class="sub">That's <span data-draw="pct">—</span>% of everything with its own styling in simorgh, up from <span data-draw="before">—</span> four weeks earlier. Counted on <code>latest</code> at <span data-draw="asof">—</span>.</p>
     <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
@@ -165,7 +163,7 @@ body{margin:0;background:var(--color-bg)}
       <button type="button" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
     </div>
     <table id="component-table">
-      <thead><tr><th class="c1">Name</th><th class="c2">Status</th><th class="c3">Style lines</th><th>Note from the plan</th></tr></thead>
+      <thead><tr><th class="c1">Name</th><th class="c2">Status</th><th class="c3">Style lines</th><th>Additional notes</th></tr></thead>
       <tbody data-draw="rows"></tbody>
     </table>
   </section>
@@ -175,7 +173,7 @@ body{margin:0;background:var(--color-bg)}
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, Storybook's own code and the SCSS theme and example folders are ignored.</p>
-    <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. A zero means Emotion is only used in some other way. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
+    <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
   </details>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
@@ -190,18 +188,15 @@ const redraw = (name) => {
 const num = d3.format(',');
 function totals() {
   const {components, history} = data, last = history[history.length - 1];
-  const monthAgo = d3.utcDay.offset(day(last.date), -28);
-  const before = history.filter((h) => day(h.date) <= monthAgo).pop() ?? history[0];
   const converted = components.filter((c) => c.converted).length;
-  return {...last, pct: Math.round(100 * last.done / last.total), before: before.done, converted, fresh: last.done - converted,
+  return {...last, converted, fresh: last.done - converted,
     lines: d3.sum(components, (c) => c.style_lines)};
 }
-for (const name of ['done', 'total', 'pct', 'before', 'partly', 'emotion', 'lines', 'converted', 'fresh'])
+for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
 const day = (s) => new Date(s + 'T00:00:00Z');
-const long = d3.utcFormat('%-d %B %Y'), short = d3.utcFormat('%-d %b');
+const short = d3.utcFormat('%-d %b');
 const label = {Done: 'Fully on SCSS', Partly: 'Partly migrated', Emotion: 'Still on Emotion'};
-draw('asof', (el) => { el.textContent = `${data.commit.slice(0, 10)}, ${long(day(data.date))}`; });
 function place(tip, box, x, y) {
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -360,9 +355,9 @@ draw('rows', (body) => {
   const max = d3.max(data.components, (c) => c.style_lines) || 1;
   body.replaceChildren(...rows.map((c) => {
     const tr = document.createElement('tr');
-    for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['plan_note', 'm']]) {
+    for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['notes', 'm']]) {
       const td = document.createElement('td');
-      td.className = cls; td.textContent = c[f];
+      td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : c[f];
       if (f === 'component' && c.area !== 'Components') { const s = document.createElement('small'); s.textContent = c.area; td.append(s); }
       if (f === 'style_lines') td.style.setProperty('--w', c.style_lines / max);
       tr.append(td);
@@ -420,7 +415,7 @@ function render(next) {
   Object.keys(drawings).forEach(redraw);
 }
 // Change the key if the shape of data.json changes, so old copies aren't used.
-const savedKey = 'migration-data-2';
+const savedKey = 'migration-data-3';
 function remember(next) {
   try {
     localStorage.setItem(savedKey, JSON.stringify(next));
