@@ -117,7 +117,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart{min-height:280px;margin-top:16px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
 .mg .chart text{font-size:13px;font-family:var(--font);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
-.mg .chart .lab{fill:var(--color-fg)}
+.mg .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--color-fg-muted)}
+.mg .legend span{display:inline-flex;align-items:center;gap:7px}
+.mg .legend i{width:11px;height:11px;border-radius:3px}
 .mg .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
 .mg .tabs select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
 .mg .tabs button span{--digits:1.9em;display:inline-block;margin-inline-start:3px;opacity:.65;font-variant-numeric:tabular-nums}
@@ -248,6 +250,7 @@ body{margin:0;background:var(--color-bg)}
       <h3 id="trend-title">By week</h3>
       <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
       <div class="box chart" data-draw="trend"></div>
+      <p class="legend" aria-hidden="true"><span><i class="i-Done"></i>Fully on SCSS</span><span><i class="i-Partly"></i>Partially migrated</span><span><i class="i-Emotion"></i>Still on Emotion</span></p>
     </section>
   </section>
 
@@ -521,7 +524,7 @@ function summary(weeks) {
 draw('trend', (el) => {
   el.replaceChildren();
   const weeks = data.history, W = el.clientWidth, H = 280, last = weeks[weeks.length - 1];
-  const narrow = W < 560, m = {t: 12, r: narrow ? 92 : 150, b: 28, l: 34};
+  const narrow = W < 560, m = {t: 12, r: 12, b: 28, l: 34};
   const keys = [['done', 'Done', 'SCSS'], ['partly', 'Partly', 'Partially'], ['emotion', 'Emotion', 'Emotion']];
   const x = d3.scaleUtc(d3.extent(weeks, (d) => day(d.date)), [m.l, W - m.r]);
   const y = d3.scaleLinear([0, d3.max(weeks, (d) => d.total)], [H - m.b, m.t]).nice(4);
@@ -536,9 +539,6 @@ draw('trend', (el) => {
   const fill = {done: 'var(--done)', partly: 'var(--partly)', emotion: 'var(--todo)'};
   stack.forEach((s, i) => {
     svg.append('path').attr('d', area(s)).style('fill', fill[s.key]).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5);
-    const e = s[s.length - 1];
-    svg.append('text').attr('class', 'lab').attr('x', W - m.r + 10).attr('y', y((e[0] + e[1]) / 2)).attr('dy', '.35em')
-      .text(`${last[s.key]} ${narrow ? keys[i][2] : label[keys[i][1]].toLowerCase().replace('scss', 'SCSS').replace('emotion', 'Emotion')}`);
   });
   for (const t of x.ticks(d3.utcMonth.every(narrow ? 2 : 1)))
     svg.append('text').attr('x', x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%b')(t));
