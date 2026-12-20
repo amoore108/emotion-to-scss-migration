@@ -12,10 +12,10 @@
 @font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Arial sized to match Geist, so the layout doesn't move when the font arrives. */
 @font-face{font-family:"Geist Fallback";src:local("Arial");size-adjust:104.76%;ascent-override:95.94%;descent-override:28.16%;line-gap-override:0%}
-:root{--accent:#4a8ae6;color-scheme:light dark;--color-bg:light-dark(#fff,#0b0b0b);--color-fg:light-dark(#141413,#f5f5f3);--color-fg-muted:light-dark(#5f5e5a,#a3a29d);--color-border-line:light-dark(#dddcd7,#30302e);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:var(--color-border-line);--cds-surface-popover:light-dark(#fff,#1c1c1b);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0/.18);--font:Geist,"Geist Fallback",system-ui,sans-serif}
+:root{--accent:#1f9254;color-scheme:light dark;--color-bg:light-dark(#fff,#0b0b0b);--color-fg:light-dark(#141413,#f5f5f3);--color-fg-muted:light-dark(#5f5e5a,#a3a29d);--color-border-line:light-dark(#dddcd7,#30302e);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:var(--color-border-line);--cds-surface-popover:light-dark(#fff,#1c1c1b);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 16px rgb(0 0 0/.18);--font:Geist,"Geist Fallback",system-ui,sans-serif}
 body{margin:0;background:var(--color-bg)}
 .mg{max-width:1200px;margin:auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,32px)}
-.mg{--done:var(--accent);--partly:color-mix(in srgb,var(--accent) 42%,var(--color-bg));--todo:color-mix(in srgb,var(--color-fg) 13%,var(--color-bg));color:var(--color-fg);font-family:var(--font);display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.mg{--done:var(--accent);--partly:color-mix(in srgb,var(--accent) 50%,var(--color-bg));--todo:color-mix(in srgb,var(--color-fg) 13%,var(--color-bg));color:var(--color-fg);font-family:var(--font);display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
 .mg *{box-sizing:border-box}
 .mg h1{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:500;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
 .mg h2{font-size:20px;line-height:1.3;font-weight:500;margin:0 0 4px}
@@ -82,7 +82,7 @@ body{margin:0;background:var(--color-bg)}
 .mg th{text-align:start;font-weight:500;font-size:13px;color:var(--color-fg-muted);padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border-line)}
 .mg td{padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);line-height:1.35;overflow-wrap:anywhere;vertical-align:top}
 .mg .c1{width:38%}.mg .c2{width:13%}.mg .c3{width:25%}
-.mg td.n{font-variant-numeric:tabular-nums;background:linear-gradient(var(--partly),var(--partly)) 44px 14px/calc((100% - 60px)*var(--w,0)) 10px no-repeat}
+.mg td.n{font-variant-numeric:tabular-nums;background:linear-gradient(var(--todo),var(--todo)) 44px 14px/calc((100% - 60px)*var(--w,0)) 10px no-repeat}
 .mg td.m{color:var(--color-fg-muted)}
 .mg td.m a{color:var(--color-fg)}
 .mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
