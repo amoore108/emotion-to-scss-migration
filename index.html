@@ -30,6 +30,7 @@ body{margin:0;background:var(--color-bg)}
 .mg h2{font-size:20px;line-height:1.3;font-weight:500;margin:0 0 4px}
 .mg p{margin:0;line-height:1.5}
 .mg .sub{color:var(--color-fg-muted);max-width:68ch}
+.mg .pace{margin:12px 0 0}
 .mg .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 20px}
 .mg .key b{display:block;font-size:clamp(34px,6vw,56px);line-height:1;font-weight:500}
 .mg .key span{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:15px;line-height:1.3}
@@ -226,6 +227,7 @@ body{margin:0;background:var(--color-bg)}
       <h3 id="trend-title">By week</h3>
       <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
       <div class="box chart" data-draw="trend"></div>
+      <p class="sub pace" data-draw="pace" hidden></p>
     </section>
   </section>
 
@@ -301,7 +303,20 @@ let openedAt = 0;
 addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
 // Keeps the square whose menu is open highlighted until the menu closes.
 let picked, openFrom, closing;
-menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { picked?.classList.remove('picked'); picked = null; } });
+let waiting;
+menu.addEventListener('toggle', (e) => {
+  if (e.newState !== 'closed') return;
+  picked?.classList.remove('picked'); picked = null;
+  if (waiting) {
+    const next = waiting; waiting = null;
+    setTimeout(() => {
+      // Put focus back on the redrawn copy of the square or name it was on.
+      const at = document.activeElement, path = at?.__c?.path, where = at?.closest('.wall') ? '.wall button' : '#component-table [aria-haspopup]';
+      render(next);
+      if (path) [...document.querySelectorAll(where)].find((b) => b.__c.path === path)?.focus();
+    });
+  }
+});
 // The browser closes the menu as a tap outside it starts, before the tap's click arrives. Note
 // whether that tap is on the element the menu came from, so the click can leave it closed.
 addEventListener('pointerdown', (e) => {
@@ -464,6 +479,18 @@ draw('trend', (el) => {
   };
   svg.on('pointermove', move).on('pointerdown', move).on('pointerleave', off);
 });
+// A rough finish date from the last 4 weeks. Hidden when there's no progress to go on.
+draw('pace', (el) => {
+  const weeks = data.history, last = weeks[weeks.length - 1], then = weeks[weeks.length - 5];
+  const left = (w) => w.partly + w.emotion;
+  const span = then && (day(last.date) - day(then.date)) / (7 * 24 * 60 * 60 * 1000);
+  const rate = span ? (left(then) - left(last)) / span : 0;
+  el.hidden = !(rate > 0 && left(last) > 0);
+  if (el.hidden) return;
+  const togo = Math.ceil(left(last) / rate);
+  const finish = new Date(day(last.date).getTime() + togo * 7 * 24 * 60 * 60 * 1000);
+  el.textContent = `At the last 4 weeks' pace of about ${Math.round(rate)} a week, the ${num(left(last))} left to do would take about ${togo} more ${togo === 1 ? 'week' : 'weeks'}, finishing around ${finish.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})}.`;
+});
 let showing = 'left';
 const areaFilter = document.getElementById('area');
 const inArea = (c) => !areaFilter.value || c.area === areaFilter.value;
@@ -483,7 +510,7 @@ draw('rows', (body) => {
         // Opens the same menu as the squares.
         const name = document.createElement('button');
         name.className = 'name'; name.textContent = c.component; name.type = 'button';
-        name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
+        name.__c = c; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
         td.append(name);
       }
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
@@ -522,7 +549,8 @@ async function refresh() {
     });
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
     if (JSON.stringify(latest) !== JSON.stringify(data)) {
-      render(latest);
+      // Redrawing would replace the square the open menu belongs to, so wait for it to close.
+      if (menu.matches(':popover-open')) waiting = latest; else render(latest);
       remember(latest);
     }
   } catch (error) {
@@ -588,6 +616,12 @@ if (saved) render(saved);
 if (lastChecked) showChecked();
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
+// Updates start on the hour and take about a minute, and the numbers are cached for a minute or two,
+// so check again at 3 minutes past.
+(function afterUpdate() {
+  const hour = 60 * 60 * 1000, wait = (hour - (Date.now() - 3 * 60 * 1000) % hour) % hour || hour;
+  setTimeout(() => { if (!document.hidden) refresh(); afterUpdate(); }, wait);
+})();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
 </body>
