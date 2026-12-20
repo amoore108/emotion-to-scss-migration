@@ -253,9 +253,20 @@ document.querySelector('.mg').append(menu);
 let openedAt = 0;
 addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
 // Keeps the square whose menu is open highlighted until the menu closes.
-let picked;
+let picked, openFrom, closing;
 menu.addEventListener('toggle', (e) => { if (e.newState === 'closed') { picked?.classList.remove('picked'); picked = null; } });
+// The browser closes the menu as a tap outside it starts, before the tap's click arrives. Note
+// whether that tap is on the element the menu came from, so the click can leave it closed.
+addEventListener('pointerdown', (e) => {
+  closing = menu.matches(':popover-open') && openFrom?.contains(e.target) ? openFrom : null;
+}, {capture: true});
+// Only that tap's click should use it: not a later click, or a key press on the square.
+addEventListener('click', () => { closing = null; });
+addEventListener('keydown', () => { closing = null; }, {capture: true});
 function openMenu(c, from) {
+  // Selecting the square or name whose menu is open closes it.
+  if (from === closing) { closing = null; if (menu.matches(':popover-open')) menu.hidePopover(); return; }
+  openFrom = from;
   openedAt = scrollY;
   picked?.classList.remove('picked');
   picked = from.closest('.wall') ? from : null;
