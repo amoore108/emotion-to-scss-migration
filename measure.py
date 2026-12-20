@@ -6,14 +6,22 @@ In src/app/components, a component is a folder with an index file and its own st
 folders count towards the nearest component above them. Other areas rarely use index files, so there
 every folder that contains styled files counts. Tests, stories, mocks, fixtures and the SCSS theme and
 example folders are ignored.
+
+Simorgh's open pull requests are read from GitHub. Set GITHUB_TOKEN to avoid its limit for anonymous
+requests.
 """
 import collections
+import concurrent.futures
 import datetime
+import itertools
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
+import urllib.request
 
 # The first matching area wins.
 AREAS = [
@@ -25,6 +33,7 @@ AREAS = [
 ]
 ROOTS = ['src/app', 'ws-nextjs-app']
 PLAN = 'docs/SCSS-Modules-Migration.mdx'
+SIMORGH = 'bbc/simorgh'
 DATA = pathlib.Path(__file__).with_name('data.json')
 
 IGNORED = re.compile(
@@ -53,12 +62,17 @@ def git(repo, *args, stdin=None):
     ).stdout
 
 
+def matters(path):
+    in_root = path.startswith(tuple(f'{root}/' for root in ROOTS))
+    return bool(in_root and re.search(r'\.(tsx?|jsx?|scss)$', path) and not IGNORED.search(path))
+
+
 def read_files(repo, ref='HEAD'):
     """Returns {path: contents} for the files that matter."""
     entries = []
     for line in git(repo, '-c', 'core.quotePath=false', 'ls-tree', '-r', ref, *ROOTS).decode().splitlines():
         meta, path = line.split('\t')
-        if re.search(r'\.(tsx?|jsx?|scss)$', path) and not IGNORED.search(path):
+        if matters(path):
             entries.append((path, meta.split()[2]))
     out = git(repo, 'cat-file', '--batch', stdin=''.join(f'{sha}\n' for _, sha in entries).encode())
     files, position = {}, 0
@@ -165,10 +179,71 @@ def note_for(name, notes):
     return ''
 
 
+def github_pages(path):
+    """Yields every item of a paginated list from simorgh's GitHub API."""
+    headers = {'Accept': 'application/vnd.github+json'}
+    if os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    for page in itertools.count(1):
+        query = urllib.parse.urlencode({'state': 'open', 'per_page': 100, 'page': page})
+        url = f'https://api.github.com/repos/{SIMORGH}/{path}?{query}'
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+            items = json.load(response)
+        yield from items
+        if len(items) < 100:
+            return
+
+
+def read_file_at(commit, path):
+    url = f'https://raw.githubusercontent.com/{SIMORGH}/{commit}/{urllib.parse.quote(path)}'
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return response.read().decode('utf8', 'replace')
+
+
+def apply_pull(files, pull):
+    """Returns a copy of files with the pull request's changes."""
+    files, changed = dict(files), []
+    for file in github_pages(f"pulls/{pull['number']}/files"):
+        if file['status'] in ('removed', 'renamed'):
+            files.pop(file.get('previous_filename', file['filename']), None)
+        if file['status'] != 'removed' and matters(file['filename']):
+            changed.append(file['filename'])
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        files.update(zip(changed, pool.map(lambda path: read_file_at(pull['head']['sha'], path), changed)))
+    return files
+
+
+def effect_of(before, after):
+    """How a pull request moves an unfinished item forward, or None if it doesn't."""
+    if after is None:
+        return 'removes'
+    if after['status'] == 'Done':
+        return 'finishes'
+    # Only adding SCSS next to the Emotion styles isn't a migration.
+    if after['status'] == 'Partly' and after['style_lines'] < before['style_lines']:
+        return 'reduces'
+    return None
+
+
+def find_reviews(files, components):
+    """Returns {folder: [{pull, effect}]} for open pull requests that aren't drafts."""
+    reviews = collections.defaultdict(list)
+    for pull in github_pages('pulls'):
+        if pull['draft']:
+            continue
+        after = classify(apply_pull(files, pull))
+        for path, before in components.items():
+            effect = effect_of(before, after.get(path)) if before['status'] != 'Done' else None
+            if effect:
+                reviews[path].append({'pull': pull['number'], 'effect': effect})
+    return reviews
+
+
 def main(repo):
     previous = json.loads(DATA.read_text())
     commit, date = git(repo, 'log', '-1', '--format=%H %cs', 'HEAD').decode().split()
-    components = classify(read_files(repo))
+    files = read_files(repo)
+    components = classify(files)
     if len(components) < previous['history'][-1]['total'] / 2:
         sys.exit(f'Only found {len(components)} components, so something is wrong. Nothing was updated.')
 
@@ -181,6 +256,7 @@ def main(repo):
         print("::warning::Couldn't read the blocked and deferred lists in the migration plan. Keeping the old notes.")
         notes = previous['plan_notes']
 
+    reviews = find_reviews(files, components)
     rows = []
     for path, c in components.items():
         done = c['status'] == 'Done'
@@ -189,6 +265,7 @@ def main(repo):
             'path': path,
             **c,
             'plan_note': note_for(c['component'], notes) if in_plan else '',
+            'reviews': reviews.get(path, []),
             'converted': done and path in ever_emotion,
         })
     order = ['Done', 'Partly', 'Emotion']

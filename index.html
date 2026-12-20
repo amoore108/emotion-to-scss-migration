@@ -53,6 +53,8 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
 .mg .wall a{aspect-ratio:1;border-radius:4px;display:block}
 .mg :is(.wall,.menu) a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg .wall a.reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--color-fg)}
+.mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall a:active{opacity:.6}
 .mg .menu a:active{background:var(--todo)}
 .mg .wall a.on,.mg .wall a:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
@@ -81,6 +83,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .c1{width:38%}.mg .c2{width:13%}.mg .c3{width:25%}
 .mg td.n{font-variant-numeric:tabular-nums;background:linear-gradient(var(--partly),var(--partly)) 44px 14px/calc((100% - 60px)*var(--w,0)) 10px no-repeat}
 .mg td.m{color:var(--color-fg-muted)}
+.mg td.m a{color:var(--color-fg)}
 .mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
 .mg summary{cursor:pointer;font-weight:500}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
@@ -100,6 +103,7 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
     <p class="sub hint">Select a square to open its code on <code>latest</code>. Some can also be migrated with GitHub Copilot.</p>
+    <p class="sub hint"><i class="ring"></i> In review: <span data-draw="reviewing">—</span>. These only count as progress once their pull request merges.</p>
     <div class="box" data-draw="wall"></div>
     <script>
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
@@ -159,6 +163,7 @@ body{margin:0;background:var(--color-bg)}
       </select>
       <button type="button" data-show="left" aria-pressed="true">To do <span data-draw="count" data-count="left">—</span></button>
       <button type="button" data-show="partly" aria-pressed="false">Partly migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
+      <button type="button" data-show="review" aria-pressed="false">In review <span data-draw="count" data-count="review" style="--digits:.65em">—</span></button>
       <button type="button" data-show="blocked" aria-pressed="false">Blocked <span data-draw="count" data-count="blocked" style="--digits:.65em">—</span></button>
       <button type="button" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
     </div>
@@ -172,6 +177,7 @@ body{margin:0;background:var(--color-bg)}
     <summary>How this is counted</summary>
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partly migrated when it uses both approaches.</p>
+    <p>In review means an open pull request, not a draft, would finish the migration, remove some of the Emotion styling or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, Storybook's own code and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
   </details>
@@ -190,9 +196,10 @@ function totals() {
   const {components, history} = data, last = history[history.length - 1];
   const converted = components.filter((c) => c.converted).length;
   return {...last, converted, fresh: last.done - converted,
+    reviewing: components.filter((c) => c.reviews.length).length,
     lines: d3.sum(components, (c) => c.style_lines)};
 }
-for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh'])
+for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh', 'reviewing'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
 const day = (s) => new Date(s + 'T00:00:00Z');
 const short = d3.utcFormat('%-d %b');
@@ -209,7 +216,10 @@ function line(cls, text) {
 }
 const repo = 'https://github.com/bbc/simorgh/tree/latest/';
 let closeOnScroll;
-const canMigrate = (c) => c.status === 'Partly' || (c.area === 'Components' && c.status === 'Emotion' && !c.plan_note.startsWith('Blocked'));
+const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.area === 'Components' && c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
+const hasMenu = (c) => canMigrate(c) || c.reviews.length > 0;
+const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
+const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
 function copilotLink(c) {
   const start = c.status === 'Partly' ? 'Complete the migration of' : 'Migrate';
   const guidance = {
@@ -224,8 +234,11 @@ function copilotLink(c) {
 function openMenu(menu, square) {
   const c = square.__c, title = document.createElement('p'), name = document.createElement('b');
   name.textContent = c.component;
-  title.append(name, c.plan_note || label[c.status]);
-  const links = [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)], ['View code', square.href]].map(([text, href]) => {
+  title.append(name, c.reviews.map(reviewNote).join('. ') || c.plan_note || label[c.status]);
+  const actions = c.reviews.length
+    ? c.reviews.map((r) => [`View pull request #${r.pull}`, pullUrl(r)])
+    : [[c.status === 'Partly' ? 'Complete migration with Copilot' : 'Migrate with Copilot', copilotLink(c)]];
+  const links = [...actions, ['View code', square.href]].map(([text, href]) => {
     const a = document.createElement('a');
     a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
     a.onclick = () => menu.hidePopover();
@@ -248,11 +261,11 @@ draw('wall', (el) => {
   wall.setAttribute('aria-label', 'Components and pages, linked to their code on latest');
   for (const c of data.components) {
     const a = document.createElement('a');
-    a.className = 'i-' + c.status;
+    a.className = 'i-' + c.status + (c.reviews.length ? ' reviewing' : '');
     a.href = repo + c.path.split('/').map(encodeURIComponent).join('/');
     a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}`);
-    if (canMigrate(c)) a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${c.reviews.length ? ', in review' : ''}`);
+    if (hasMenu(c)) a.setAttribute('aria-haspopup', 'dialog');
     a.__c = c; wall.append(a);
   }
   let on;
@@ -267,14 +280,14 @@ draw('wall', (el) => {
     const b = document.createElement('b'); b.textContent = t.__c.component;
     const area = document.createElement('div'); area.textContent = t.__c.area;
     tip.replaceChildren(b, area, line('i-' + t.__c.status, label[t.__c.status]));
-    if (t.__c.plan_note) { const n = document.createElement('div'); n.textContent = t.__c.plan_note; tip.append(n); }
+    for (const note of [...t.__c.reviews.map(reviewNote), t.__c.plan_note].filter(Boolean)) { const n = document.createElement('div'); n.textContent = note; tip.append(n); }
     place(tip, el, t.offsetLeft + t.offsetWidth / 2, t.offsetTop);
   };
   wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
   wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
   wall.onclick = (e) => {
     const modified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
-    if (!e.target.__c || modified || !canMigrate(e.target.__c)) return;
+    if (!e.target.__c || modified || !hasMenu(e.target.__c)) return;
     e.preventDefault();
     off();
     openedAt = scrollY;
@@ -346,7 +359,7 @@ let showing = 'left';
 const areaFilter = document.getElementById('area');
 const inArea = (c) => !areaFilter.value || c.area === areaFilter.value;
 areaFilter.addEventListener('change', () => { if (data) { redraw('count'); redraw('rows'); } });
-const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
+const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', review: (c) => c.reviews.length > 0, blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
 draw('count', (el) => { el.textContent = num(data.components.filter((c) => keep[el.dataset.count](c) && inArea(c)).length); });
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.append(td); body.replaceChildren(tr); };
@@ -358,6 +371,11 @@ draw('rows', (body) => {
     for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['notes', 'm']]) {
       const td = document.createElement('td');
       td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : c[f];
+      if (f === 'notes') for (const r of [...c.reviews].reverse()) {
+        const note = document.createElement('div'), a = document.createElement('a');
+        a.href = pullUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = `#${r.pull}`;
+        note.append(`${reviewNote(r)} (`, a, ')'); td.prepend(note);
+      }
       if (f === 'component' && c.area !== 'Components') { const s = document.createElement('small'); s.textContent = c.area; td.append(s); }
       if (f === 'style_lines') td.style.setProperty('--w', c.style_lines / max);
       tr.append(td);
@@ -385,7 +403,7 @@ async function refresh() {
   try {
     const latest = await getJson(`https://raw.githubusercontent.com/${own}/main/data.json`);
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
-    if (latest.commit !== data?.commit) {
+    if (JSON.stringify(latest) !== JSON.stringify(data)) {
       render(latest);
       remember(latest);
     }
@@ -415,7 +433,7 @@ function render(next) {
   Object.keys(drawings).forEach(redraw);
 }
 // Change the key if the shape of data.json changes, so old copies aren't used.
-const savedKey = 'migration-data-3';
+const savedKey = 'migration-data-4';
 function remember(next) {
   try {
     localStorage.setItem(savedKey, JSON.stringify(next));
