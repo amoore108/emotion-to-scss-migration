@@ -45,6 +45,7 @@ body{margin:0;background:var(--color-bg)}
 .mg.loading h1 span[data-draw=done]{min-width:1.1em}
 .mg.loading h1 span[data-draw=total]{min-width:1.65em}
 .mg.loading span[data-draw=lines]{min-width:2.6em}
+.mg.loading .tabs span[data-draw]{min-width:var(--digits)}
 .mg.loading span[data-draw=asof]{min-width:15em}
 .mg.loading tbody{display:block;min-height:60vh}
 .mg .wall i{aspect-ratio:1;border-radius:4px;background:var(--todo)}
@@ -71,6 +72,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart .lab{fill:var(--color-fg)}
 .mg .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
 .mg .tabs select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
+.mg .tabs button span{--digits:1.9em;display:inline-block;margin-inline-start:3px;opacity:.65;font-variant-numeric:tabular-nums}
 .mg .tabs button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--color-border-line);background:transparent;color:var(--color-fg);cursor:pointer}
 .mg .tabs button[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
 .mg .tabs :is(button,select):focus-visible{outline:2px solid var(--done);outline-offset:2px}
@@ -157,10 +159,10 @@ body{margin:0;background:var(--color-bg)}
         <option>Pages</option>
         <option>Other</option>
       </select>
-      <button type="button" data-show="left" aria-pressed="true">To do</button>
-      <button type="button" data-show="partly" aria-pressed="false">Partly migrated</button>
-      <button type="button" data-show="blocked" aria-pressed="false">Blocked</button>
-      <button type="button" data-show="done" aria-pressed="false">Done</button>
+      <button type="button" data-show="left" aria-pressed="true">To do <span data-draw="count" data-count="left">—</span></button>
+      <button type="button" data-show="partly" aria-pressed="false">Partly migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
+      <button type="button" data-show="blocked" aria-pressed="false">Blocked <span data-draw="count" data-count="blocked" style="--digits:.65em">—</span></button>
+      <button type="button" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
     </div>
     <table id="component-table">
       <thead><tr><th class="c1">Name</th><th class="c2">Status</th><th class="c3">Style lines</th><th>Note from the plan</th></tr></thead>
@@ -347,11 +349,13 @@ draw('trend', (el) => {
 });
 let showing = 'left';
 const areaFilter = document.getElementById('area');
-areaFilter.addEventListener('change', () => { if (data) redraw('rows'); });
+const inArea = (c) => !areaFilter.value || c.area === areaFilter.value;
+areaFilter.addEventListener('change', () => { if (data) { redraw('count'); redraw('rows'); } });
 const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
+draw('count', (el) => { el.textContent = num(data.components.filter((c) => keep[el.dataset.count](c) && inArea(c)).length); });
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.append(td); body.replaceChildren(tr); };
-  const rows = data.components.filter((c) => keep[showing](c) && (!areaFilter.value || c.area === areaFilter.value)).sort((a, b) => b.style_lines - a.style_lines || d3.ascending(a.component, b.component));
+  const rows = data.components.filter((c) => keep[showing](c) && inArea(c)).sort((a, b) => b.style_lines - a.style_lines || d3.ascending(a.component, b.component));
   if (!rows.length) return full('Nothing matches these filters.');
   const max = d3.max(data.components, (c) => c.style_lines) || 1;
   body.replaceChildren(...rows.map((c) => {
