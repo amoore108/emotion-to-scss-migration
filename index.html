@@ -340,7 +340,19 @@ function copilotLink(c) {
     Components: `${task} using the \`migrate-component-to-scss-modules\` skill. Stop and report if its triage step says the component is blocked.`,
     Legacy: `${task} and move it out of \`src/app/legacy\` into \`src/app/components\`, using the \`modernise-legacy-component\` skill. Update everything that imports it and delete the legacy copy. Stop and report if it's blocked, or if other legacy code has to move first.`,
   }[c.area] ?? `${task}. Follow \`.github/instructions/styling-standards.instructions.md\` and the SCSS already in the folder. The \`migrate-component-to-scss-modules\` skill doesn't cover this folder, so only use it as a reference for mapping tokens.`;
-  const prompt = `${request} If any of its files are still JavaScript, including tests and stories, convert them to TypeScript. Follow \`.github/instructions/component-standards.instructions.md\` and the TypeScript section of \`docs/Coding-Standards/React-Components.mdx\`.`;
+  // What the dashboard knows: the plan's note, what's left, and when it will count as done.
+  const [kind, reason] = c.plan_note.split(/: (.*)/s);
+  const plan = {
+    Blocked: `The migration plan marks this as blocked: ${reason}. Check whether that's still true before changing anything. If it is, stop and explain what has to happen first.`,
+    Deferred: `The migration plan defers this for now (${reason}). Say so before you start, in case it should wait.`,
+  }[kind] ?? '';
+  const left = [
+    c.status === 'Partly' && c.style_lines ? `About ${c.style_lines} ${c.style_lines === 1 ? 'line' : 'lines'} of Emotion styling remain.` : '',
+    c.lines_note ? `${c.lines_note}.` : '',
+    c.status === 'Partly' ? "Keep the SCSS that's already there." : '',
+  ].filter(Boolean).join(' ');
+  const done = "It's only finished when no `@emotion` imports, Emotion style files or `css` props are left in it.";
+  const prompt = [request, plan, left, done, `If any of its files are still JavaScript, including tests and stories, convert them to TypeScript. Follow \`.github/instructions/component-standards.instructions.md\` and the TypeScript section of \`docs/Coding-Standards/React-Components.mdx\`.`].filter(Boolean).join(' ');
   const session = Object.entries({repo: 'bbc/simorgh', branch: 'latest', mode: 'interactive', prompt})
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
   return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);
