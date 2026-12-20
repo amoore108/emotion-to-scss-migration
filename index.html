@@ -128,6 +128,8 @@ body{margin:0;background:var(--color-bg)}
 .mg td.n{font-variant-numeric:tabular-nums}
 .mg td.m{color:var(--color-fg-muted)}
 .mg td.m a{color:var(--color-fg)}
+.mg td .warn{color:var(--color-fg)}
+.mg td .warn svg{width:13px;height:13px;margin-right:5px;vertical-align:-1px;fill:var(--blocked)}
 .mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
 .mg summary{cursor:pointer;font-weight:500}
 .mg :is(.foot,details) a{color:var(--color-fg);text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px}
@@ -570,6 +572,12 @@ draw('rows', (body) => {
         name.className = 'name'; name.textContent = c.component; name.type = 'button';
         name.__c = c; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name);
         td.append(name);
+      }
+      // Blocked notes as a warning, like in the menu.
+      if (f === 'notes' && c.plan_note.startsWith('Blocked')) {
+        const warn = document.createElement('span');
+        warn.className = 'warn'; warn.append(warning(), c.plan_note);
+        td.replaceChildren(warn, ...(c.lines_note ? [`. ${c.lines_note}`] : []));
       }
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
         const note = document.createElement('div'), a = document.createElement('a');
