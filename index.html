@@ -38,6 +38,9 @@ body{margin:0;background:var(--color-bg)}
 .mg.loading .split{background:var(--todo);border-radius:3px}
 .mg.loading .areas b[data-draw]{min-width:7em}
 .mg td small{display:block;font-size:13px;color:var(--color-fg-muted)}
+.mg .name{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px;touch-action:manipulation}
+.mg .name:hover{text-decoration-color:currentColor}
+.mg .name:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px;border-radius:2px}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
@@ -152,7 +155,7 @@ body{margin:0;background:var(--color-bg)}
 
   <section id="list">
     <h2 id="list-title">Full list</h2>
-    <p class="sub">Largest first, by lines of Emotion styling. <span data-draw="lines">—</span> lines are left in total.</p>
+    <p class="sub">Largest first, by lines of Emotion styling. <span data-draw="lines">—</span> lines are left in total. Select a name to migrate it with GitHub Copilot or view its code.</p>
     <div class="tabs" role="group" aria-label="Filter the list">
       <select id="area" aria-label="Area">
         <option value="">All areas</option>
@@ -216,7 +219,6 @@ function line(cls, text) {
   i.className = cls; s.textContent = text; d.append(i, s); return d;
 }
 const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
-let closeOnScroll;
 const canMigrate = (c) => !c.reviews.length && (c.status === 'Partly' || (c.status === 'Emotion' && !c.plan_note.startsWith('Blocked')));
 const hasMenu = (c) => c.status !== 'Done';
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
@@ -233,8 +235,16 @@ function copilotLink(c) {
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
   return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);
 }
-function openMenu(menu, square) {
-  const c = square.__c, title = document.createElement('p'), name = document.createElement('b');
+// One menu, opened from the squares and from the list.
+const menu = document.createElement('div');
+menu.className = 'menu'; menu.popover = 'auto'; menu.setAttribute('role', 'dialog');
+document.querySelector('.mg').append(menu);
+// A tap can land while the page is still finishing a scroll, so ignore small movements.
+let openedAt = 0;
+addEventListener('scroll', () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); }, {passive: true});
+function openMenu(c, from) {
+  openedAt = scrollY;
+  const title = document.createElement('p'), name = document.createElement('b');
   name.textContent = c.component;
   title.append(name, c.reviews.map(reviewNote).join('. ') || c.plan_note || label[c.status]);
   const actions = c.reviews.length
@@ -249,15 +259,14 @@ function openMenu(menu, square) {
   menu.setAttribute('aria-label', c.component);
   menu.replaceChildren(title, ...links);
   menu.showPopover();
-  const at = square.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, W = document.documentElement.clientWidth;
+  const at = from.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, W = document.documentElement.clientWidth;
   menu.style.left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, W - w - 8)) + 'px';
   menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
   links[0].focus({preventScroll: true});
 }
 draw('wall', (el) => {
   el.replaceChildren();
-  const wall = document.createElement('div'), tip = document.createElement('div'), menu = document.createElement('div');
-  menu.className = 'menu'; menu.popover = 'auto'; menu.setAttribute('role', 'dialog');
+  const wall = document.createElement('div'), tip = document.createElement('div');
   wall.className = 'wall'; tip.className = 'tip'; tip.hidden = true;
   wall.setAttribute('role', 'group');
   wall.setAttribute('aria-label', 'Components and pages');
@@ -291,16 +300,9 @@ draw('wall', (el) => {
   wall.onclick = (e) => {
     if (!e.target.__c || !hasMenu(e.target.__c)) return;
     off();
-    openedAt = scrollY;
-    openMenu(menu, e.target);
+    openMenu(e.target.__c, e.target);
   };
-  // A tap can land while the page is still finishing a scroll, so ignore small movements.
-  let openedAt = 0;
-  const closeMenu = () => { if (Math.abs(scrollY - openedAt) > 40 && menu.matches(':popover-open')) menu.hidePopover(); };
-  closeOnScroll?.abort();
-  closeOnScroll = new AbortController();
-  addEventListener('scroll', closeMenu, {passive: true, signal: closeOnScroll.signal});
-  el.append(wall, tip, menu);
+  el.append(wall, tip);
 });
 const areaTotals = (el) => data.history[data.history.length - 1].areas[el.dataset.area];
 draw('split', (el) => {
@@ -371,7 +373,15 @@ draw('rows', (body) => {
     const tr = document.createElement('tr');
     for (const [f, cls] of [['component', ''], ['status', ''], ['style_lines', 'n'], ['notes', 'm']]) {
       const td = document.createElement('td');
-      td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : c[f];
+      td.className = cls; td.textContent = f === 'notes' ? [c.plan_note, c.lines_note].filter(Boolean).join('. ') : f === 'component' ? '' : c[f];
+      if (f === 'component') {
+        // Like the squares: unfinished ones open the menu, finished ones open their code.
+        const name = document.createElement(hasMenu(c) ? 'button' : 'a');
+        name.className = 'name'; name.textContent = c.component;
+        if (hasMenu(c)) { name.type = 'button'; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openMenu(c, name); }
+        else { name.href = codeUrl(c); name.target = '_blank'; name.rel = 'noopener'; }
+        td.append(name);
+      }
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
         const note = document.createElement('div'), a = document.createElement('a');
         a.href = pullUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = `#${r.pull}`;
