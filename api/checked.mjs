@@ -16,5 +16,5 @@ export async function GET() {
     return lastKnown ? Response.json({checked_at: lastKnown, stale: true}, {headers: cached(30)}) : failed();
   }
   if (checkedAt) lastKnown = checkedAt;
-  return Response.json({checked_at: checkedAt}, {headers: cached(300)});
+  return Response.json({checked_at: checkedAt}, {headers: cached(60)});
 }

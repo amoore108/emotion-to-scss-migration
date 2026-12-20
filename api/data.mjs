@@ -16,5 +16,5 @@ export async function GET() {
       : failed();
   }
   lastKnown = text;
-  return new Response(text, {headers: {'content-type': 'application/json', ...cached(300)}});
+  return new Response(text, {headers: {'content-type': 'application/json', ...cached(60)}});
 }
