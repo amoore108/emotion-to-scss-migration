@@ -139,6 +139,7 @@ body{margin:0;background:var(--color-bg)}
 .mg summary{cursor:pointer;font-weight:500}
 .mg :is(.foot,details) a{color:var(--color-fg);text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px}
 .mg :is(.foot,details) a:hover{text-decoration-color:currentColor}
+.mg .foot a svg{width:12px;height:12px;margin-left:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
 .mg .foot{margin-top:28px;font-size:14px;color:var(--color-fg-muted)}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
 /* The full list: a bordered panel with a heading, so it stands out more than How this is counted. */
@@ -261,7 +262,7 @@ body{margin:0;background:var(--color-bg)}
     <p>The finish estimate divides what's left to do, everything not fully on SCSS, by how much that fell each week over the last 4 weeks. It's hidden when it hasn't fallen.</p>
     <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py"><code>measure.py</code></a>, which runs every hour.</p>
   </details>
-  <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration">View source on GitHub</a></footer>
+  <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script>
