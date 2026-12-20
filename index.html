@@ -43,6 +43,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .name:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px;border-radius:2px}
 .mg .box{position:relative}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
+.mg .review-note{display:inline-flex;gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
+.mg .review-note b{font-weight:500;color:var(--color-fg)}
+.mg .review-note .ring{flex:none;align-self:center;margin:0}
 .mg.loading :is(span,b)[data-draw]{display:inline-block;min-width:1.2em;color:transparent;background:var(--todo);border-radius:6px;user-select:none}
 .mg.loading span[data-draw=total]{min-width:1.8em}
 .mg.loading h1 span[data-draw=done]{min-width:1.1em}
@@ -108,7 +111,7 @@ body{margin:0;background:var(--color-bg)}
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span></div>
     </div>
     <p class="sub hint">Select an unfinished square to migrate it with GitHub Copilot or view its code. Finished squares open their code on <code>latest</code>.</p>
-    <p class="sub hint"><i class="ring"></i> In review: <span data-draw="reviewing">—</span>. These only count as progress once their pull request merges.</p>
+    <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b> These only count as progress once their pull request merges.</span></p>
     <div class="box" data-draw="wall"></div>
     <script>
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
