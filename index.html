@@ -415,11 +415,27 @@ async function refresh() {
   }
   try {
     const {checked_at} = await getJson('/api/checked');
-    show('checked', checked_at ? `Last checked ${when(new Date(checked_at))}. Updates hourly.` : '');
+    if (checked_at) {
+      lastChecked = checked_at;
+      try { localStorage.setItem(checkedKey, checked_at); } catch {}
+    }
   } catch (error) {
     console.error(error);
-    show('checked', "Couldn't find out when this was last checked.");
   }
+  showChecked();
+}
+// Keep the last time we heard, so a failed lookup doesn't hide it.
+const checkedKey = 'migration-checked';
+let lastChecked = (() => { try { return localStorage.getItem(checkedKey); } catch { return null; } })();
+function showChecked() {
+  if (!lastChecked) {
+    show('checked', "Couldn't find out when this was last checked.");
+    return;
+  }
+  const date = new Date(lastChecked);
+  // Updates run hourly, so two hours without one means they have stopped.
+  const late = Date.now() - date > 2 * 60 * 60 * 1000;
+  show('checked', `Last checked ${when(date)}. ${late ? "That's over 2 hours ago, so updates may have stopped." : 'Updates hourly.'}`);
 }
 const when = (date) => {
   const time = {hour: '2-digit', minute: '2-digit'};
@@ -452,6 +468,7 @@ function recall() {
 }
 const saved = recall();
 if (saved) render(saved);
+if (lastChecked) showChecked();
 refresh();
 setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
