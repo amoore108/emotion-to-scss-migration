@@ -2,12 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/update.mjs": {
-      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "maxDuration": 300
     }
   },
   "schedules": {
     "update-numbers": {
-      "schedule": "0 * * * *",
+      "schedule": "47 * * * *",
       "function": "api/update"
     }
   }

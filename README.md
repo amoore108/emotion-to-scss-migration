@@ -4,7 +4,7 @@ A dashboard showing how much of [bbc/simorgh](https://github.com/bbc/simorgh) ha
 
 - `measure.py` counts every styled component and page, by area, and writes `data.json`. It also checks simorgh's open pull requests, apart from drafts, for migrations that are in review.
 - `.github/workflows/update.yml` runs it against simorgh's `latest` branch and commits `data.json` if it changed.
-- `api/update.mjs` starts that workflow. Vercel Schedules calls it every hour, as set in `vercel.json`.
+- `api/update.mjs` starts that workflow. Vercel Schedules calls it every hour, as set in `vercel.json`. On the Hobby plan Vercel starts a schedule up to 15 minutes late, so it's set for :47 and the function waits until the hour before starting the workflow.
 - `api/checked.mjs` tells the page when the workflow last succeeded, so visitors don't hit GitHub's limit for requests without a token. Vercel caches its answer for five minutes. It tries GitHub twice, and if GitHub is down it gives its last answer. The page also remembers the last time it heard, and says updates may have stopped if that's over two hours ago.
 - `api/data.mjs` gives the page `data.json` from this repo's `main` branch, so new numbers don't need a deployment. Like `api/checked.mjs`, it uses the token, is cached for five minutes and falls back to its last answer. Both share `api/_github.mjs`.
 - `index.html` is the page. If `api/data` fails, it reads `data.json` straight from GitHub.
