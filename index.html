@@ -46,7 +46,6 @@ body{margin:0;background:var(--color-bg)}
 .mg.loading h1 span[data-draw=total]{min-width:1.65em}
 .mg.loading span[data-draw=lines]{min-width:2.6em}
 .mg.loading .tabs span[data-draw]{min-width:var(--digits)}
-.mg.loading span[data-draw=asof]{min-width:8.5em}
 .mg.loading tbody{display:block;min-height:60vh}
 .mg .wall i{aspect-ratio:1;border-radius:4px;background:var(--todo)}
 .mg #checked{margin:8px 0 0}
@@ -93,7 +92,6 @@ body{margin:0;background:var(--color-bg)}
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="done">—</span> of <span data-draw="total">—</span> components and pages are fully on SCSS</h1>
-    <p class="sub">Counted on <code>latest</code>, <span data-draw="asof">—</span>.</p>
     <p class="sub hint" id="checked">Checking for updates…</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys">
@@ -197,9 +195,8 @@ function totals() {
 for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
 const day = (s) => new Date(s + 'T00:00:00Z');
-const long = d3.utcFormat('%-d %B %Y'), short = d3.utcFormat('%-d %b');
+const short = d3.utcFormat('%-d %b');
 const label = {Done: 'Fully on SCSS', Partly: 'Partly migrated', Emotion: 'Still on Emotion'};
-draw('asof', (el) => { el.textContent = long(day(data.date)); });
 function place(tip, box, x, y) {
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight;
