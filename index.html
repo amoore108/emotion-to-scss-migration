@@ -343,7 +343,7 @@ function copilotLink(c) {
   // What the dashboard knows: the plan's note, what's left, and when it will count as done.
   const [kind, reason] = c.plan_note.split(/: (.*)/s);
   const plan = {
-    Blocked: `The migration plan marks this as blocked: ${reason}. Check whether that's still true before changing anything. If it is, stop and explain what has to happen first.`,
+    Blocked: `The migration plan marks this as blocked: ${reason}. Before changing anything, check whether that still applies, using the "Blocked components" section of \`docs/SCSS-Modules-Migration.mdx\`. If it does, stop and explain what has to happen first. If it no longer applies, say why, and remove this component from that table as part of the change.`,
     Deferred: `The migration plan defers this for now (${reason}). Say so before you start, in case it should wait.`,
   }[kind] ?? '';
   const left = [
