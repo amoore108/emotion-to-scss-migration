@@ -13,6 +13,7 @@ requests.
 import collections
 import concurrent.futures
 import datetime
+import http.client
 import itertools
 import json
 import os
@@ -20,8 +21,11 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
+import zoneinfo
 
 # The first matching area wins.
 AREAS = [
@@ -36,6 +40,10 @@ PLAN = 'docs/SCSS-Modules-Migration.mdx'
 SIMORGH = 'bbc/simorgh'
 # The branch the numbers are measured on. Only pull requests into it count as in review.
 BRANCH = 'latest'
+# What reading from GitHub can raise: failed or cut-off requests, and answers that aren't JSON.
+READ_ERRORS = (OSError, http.client.HTTPException, ValueError)
+# After this many pull requests can't be read, assume GitHub is having trouble and stop asking.
+MAX_UNREADABLE = 3
 DATA = pathlib.Path(__file__).with_name('data.json')
 
 IGNORED = re.compile(
@@ -181,6 +189,19 @@ def note_for(name, notes):
     return ''
 
 
+def fetch(url, headers={}):
+    """Returns what's at a URL. Tries again after a network failure, a 429 or a 5xx."""
+    for wait in (1, 3, None):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15) as response:
+                return response.read()
+        except (OSError, http.client.HTTPException) as error:
+            passing = not isinstance(error, urllib.error.HTTPError) or error.code == 429 or error.code >= 500
+            if wait is None or not passing:
+                raise
+            time.sleep(wait)
+
+
 def github_pages(path):
     """Yields every item of a paginated list from simorgh's GitHub API."""
     headers = {'Accept': 'application/vnd.github+json'}
@@ -188,9 +209,7 @@ def github_pages(path):
         headers['Authorization'] = f"Bearer {os.environ['GITHUB_TOKEN']}"
     for page in itertools.count(1):
         query = urllib.parse.urlencode({'state': 'open', 'per_page': 100, 'page': page})
-        url = f'https://api.github.com/repos/{SIMORGH}/{path}?{query}'
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-            items = json.load(response)
+        items = json.loads(fetch(f'https://api.github.com/repos/{SIMORGH}/{path}?{query}', headers))
         yield from items
         if len(items) < 100:
             return
@@ -198,8 +217,7 @@ def github_pages(path):
 
 def read_file_at(commit, path):
     url = f'https://raw.githubusercontent.com/{SIMORGH}/{commit}/{urllib.parse.quote(path)}'
-    with urllib.request.urlopen(url, timeout=30) as response:
-        return response.read().decode('utf8', 'replace')
+    return fetch(url).decode('utf8', 'replace')
 
 
 def apply_pull(files, pull):
@@ -210,8 +228,12 @@ def apply_pull(files, pull):
             files.pop(file.get('previous_filename', file['filename']), None)
         if file['status'] != 'removed' and matters(file['filename']):
             changed.append(file['filename'])
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    pool = concurrent.futures.ThreadPoolExecutor(8)
+    try:
         files.update(zip(changed, pool.map(lambda path: read_file_at(pull['head']['sha'], path), changed)))
+    finally:
+        # If one file can't be read, don't go on to the rest.
+        pool.shutdown(cancel_futures=True)
     return files
 
 
@@ -227,19 +249,54 @@ def effect_of(before, after):
     return None
 
 
-def find_reviews(files, components):
-    """Returns {folder: [{pull, effect}]} for open pull requests into BRANCH that aren't drafts."""
-    reviews = collections.defaultdict(list)
-    for pull in github_pages('pulls'):
+def find_reviews(files, components, previous):
+    """Returns {folder: [{pull, effect}]} for open pull requests into BRANCH that aren't drafts.
+
+    previous is the last answer. It's used for any pull request that can't be read, so that one
+    doesn't hold up the rest of the numbers.
+    """
+    unfinished = {path: c for path, c in components.items() if c['status'] != 'Done'}
+
+    def before(number=None):
+        """What the last update said about one pull request, or about all of them."""
+        return {
+            path: [r for r in previous.get(path, []) if number in (None, r['pull'])] for path in unfinished
+        }
+
+    try:
+        pulls = list(github_pages('pulls'))
+    except READ_ERRORS as error:
+        print(f"::warning::Couldn't list the open pull requests ({error!r}). Keeping the old reviews.")
+        return {path: found for path, found in before().items() if found}
+
+    reviews, unreadable = collections.defaultdict(list), 0
+    for pull in pulls:
         # A pull request into another branch wouldn't change BRANCH when it merges.
         if pull['draft'] or pull['base']['ref'] != BRANCH:
             continue
-        after = classify(apply_pull(files, pull))
-        for path, before in components.items():
-            effect = effect_of(before, after.get(path)) if before['status'] != 'Done' else None
+        after = None
+        if unreadable < MAX_UNREADABLE:
+            try:
+                after = classify(apply_pull(files, pull))
+            except READ_ERRORS as error:
+                unreadable += 1
+                print(f"::warning::Couldn't read pull request #{pull['number']} ({error!r}). Keeping its old review.")
+                if unreadable == MAX_UNREADABLE:
+                    print('::warning::Keeping the old reviews for the remaining pull requests too.')
+        if after is None:
+            for path, found in before(pull['number']).items():
+                reviews[path] += found
+            continue
+        for path, item in unfinished.items():
+            effect = effect_of(item, after.get(path))
             if effect:
                 reviews[path].append({'pull': pull['number'], 'effect': effect})
     return reviews
+
+
+def week_of(day):
+    """The Friday that ends the week a day is in."""
+    return day + datetime.timedelta((4 - day.weekday()) % 7)
 
 
 def main(repo):
@@ -259,7 +316,7 @@ def main(repo):
         print("::warning::Couldn't read the blocked and deferred lists in the migration plan. Keeping the old notes.")
         notes = previous['plan_notes']
 
-    reviews = find_reviews(files, components)
+    reviews = find_reviews(files, components, {c['path']: c['reviews'] for c in previous['components']})
     rows = []
     for path, c in components.items():
         done = c['status'] == 'Done'
@@ -274,11 +331,12 @@ def main(repo):
     order = ['Done', 'Partly', 'Emotion']
     rows.sort(key=lambda r: (order.index(r['status']), -r['style_lines'], r['path']))
 
-    day = datetime.date.fromisoformat(date)
+    # Today, not the commit's date, so a week without commits is recorded as one without progress.
+    today = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/London')).date()
     entry = {
-        # Weeks end on a Friday. The current week's entry is replaced until the week is over.
-        'week': str(day + datetime.timedelta((4 - day.weekday()) % 7)),
-        'date': date,
+        # The current week's entry is replaced until the week is over.
+        'week': str(week_of(today)),
+        'date': str(today),
         **count(components),
     }
     # Each item's status at the end of last week, so the page can say what moved this week.

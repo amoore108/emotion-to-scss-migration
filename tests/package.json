@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.0",
+    "playwright": "1.63.0"
+  }
+}

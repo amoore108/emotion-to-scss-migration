@@ -20,7 +20,6 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="fetch" crossorigin href="/api/data">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/geist.woff2">
-<link rel="preload" as="script" crossorigin="anonymous" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" href="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js">
 <style>
 @font-face{font-family:Geist;src:url(/fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:fallback}
 @font-face{font-family:"Geist Mono";src:url(/fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:fallback}
@@ -72,7 +71,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .search .field{position:relative}
 .mg .search svg{width:16px;height:16px;fill:none;stroke:var(--color-fg-muted);stroke-width:1.5;stroke-linecap:round}
 .mg .search .glass{position:absolute;left:12px;top:50%;margin-top:-8px;pointer-events:none}
-.mg .search input{font:inherit;font-size:16px;width:240px;min-height:38px;padding:0 40px 0 35px;border-radius:19px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
+.mg .search input{font:inherit;font-size:16px;width:260px;min-height:38px;padding:0 40px 0 35px;border-radius:19px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
 .mg .search input::placeholder{color:var(--color-fg-muted)}
 .mg .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 .mg .search .clear{position:absolute;right:5px;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
@@ -140,6 +139,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart{min-height:280px;margin-top:16px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
 .mg .chart text{font-size:13px;font-family:var(--font);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
+.mg .chart .grid{stroke:var(--cds-chart-grid)}
+.mg .chart .rule{stroke:var(--color-fg-muted)}
+.mg .chart .wash{fill:var(--color-fg);opacity:.08}
 .mg .chart .burn{fill:none;stroke:var(--color-fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .mg .chart .projection{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:6 5}
 .mg .chart .now{fill:var(--color-fg);stroke:var(--color-bg);stroke-width:2}
@@ -188,7 +190,7 @@ body{margin:0;background:var(--color-bg)}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="mg">
+<main class="mg">
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
     <h1 id="headline"><span data-draw="percent">—</span>% of components and pages are fully on SCSS</h1>
@@ -251,27 +253,27 @@ body{margin:0;background:var(--color-bg)}
       <p class="sub">Each bar shows how much of that area is done, partially migrated and still on Emotion.</p>
       <ul class="areas">
         <li>
-          <div><h4>Components</h3><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
+          <div><h4>Components</h4><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
           <div class="split" data-draw="split" data-area="Components"></div>
           <p class="score"><b data-draw="score" data-area="Components">—</b></p>
         </li>
         <li>
-          <div><h4>Legacy</h3><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
+          <div><h4>Legacy</h4><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
           <div class="split" data-draw="split" data-area="Legacy"></div>
           <p class="score"><b data-draw="score" data-area="Legacy">—</b></p>
         </li>
         <li>
-          <div><h4>Next.js app</h3><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
+          <div><h4>Next.js app</h4><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
           <div class="split" data-draw="split" data-area="Next.js app"></div>
           <p class="score"><b data-draw="score" data-area="Next.js app">—</b></p>
         </li>
         <li>
-          <div><h4>Pages</h3><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
+          <div><h4>Pages</h4><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
           <div class="split" data-draw="split" data-area="Pages"></div>
           <p class="score"><b data-draw="score" data-area="Pages">—</b></p>
         </li>
         <li>
-          <div><h4>Other</h3><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
+          <div><h4>Other</h4><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
           <div class="split" data-draw="split" data-area="Other"></div>
           <p class="score"><b data-draw="score" data-area="Other">—</b></p>
         </li>
@@ -298,8 +300,7 @@ body{margin:0;background:var(--color-bg)}
     <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every 30 minutes.</p>
   </details>
   <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+</main>
 <script>
 const own = 'amoore108/emotion-to-scss-migration';
 let data;
@@ -308,21 +309,23 @@ const draw = (name, fn) => { drawings[name] = fn; };
 const redraw = (name) => {
   for (const el of document.querySelectorAll(`[data-draw="${name}"]`)) drawings[name](el);
 };
-const num = d3.format(',');
+const num = (n) => n.toLocaleString('en-GB');
+const sum = (list, of) => list.reduce((total, item) => total + of(item), 0);
 function totals() {
   const {components, history} = data, last = history[history.length - 1];
   const converted = components.filter((c) => c.converted).length;
   return {...last, converted, fresh: last.done - converted,
     reviewing: components.filter((c) => c.reviews.length).length,
     todo: last.partly + last.emotion,
-    lines: d3.sum(components, (c) => c.style_lines)};
+    lines: sum(components, (c) => c.style_lines)};
 }
 for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh', 'reviewing', 'todo'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
 // Rounded like the scores by area.
 draw('percent', (el) => { const {done, total} = totals(); el.textContent = total ? Math.round(100 * done / total) : 0; });
 const day = (s) => new Date(s + 'T00:00:00Z');
-const short = d3.utcFormat('%-d %b');
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const short = (d) => `${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
 const label = {Done: 'Fully on SCSS', Partly: 'Partially migrated', Emotion: 'Still on Emotion'};
 // The status as shown in the list. data.json keeps the shorter Partly.
 const statusName = {Done: 'Done', Partly: 'Partially', Emotion: 'Emotion'};
@@ -604,7 +607,6 @@ draw('score', (el) => {
   const a = areaTotals(el);
   el.textContent = `${a.done} of ${a.total} (${a.total ? Math.round(100 * a.done / a.total) : 0}%)`;
 });
-// What the chart shows, for screen readers.
 const left = (w) => w.partly + w.emotion;
 // A rough finish date from the last 4 weeks, or null when there's no progress to go on.
 function pace() {
@@ -616,52 +618,75 @@ function pace() {
   return {rate, togo, finish: new Date(day(last.date).getTime() + togo * week)};
 }
 const monthYear = (d) => d.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+// A round number to put between gridlines, for about four of them: 1, 2 or 5, then 10, 20, 50 and so on.
+function gridStep(max) {
+  const rough = Math.max(max, 1) / 4, power = 10 ** Math.floor(Math.log10(rough)), times = rough / power;
+  return Math.max(1, power * (times >= 7 ? 10 : times >= 3 ? 5 : times >= 1.4 ? 2 : 1));
+}
+function addSvg(parent, name, attributes, text) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
 draw('trend', (el) => {
   el.replaceChildren();
   const weeks = data.history, W = el.clientWidth, H = 280, first = weeks[0], last = weeks[weeks.length - 1], p = pace();
   const narrow = W < 560, m = {t: 24, r: 12, b: 28, l: 34};
-  const x = d3.scaleUtc([day(first.date), p ? p.finish : day(last.date)], [m.l, W - m.r]);
-  const y = d3.scaleLinear([0, d3.max(weeks, left)], [H - m.b, m.t]).nice(4);
-  const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
-    .attr('aria-label', `Components and pages left to do each week. From ${left(first)} on ${short(day(first.date))} to ${left(last)} on ${short(day(last.date))}.`
-      + (p ? ` At the last 4 weeks' pace, none would be left around ${monthYear(p.finish)}.` : ''));
-  for (const t of y.ticks(4)) {
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
-    svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t);
+  const start = day(first.date), end = p ? p.finish : day(last.date);
+  const max = Math.max(...weeks.map(left)), step = gridStep(max), top = Math.max(step, Math.ceil(max / step) * step);
+  const x = (date) => m.l + (W - m.r - m.l) * (date - start) / (end - start || 1);
+  const y = (n) => H - m.b - (H - m.b - m.t) * n / top;
+  const svg = addSvg(el, 'svg', {height: H, role: 'img',
+    'aria-label': `Components and pages left to do each week. From ${left(first)} on ${short(start)} to ${left(last)} on ${short(day(last.date))}.`
+      + (p ? ` At the last 4 weeks' pace, none would be left around ${monthYear(p.finish)}.` : '')});
+  for (let n = 0; n <= top; n += step) {
+    addSvg(svg, 'line', {x1: m.l, x2: W - m.r, y1: y(n), y2: y(n), class: 'grid'});
+    addSvg(svg, 'text', {x: m.l - 8, y: y(n), dy: '.35em', 'text-anchor': 'end'}, n);
   }
-  for (const t of x.ticks(d3.utcMonth.every(narrow ? 2 : 1)))
-    svg.append('text').attr('x', x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%b')(t));
-  const at = (w) => [x(day(w.date)), y(left(w))], points = weeks.map(at), [lx, ly] = at(last);
-  svg.append('path').attr('d', d3.area().x((d) => d[0]).y0(y(0)).y1((d) => d[1])(points)).style('fill', 'var(--color-fg)').style('opacity', .08);
+  // The start of each month, or fewer when that would put them under 40px apart.
+  const monthWidth = x(new Date(start.getTime() + 30 * 24 * 60 * 60 * 1000)) - m.l, every = [1, 2, 3, 6].find((n) => n * monthWidth >= 40) ?? 12;
+  for (let year = start.getUTCFullYear(), month = start.getUTCMonth(); ; month++) {
+    const date = new Date(Date.UTC(year, month, 1));
+    if (date > end) break;
+    if (date < start || date.getUTCMonth() % every) continue;
+    addSvg(svg, 'text', {x: x(date), y: H - 8, 'text-anchor': 'middle'}, months[date.getUTCMonth()]);
+  }
+  const at = (w) => [x(day(w.date)), y(left(w))], [lx, ly] = at(last), line = weeks.map(at).join('L');
+  addSvg(svg, 'path', {d: `M${line}L${lx},${y(0)}L${m.l},${y(0)}Z`, class: 'wash'});
   if (p) {
-    svg.append('line').attr('x1', lx).attr('y1', ly).attr('x2', x(p.finish)).attr('y2', y(0)).attr('class', 'projection');
+    addSvg(svg, 'line', {x1: lx, y1: ly, x2: x(p.finish), y2: y(0), class: 'projection'});
     // Under the line, far enough left to clear it. Left out when the line gets too short for it.
     const slope = (y(0) - ly) / (x(p.finish) - lx), to = x(p.finish) - 28 / slope - 8;
-    const text = svg.append('text').attr('x', to).attr('y', y(0) - 10).attr('text-anchor', 'end').text(d3.utcFormat(narrow ? '%b %Y' : 'Around %B %Y')(p.finish));
-    if (to - text.node().getComputedTextLength() < lx) text.remove();
+    const text = addSvg(svg, 'text', {x: to, y: y(0) - 10, 'text-anchor': 'end'},
+      narrow ? `${months[p.finish.getUTCMonth()]} ${p.finish.getUTCFullYear()}` : `Around ${monthYear(p.finish)}`);
+    if (to - text.getComputedTextLength() < lx) text.remove();
   }
-  svg.append('path').attr('d', d3.line()(points)).attr('class', 'burn');
-  svg.append('circle').attr('cx', lx).attr('cy', ly).attr('r', 5).attr('class', 'now');
+  addSvg(svg, 'path', {d: `M${line}`, class: 'burn'});
+  addSvg(svg, 'circle', {cx: lx, cy: ly, r: 5, class: 'now'});
   // Beside the dot, or above it when it's near the right edge.
   const room = lx + 70 < W;
-  svg.append('text').attr('x', room ? lx + 10 : W - m.r).attr('y', room ? ly - 8 : ly - 12).attr('text-anchor', room ? 'start' : 'end').attr('class', 'now-label').text(`${left(last)} left`);
-  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg-muted)').attr('visibility', 'hidden');
-  const dot = svg.append('circle').attr('r', 4).attr('class', 'now').attr('visibility', 'hidden');
+  addSvg(svg, 'text', {x: room ? lx + 10 : W - m.r, y: room ? ly - 8 : ly - 12, 'text-anchor': room ? 'start' : 'end', class: 'now-label'}, `${left(last)} left`);
+  const rule = addSvg(svg, 'line', {y1: m.t, y2: H - m.b, class: 'rule', visibility: 'hidden'});
+  const dot = addSvg(svg, 'circle', {r: 4, class: 'now', visibility: 'hidden'});
   const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
-  const off = () => { tip.hidden = true; rule.attr('visibility', 'hidden'); dot.attr('visibility', 'hidden'); };
+  const off = () => { tip.hidden = true; for (const mark of [rule, dot]) mark.setAttribute('visibility', 'hidden'); };
   const move = (e) => {
     const px = e.clientX - el.getBoundingClientRect().left;
     if (px > lx + 12) return off();
-    const d = d3.least(weeks, (q) => Math.abs(x(day(q.date)) - px)), [cx, cy] = at(d);
-    rule.attr('x1', cx).attr('x2', cx).attr('visibility', null);
-    dot.attr('cx', cx).attr('cy', cy).attr('visibility', null);
+    const away = (w) => Math.abs(x(day(w.date)) - px);
+    const d = weeks.reduce((a, b) => (away(b) < away(a) ? b : a)), [cx, cy] = at(d);
+    rule.setAttribute('x1', cx); rule.setAttribute('x2', cx);
+    dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
+    for (const mark of [rule, dot]) mark.removeAttribute('visibility');
     const b = document.createElement('b'); b.textContent = short(day(d.date));
     tip.replaceChildren(b, `${left(d)} left to do`);
     tip.hidden = false;
     const w = tip.offsetWidth;
     tip.style.left = (cx + 12 + w > W ? Math.max(0, cx - w - 12) : cx + 12) + 'px'; tip.style.top = '20px';
   };
-  svg.on('pointermove', move).on('pointerdown', move).on('pointerleave', off);
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', off);
 });
 // Change since the end of last week. Weeks end on a Friday.
 draw('week', (el) => {
@@ -698,7 +723,7 @@ const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Par
 draw('count', (el) => { el.textContent = num(data.components.filter((c) => keep[el.dataset.count](c) && inArea(c)).length); });
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.append(td); body.replaceChildren(tr); };
-  const rows = data.components.filter((c) => keep[showing](c) && inArea(c)).sort((a, b) => b.style_lines - a.style_lines || d3.ascending(a.component, b.component));
+  const rows = data.components.filter((c) => keep[showing](c) && inArea(c)).sort((a, b) => b.style_lines - a.style_lines || (a.component < b.component ? -1 : 1));
   if (!rows.length) return full('Nothing matches these filters.');
   body.replaceChildren(...rows.map((c) => {
     const tr = document.createElement('tr');
