@@ -281,6 +281,14 @@ def main(repo):
         'date': date,
         **count(components),
     }
+    # Each item's status at the end of last week, so the page can say what moved this week.
+    # Partially migrated can go up or down for good reasons, so its net change says little.
+    start = previous['week_start']
+    if start['week'] != entry['week']:
+        start = {'week': entry['week'], 'status': {r['path']: r['status'] for r in previous['components']}}
+    moved = collections.Counter((start['status'].get(path), c['status']) for path, c in components.items())
+    entry['started'] = moved['Emotion', 'Partly']
+    entry['finished'] = moved['Partly', 'Done']
     history = [h for h in previous['history'] if h['week'] != entry['week']] + [entry]
 
     DATA.write_text(json.dumps({
@@ -291,6 +299,7 @@ def main(repo):
         'history': history,
         'plan_notes': notes,
         'ever_emotion': sorted(ever_emotion),
+        'week_start': start,
     }, indent=1, ensure_ascii=False) + '\n')
     print(entry)
 
