@@ -538,6 +538,20 @@ draw('wall', (el) => {
     if (i < 0) return;
     // Escape on a square ends the search and goes back to the box.
     if (e.key === 'Escape' && find.value) { e.preventDefault(); clearSearch(); return; }
+    // While searching, the arrow keys go from match to match, skipping the dimmed squares.
+    const hits = squares.filter((b) => b.classList.contains('match'));
+    if (hits.length) {
+      const to = {
+        ArrowRight: () => hits.find((b) => squares.indexOf(b) > i), ArrowDown: () => hits.find((b) => squares.indexOf(b) > i),
+        ArrowLeft: () => hits.findLast((b) => squares.indexOf(b) < i), ArrowUp: () => hits.findLast((b) => squares.indexOf(b) < i),
+        Home: () => hits[0], End: () => hits[hits.length - 1],
+      }[e.key];
+      if (!to) return;
+      e.preventDefault();
+      const next = to();
+      if (next) move(next);
+      return;
+    }
     // Squares in the first row share its top edge, which gives the number of columns.
     const columns = squares.filter((b) => b.offsetTop === squares[0].offsetTop).length;
     const j = {ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + columns, ArrowUp: i - columns, Home: 0, End: squares.length - 1}[e.key];
