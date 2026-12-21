@@ -140,9 +140,10 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart{min-height:280px;margin-top:16px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
 .mg .chart text{font-size:13px;font-family:var(--font);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
-.mg .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--color-fg-muted)}
-.mg .legend span{display:inline-flex;align-items:center;gap:7px}
-.mg .legend i{width:11px;height:11px;border-radius:3px}
+.mg .chart .burn{fill:none;stroke:var(--color-fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mg .chart .projection{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:6 5}
+.mg .chart .now{fill:var(--color-fg);stroke:var(--color-bg);stroke-width:2}
+.mg .chart .now-label{fill:var(--color-fg);font-weight:500}
 .mg .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
 .mg .tabs select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
 .mg .tabs button span{--digits:1.9em;display:inline-block;margin-inline-start:3px;opacity:.65;font-variant-numeric:tabular-nums}
@@ -278,10 +279,9 @@ body{margin:0;background:var(--color-bg)}
     </section>
 
     <section id="trend">
-      <h3 id="trend-title">By week</h3>
-      <p class="sub">Number of components and pages, across every area. The total changes as code is added or deleted.</p>
+      <h3 id="trend-title">Left to do</h3>
+      <p class="sub">Components and pages not fully on SCSS, each week.<span data-draw="projection" hidden> The dashed line carries on at the last 4 weeks' pace.</span></p>
       <div class="box chart" data-draw="trend"></div>
-      <p class="legend" aria-hidden="true"><span><i class="i-Done"></i>Fully on SCSS</span><span><i class="i-Partly"></i>Partially migrated</span><span><i class="i-Emotion"></i>Still on Emotion</span></p>
     </section>
   </section>
 
@@ -605,41 +605,58 @@ draw('score', (el) => {
   el.textContent = `${a.done} of ${a.total} (${a.total ? Math.round(100 * a.done / a.total) : 0}%)`;
 });
 // What the chart shows, for screen readers.
-function summary(weeks) {
-  const first = weeks[0], last = weeks[weeks.length - 1], left = (w) => w.partly + w.emotion;
-  return `Weekly totals by status since ${short(day(first.date))}. Fully on SCSS went from ${first.done} to ${last.done}, and the number left to do went from ${left(first)} to ${left(last)}. `
-    + `The latest week has ${last.done} fully on SCSS, ${last.partly} partially migrated and ${last.emotion} still on Emotion.`;
+const left = (w) => w.partly + w.emotion;
+// A rough finish date from the last 4 weeks, or null when there's no progress to go on.
+function pace() {
+  const weeks = data.history, last = weeks[weeks.length - 1], then = weeks[weeks.length - 5], week = 7 * 24 * 60 * 60 * 1000;
+  const span = then && (day(last.date) - day(then.date)) / week;
+  const rate = span ? (left(then) - left(last)) / span : 0;
+  if (!(rate > 0 && left(last) > 0)) return null;
+  const togo = Math.ceil(left(last) / rate);
+  return {rate, togo, finish: new Date(day(last.date).getTime() + togo * week)};
 }
+const monthYear = (d) => d.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
 draw('trend', (el) => {
   el.replaceChildren();
-  const weeks = data.history, W = el.clientWidth, H = 280, last = weeks[weeks.length - 1];
-  const narrow = W < 560, m = {t: 12, r: 12, b: 28, l: 34};
-  const keys = [['done', 'Done', 'SCSS'], ['partly', 'Partly', 'Partially'], ['emotion', 'Emotion', 'Emotion']];
-  const x = d3.scaleUtc(d3.extent(weeks, (d) => day(d.date)), [m.l, W - m.r]);
-  const y = d3.scaleLinear([0, d3.max(weeks, (d) => d.total)], [H - m.b, m.t]).nice(4);
+  const weeks = data.history, W = el.clientWidth, H = 280, first = weeks[0], last = weeks[weeks.length - 1], p = pace();
+  const narrow = W < 560, m = {t: 24, r: 12, b: 28, l: 34};
+  const x = d3.scaleUtc([day(first.date), p ? p.finish : day(last.date)], [m.l, W - m.r]);
+  const y = d3.scaleLinear([0, d3.max(weeks, left)], [H - m.b, m.t]).nice(4);
   const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img')
-    .attr('aria-label', summary(weeks));
+    .attr('aria-label', `Components and pages left to do each week. From ${left(first)} on ${short(day(first.date))} to ${left(last)} on ${short(day(last.date))}.`
+      + (p ? ` At the last 4 weeks' pace, none would be left around ${monthYear(p.finish)}.` : ''));
   for (const t of y.ticks(4)) {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('x', m.l - 8).attr('y', y(t)).attr('dy', '.35em').attr('text-anchor', 'end').text(t);
   }
-  const stack = d3.stack().keys(keys.map((k) => k[0]))(weeks);
-  const area = d3.area().x((d) => x(day(d.data.date))).y0((d) => y(d[0])).y1((d) => y(d[1]));
-  const fill = {done: 'var(--done)', partly: 'var(--partly)', emotion: 'var(--todo)'};
-  stack.forEach((s, i) => {
-    svg.append('path').attr('d', area(s)).style('fill', fill[s.key]).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5);
-  });
   for (const t of x.ticks(d3.utcMonth.every(narrow ? 2 : 1)))
     svg.append('text').attr('x', x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text(d3.utcFormat('%b')(t));
-  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg)').attr('visibility', 'hidden');
+  const at = (w) => [x(day(w.date)), y(left(w))], points = weeks.map(at), [lx, ly] = at(last);
+  svg.append('path').attr('d', d3.area().x((d) => d[0]).y0(y(0)).y1((d) => d[1])(points)).style('fill', 'var(--color-fg)').style('opacity', .08);
+  if (p) {
+    svg.append('line').attr('x1', lx).attr('y1', ly).attr('x2', x(p.finish)).attr('y2', y(0)).attr('class', 'projection');
+    // Under the line, far enough left to clear it. Left out when the line gets too short for it.
+    const slope = (y(0) - ly) / (x(p.finish) - lx), to = x(p.finish) - 28 / slope - 8;
+    const text = svg.append('text').attr('x', to).attr('y', y(0) - 10).attr('text-anchor', 'end').text(d3.utcFormat(narrow ? '%b %Y' : 'Around %B %Y')(p.finish));
+    if (to - text.node().getComputedTextLength() < lx) text.remove();
+  }
+  svg.append('path').attr('d', d3.line()(points)).attr('class', 'burn');
+  svg.append('circle').attr('cx', lx).attr('cy', ly).attr('r', 5).attr('class', 'now');
+  // Beside the dot, or above it when it's near the right edge.
+  const room = lx + 70 < W;
+  svg.append('text').attr('x', room ? lx + 10 : W - m.r).attr('y', room ? ly - 8 : ly - 12).attr('text-anchor', room ? 'start' : 'end').attr('class', 'now-label').text(`${left(last)} left`);
+  const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg-muted)').attr('visibility', 'hidden');
+  const dot = svg.append('circle').attr('r', 4).attr('class', 'now').attr('visibility', 'hidden');
   const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
-  const off = () => { tip.hidden = true; rule.attr('visibility', 'hidden'); };
+  const off = () => { tip.hidden = true; rule.attr('visibility', 'hidden'); dot.attr('visibility', 'hidden'); };
   const move = (e) => {
     const px = e.clientX - el.getBoundingClientRect().left;
-    const d = d3.least(weeks, (q) => Math.abs(x(day(q.date)) - px)), cx = x(day(d.date));
+    if (px > lx + 12) return off();
+    const d = d3.least(weeks, (q) => Math.abs(x(day(q.date)) - px)), [cx, cy] = at(d);
     rule.attr('x1', cx).attr('x2', cx).attr('visibility', null);
+    dot.attr('cx', cx).attr('cy', cy).attr('visibility', null);
     const b = document.createElement('b'); b.textContent = short(day(d.date));
-    tip.replaceChildren(b, ...[...keys].reverse().map((k) => line('i-' + k[1], `${d[k[0]]} ${label[k[1]]}`)));
+    tip.replaceChildren(b, `${left(d)} left to do`);
     tip.hidden = false;
     const w = tip.offsetWidth;
     tip.style.left = (cx + 12 + w > W ? Math.max(0, cx - w - 12) : cx + 12) + 'px'; tip.style.top = '20px';
@@ -664,19 +681,14 @@ draw('week', (el) => {
   const n = last[el.dataset.key] - before[el.dataset.key];
   el.textContent = n ? `${num(Math.abs(n))} ${n > 0 ? 'more' : 'fewer'} ${when}` : `No change ${when}`;
 });
-// A rough finish date from the last 4 weeks. Hidden when there's no progress to go on.
+draw('projection', (el) => { el.hidden = !pace(); });
 draw('pace', (el) => {
-  const weeks = data.history, last = weeks[weeks.length - 1], then = weeks[weeks.length - 5];
-  const left = (w) => w.partly + w.emotion;
-  const span = then && (day(last.date) - day(then.date)) / (7 * 24 * 60 * 60 * 1000);
-  const rate = span ? (left(then) - left(last)) / span : 0;
-  el.hidden = !(rate > 0 && left(last) > 0);
-  if (el.hidden) return;
-  const togo = Math.ceil(left(last) / rate);
-  const finish = new Date(day(last.date).getTime() + togo * 7 * 24 * 60 * 60 * 1000);
+  const p = pace();
+  el.hidden = !p;
+  if (!p) return;
   const b = document.createElement('b');
-  b.textContent = `About ${togo} more ${togo === 1 ? 'week' : 'weeks'} to go, finishing around ${finish.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})}`;
-  el.replaceChildren(b, `, at the last 4 weeks' pace of about ${Math.round(rate)} a week.`);
+  b.textContent = `About ${p.togo} more ${p.togo === 1 ? 'week' : 'weeks'} to go, finishing around ${monthYear(p.finish)}`;
+  el.replaceChildren(b, `, at the last 4 weeks' pace of about ${Math.round(p.rate)} a week.`);
 });
 let showing = 'left';
 const areaFilter = document.getElementById('area');
