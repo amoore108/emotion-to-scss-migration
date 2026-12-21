@@ -1,6 +1,6 @@
 {
- "commit": "6a57f07eb31d3bd5e50ed2bcd03e4c89733cdaf7",
- "date": "2026-12-18",
+ "commit": "5c36a87000957dd8b672209934d2ff225c13a140",
+ "date": "2026-12-21",
  "plan_readable": true,
  "components": [
   {
@@ -3607,6 +3607,46 @@
   {
    "week": "2026-12-18",
    "date": "2026-12-18",
+   "done": 74,
+   "partly": 41,
+   "emotion": 119,
+   "total": 234,
+   "areas": {
+    "Components": {
+     "done": 57,
+     "partly": 16,
+     "emotion": 54,
+     "total": 127
+    },
+    "Legacy": {
+     "done": 3,
+     "partly": 6,
+     "emotion": 42,
+     "total": 51
+    },
+    "Next.js app": {
+     "done": 7,
+     "partly": 15,
+     "emotion": 8,
+     "total": 30
+    },
+    "Pages": {
+     "done": 5,
+     "partly": 4,
+     "emotion": 10,
+     "total": 19
+    },
+    "Other": {
+     "done": 2,
+     "partly": 0,
+     "emotion": 5,
+     "total": 7
+    }
+   }
+  },
+  {
+   "week": "2026-12-25",
+   "date": "2026-12-21",
    "done": 74,
    "partly": 41,
    "emotion": 119,
