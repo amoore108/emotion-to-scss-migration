@@ -17,6 +17,7 @@ const components = [
   item('Whole', 'Emotion'),
   item('Stuck', 'Emotion', {plan_note: 'Blocked: renders Grid from legacy'}),
   item('Waiting', 'Emotion', {reviews: [{pull: 14321, effect: 'finishes', opened: '2026-12-12T09:00:00Z'}]}),
+  item('Taken', 'Emotion', {reviews: [{pull: 14400, effect: 'starts', opened: '2026-12-15T09:00:00Z', draft: true}]}),
 ];
 const week = (date, done, partly, emotion, more = {}) => {
   const counts = {done, partly, emotion, total: done + partly + emotion};
@@ -165,8 +166,20 @@ test('says how long pull requests have been open', async () => {
   assert.deepEqual(await page.evaluate((all) => all.map((t) => age(t)), Object.keys(ages)), Object.values(ages));
 });
 
+test('marks components with a draft as being worked on, not in review', async () => {
+  const page = await open(falling);
+  assert.equal(await page.locator('.wall .working').count(), 1);
+  assert.match(await page.textContent('#working'), /^1 being worked on\./);
+  assert.match(await page.textContent('.review-note'), /^1 in review\./);
+  await page.click('.wall .working');
+  assert.match(await page.textContent('.menu'), /Being worked onDraft open for 3 days/);
+  assert.deepEqual(await page.locator('.menu a').allTextContents(), ['View draft pull request #14400', 'View code']);
+  const none = await open({...falling, components: components.filter((c) => c.component !== 'Taken')});
+  assert.equal(await none.isVisible('#working'), false);
+});
+
 test('leaves out how long when it is not known', async () => {
-  const [review, ...rest] = [...components].reverse();
+  const review = components.find((c) => c.component === 'Waiting'), rest = components.filter((c) => c !== review);
   const page = await open({...falling, components: [...rest, {...review, reviews: [{pull: 14321, effect: 'finishes'}]}]});
   assert.match(await page.textContent('.review-note'), /1 in review\. These/);
   await page.click('.wall .reviewing');

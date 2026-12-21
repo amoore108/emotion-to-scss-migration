@@ -44,6 +44,8 @@ BRANCH = 'latest'
 READ_ERRORS = (OSError, http.client.HTTPException, ValueError)
 # After this many pull requests can't be read, assume GitHub is having trouble and stop asking.
 MAX_UNREADABLE = 3
+# A draft that hasn't changed for this long doesn't mark anything as being worked on.
+IDLE_DRAFT = datetime.timedelta(days=30)
 DATA = pathlib.Path(__file__).with_name('data.json')
 
 IGNORED = re.compile(
@@ -249,8 +251,26 @@ def effect_of(before, after):
     return None
 
 
+def names(title, item):
+    """Whether a pull request's title says it migrates a component."""
+    name = item['component']
+    # Outside components, a name like pages or av-embeds is too general to look for.
+    distinct = item['area'] == 'Components' or '/' in name or name[0].isupper()
+    return bool(
+        distinct
+        and re.search(r'scss|emotion|migrat', title, re.I)
+        and re.search(rf"(?<![\w/]){re.escape(name)}(?![\w/])", title)
+    )
+
+
+def draft_effect(title, before, after):
+    """Like effect_of, but also counts a draft that has only just been started."""
+    adds_scss = after and before['status'] == 'Emotion' and after['status'] == 'Partly'
+    return effect_of(before, after) or ('starts' if adds_scss or names(title, before) else None)
+
+
 def find_reviews(files, components, previous):
-    """Returns {folder: [{pull, effect, opened}]} for open pull requests into BRANCH that aren't drafts.
+    """Returns {folder: [{pull, effect, opened}]} for open pull requests into BRANCH. Drafts also have draft: True.
 
     previous is the last answer. It's used for any pull request that can't be read, so that one
     doesn't hold up the rest of the numbers.
@@ -270,9 +290,12 @@ def find_reviews(files, components, previous):
         return {path: found for path, found in before().items() if found}
 
     reviews, unreadable = collections.defaultdict(list), 0
+    now = datetime.datetime.now(datetime.timezone.utc)
     for pull in pulls:
         # A pull request into another branch wouldn't change BRANCH when it merges.
-        if pull['draft'] or pull['base']['ref'] != BRANCH:
+        if pull['base']['ref'] != BRANCH:
+            continue
+        if pull['draft'] and now - datetime.datetime.fromisoformat(pull['updated_at']) > IDLE_DRAFT:
             continue
         after = None
         if unreadable < MAX_UNREADABLE:
@@ -288,9 +311,13 @@ def find_reviews(files, components, previous):
                 reviews[path] += found
             continue
         for path, item in unfinished.items():
-            effect = effect_of(item, after.get(path))
+            if pull['draft']:
+                effect = draft_effect(pull['title'], item, after.get(path))
+            else:
+                effect = effect_of(item, after.get(path))
             if effect:
-                reviews[path].append({'pull': pull['number'], 'effect': effect, 'opened': pull['created_at']})
+                review = {'pull': pull['number'], 'effect': effect, 'opened': pull['created_at']}
+                reviews[path].append({**review, 'draft': True} if pull['draft'] else review)
     return reviews
 
 
