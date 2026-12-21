@@ -1472,7 +1472,12 @@
    "style_lines": 140,
    "lines_note": "",
    "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14872,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -1878,7 +1883,12 @@
    "style_lines": 38,
    "lines_note": "",
    "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14872,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -2246,7 +2256,12 @@
    "style_lines": 13,
    "lines_note": "",
    "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14872,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -2361,7 +2376,12 @@
    "style_lines": 10,
    "lines_note": "",
    "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14872,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
