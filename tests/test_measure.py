@@ -14,6 +14,7 @@ from unittest import mock
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 import measure
 
+OPENED = '2026-12-01T09:00:00Z'
 CARD = 'src/app/components/Card'
 STYLED = "import styled from '@emotion/styled';\nconst A = styled.div`\n  color: red;\n`;\n"
 SCSS = "import styles from './index.module.scss';\n"
@@ -116,7 +117,8 @@ class Reviews(unittest.TestCase):
                 return [{'status': 'modified', 'filename': f'{CARD}/index.tsx'}]
             if pulls is None:
                 not_found()
-            return [{'number': n, 'draft': n == 5, 'base': {'ref': 'latest' if n != 6 else 'other'}, 'head': {'sha': str(n)}}
+            return [{'number': n, 'draft': n == 5, 'base': {'ref': 'latest' if n != 6 else 'other'}, 'head': {'sha': str(n)},
+                     'created_at': OPENED}
                     for n in pulls]
 
         with mock.patch.object(measure, 'github_pages', pages), mock.patch.object(measure, 'read_file_at', read):
@@ -124,14 +126,14 @@ class Reviews(unittest.TestCase):
 
     def test_finds_migrations(self):
         found, _ = self.find([2, 5, 6], lambda *_: SCSS)
-        self.assertEqual(found, {CARD: [{'pull': 2, 'effect': 'finishes'}]})
+        self.assertEqual(found, {CARD: [{'pull': 2, 'effect': 'finishes', 'opened': OPENED}]})
 
     def test_only_adding_scss_does_not_count(self):
         self.assertEqual(self.find([2], lambda *_: STYLED + SCSS)[0], {})
 
     def test_one_unreadable_pull_request_keeps_its_old_review(self):
         found, printed = self.find([1, 2], lambda sha, _: not_found() if sha == '1' else SCSS)
-        self.assertEqual(found, {CARD: [{'pull': 1, 'effect': 'reduces'}, {'pull': 2, 'effect': 'finishes'}]})
+        self.assertEqual(found, {CARD: [{'pull': 1, 'effect': 'reduces'}, {'pull': 2, 'effect': 'finishes', 'opened': OPENED}]})
         self.assertIn("::warning::Couldn't read pull request #1", printed)
 
     def test_stops_asking_when_github_is_down(self):
