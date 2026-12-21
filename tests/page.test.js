@@ -78,7 +78,7 @@ test('the chart marks round numbers, months and the estimated finish', async () 
 });
 
 for (const [name, history] of Object.entries({
-  'no progress for 4 weeks': weeks(30, 20, 20, 20, 20, 20),
+  'no progress for 8 weeks': weeks(30, 20, 20, 20, 20, 20, 20, 20, 20, 20),
   'more left than before': weeks(20, 20, 20, 20, 20, 25),
   'all done': weeks(20, 15, 10, 5, 2, 0),
   'only one week': weeks(20),
@@ -92,6 +92,22 @@ for (const [name, history] of Object.entries({
     assert.deepEqual(page.errors, []);
   });
 }
+
+test('a quiet spell slows the estimate rather than ending it', async () => {
+  // 32 in the first 4 of the last 8 weeks, then none.
+  const page = await open(numbers(weeks(40, 40, 32, 24, 16, 8, 8, 8, 8, 8)));
+  assert.match(await page.textContent('p.pace'), /^About 2 more weeks to go, .* at the last 8 weeks' pace of about 4 a week\.$/);
+});
+
+test('the full list fits a phone without breaking names', async () => {
+  const page = await open(falling, {viewport: {width: 393, height: 852}});
+  await page.click('#list summary');
+  const row = page.locator('#component-table tbody tr', {hasText: 'Stuck'});
+  assert.equal((await row.innerText()).replace(/\s+/g, ' ').trim(), 'Stuck Emotion 10 lines Blocked: renders Grid from legacy');
+  const [name, table] = await Promise.all([row.locator('td').first().boundingBox(), page.locator('#component-table').boundingBox()]);
+  assert.equal(name.width, table.width);
+  assert.equal(await page.getByRole('cell', {name: 'Stuck', exact: true}).count(), 1);
+});
 
 test('says so when the numbers cannot be loaded', async () => {
   const page = await open(null);
@@ -158,7 +174,7 @@ test('the search placeholder is not cut off', async () => {
 
 test('says how long pull requests have been open', async () => {
   const page = await open(falling);
-  assert.match(await page.textContent('.review-note'), /1 in review\. The oldest pull request has been open for 6 days\. These/);
+  assert.match(await page.textContent('.review-note'), /1 in review\. The oldest pull request has been open for 6 days\.$/);
   await page.click('.wall .reviewing');
   assert.match(await page.textContent('.menu'), /In review: finishes the migrationOpen for 6 days/);
   const ages = {'2026-12-18T09:00:00Z': 'less than a day', '2026-12-17T09:00:00Z': '1 day', '2026-12-05T09:00:00Z': '13 days',
@@ -181,7 +197,7 @@ test('marks components with a draft as being worked on, not in review', async ()
 test('leaves out how long when it is not known', async () => {
   const review = components.find((c) => c.component === 'Waiting'), rest = components.filter((c) => c !== review);
   const page = await open({...falling, components: [...rest, {...review, reviews: [{pull: 14321, effect: 'finishes'}]}]});
-  assert.match(await page.textContent('.review-note'), /1 in review\. These/);
+  assert.match(await page.textContent('.review-note'), /1 in review\.$/);
   await page.click('.wall .reviewing');
   assert.match(await page.textContent('.menu'), /In review: finishes the migrationView/);
 });
