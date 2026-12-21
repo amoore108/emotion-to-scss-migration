@@ -85,7 +85,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall .match{outline:2px solid var(--color-fg);outline-offset:1px}
 @media(max-width:620px){.mg .search{flex:1 1 100%;flex-direction:row-reverse}.mg .search .field{flex:1}.mg .found:not(:empty){margin-inline:12px 0}.mg .search input{width:100%}}
 .mg .review-note{gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
-.mg .review-note{display:inline-flex;margin:16px 0 0}
+.mg .review-note{display:flex;width:fit-content;margin:16px 0 0}
+.mg .review-note+.review-note{margin-top:8px}
+.mg .review-note[hidden]{display:none}
 .mg .pace{margin:0;font-size:17px;line-height:1.4;color:var(--color-fg-muted);text-wrap:pretty}
 .mg .pace b{font-weight:500;color:var(--color-fg)}
 .mg .review-note b{font-weight:500;color:var(--color-fg)}
@@ -107,6 +109,7 @@ body{margin:0;background:var(--color-bg)}
 /* GitHub's attention yellow, as on its pending review dot. */
 .mg{--review:light-dark(#bf8700,#d29922);--blocked:light-dark(#cf222e,#f85149)}
 .mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--review)}
+.mg .wall .working,.mg .ring.working{box-shadow:none;border:2px dashed var(--review)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
@@ -216,6 +219,7 @@ body{margin:0;background:var(--color-bg)}
       document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(234)}</div>`;
     </script>
     <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b><span data-draw="oldest"></span> These only count as progress once their pull request merges.</span></p>
+    <p class="review-note" id="working" data-draw="taken" hidden><i class="ring working"></i><span><b><span data-draw="working">—</span> being worked on.</b> Each has a draft pull request.</span></p>
   </section>
 
   <details id="list" class="panel">
@@ -294,6 +298,7 @@ body{margin:0;background:var(--color-bg)}
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partially migrated when it uses both approaches.</p>
     <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count. How long one has been open includes any time it was a draft.</p>
+    <p>Being worked on means a draft pull request into <code>latest</code> would do any of that, has started adding SCSS to it, or names it in a title that mentions SCSS, Emotion or migrating. Drafts that haven't changed for 30 days don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
     <p>Under Partially migrated, started means it moved from Emotion to partially migrated since the end of last week, and finished means it moved from partially migrated to fully on SCSS. Weeks end on a Friday.</p>
@@ -312,19 +317,24 @@ const redraw = (name) => {
 };
 const num = (n) => n.toLocaleString('en-GB');
 const sum = (list, of) => list.reduce((total, item) => total + of(item), 0);
+// A pull request in review, or a draft, which means someone is working on it. In review wins if there are both.
+const inReview = (c) => c.reviews.some((r) => !r.draft);
+const isTaken = (c) => c.reviews.length > 0 && !inReview(c);
 function totals() {
   const {components, history} = data, last = history[history.length - 1];
   const converted = components.filter((c) => c.converted).length;
   return {...last, converted, fresh: last.done - converted,
-    reviewing: components.filter((c) => c.reviews.length).length,
+    reviewing: components.filter(inReview).length,
+    working: components.filter(isTaken).length,
     todo: last.partly + last.emotion,
     lines: sum(components, (c) => c.style_lines)};
 }
-for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh', 'reviewing', 'todo'])
+for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh', 'reviewing', 'working', 'todo'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
 // The pull request that has been open longest. Reviews kept from before opening times were saved have none.
+draw('taken', (el) => { el.hidden = !totals().working; });
 draw('oldest', (el) => {
-  const opened = data.components.flatMap((c) => c.reviews.map((r) => r.opened)).filter(Boolean).sort();
+  const opened = data.components.flatMap((c) => c.reviews.filter((r) => !r.draft).map((r) => r.opened)).filter(Boolean).sort();
   el.textContent = opened.length ? ` The oldest pull request has been open for ${age(opened[0])}.` : '';
 });
 // Rounded like the scores by area.
@@ -361,8 +371,8 @@ function age(since) {
   return `${n} ${unit}${n === 1 ? '' : 's'}`;
 }
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
-const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
-const openNote = (r) => (r.opened ? `Open for ${age(r.opened)}` : '');
+const reviewNote = (r) => r.draft ? 'Being worked on' : `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
+const openNote = (r) => (r.opened ? `${r.draft ? 'Draft open' : 'Open'} for ${age(r.opened)}` : '');
 // A warning triangle for blocked notes.
 function warning() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -456,7 +466,7 @@ function openMenu(c, from, like) {
   picked?.classList.add('picked');
   const title = cardTitle(c);
   const actions = c.reviews.length
-    ? c.reviews.map((r) => [`View pull request #${r.pull}`, pullUrl(r)])
+    ? c.reviews.map((r) => [`View ${r.draft ? 'draft ' : ''}pull request #${r.pull}`, pullUrl(r)])
     : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with GitHub\u00a0Copilot\u00a0app' : 'Migrate with GitHub\u00a0Copilot\u00a0app', copilotLink(c)]] : [];
   // Buttons, the first one filled. The arrow says it opens in a new tab.
   const links = [...actions, ['View code', codeUrl(c)]].map(([text, href], i) => {
@@ -535,9 +545,9 @@ draw('wall', (el) => {
   for (const c of data.components) {
     // Every square is a button that opens its menu, so nothing opens a new tab by surprise.
     const a = document.createElement('button');
-    a.className = 'i-' + c.status + (c.reviews.length ? ' reviewing' : '');
+    a.className = 'i-' + c.status + (inReview(c) ? ' reviewing' : isTaken(c) ? ' working' : '');
     a.type = 'button';
-    a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${c.reviews.length ? ', in review' : ''}`);
+    a.setAttribute('aria-label', `${c.component}, ${c.area}, ${label[c.status]}${inReview(c) ? ', in review' : isTaken(c) ? ', being worked on' : ''}`);
     a.setAttribute('aria-haspopup', 'dialog');
     a.tabIndex = -1;
     a.__c = c; wall.append(a);
@@ -733,7 +743,7 @@ let showing = 'left';
 const areaFilter = document.getElementById('area');
 const inArea = (c) => !areaFilter.value || c.area === areaFilter.value;
 areaFilter.addEventListener('change', () => { if (data) { redraw('count'); redraw('rows'); } });
-const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', review: (c) => c.reviews.length > 0, blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
+const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Partly', review: inReview, blocked: (c) => c.plan_note.startsWith('Blocked'), done: (c) => c.status === 'Done'};
 draw('count', (el) => { el.textContent = num(data.components.filter((c) => keep[el.dataset.count](c) && inArea(c)).length); });
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.append(td); body.replaceChildren(tr); };

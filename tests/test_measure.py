@@ -14,6 +14,7 @@ from unittest import mock
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1]))
 import measure
 
+NOW = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 OPENED = '2026-12-01T09:00:00Z'
 CARD = 'src/app/components/Card'
 STYLED = "import styled from '@emotion/styled';\nconst A = styled.div`\n  color: red;\n`;\n"
@@ -111,25 +112,43 @@ class Reviews(unittest.TestCase):
     files = {f'{CARD}/index.tsx': STYLED}
     old = {CARD: [{'pull': 1, 'effect': 'reduces'}, {'pull': 9, 'effect': 'removes'}]}
 
-    def find(self, pulls, read):
+    def find(self, pulls, read, **changes):
         def pages(path):
             if path != 'pulls':
                 return [{'status': 'modified', 'filename': f'{CARD}/index.tsx'}]
             if pulls is None:
                 not_found()
-            return [{'number': n, 'draft': n == 5, 'base': {'ref': 'latest' if n != 6 else 'other'}, 'head': {'sha': str(n)},
-                     'created_at': OPENED}
+            return [{'number': n, 'draft': False, 'title': '', 'base': {'ref': 'latest' if n != 6 else 'other'}, 'head': {'sha': str(n)},
+                     'created_at': OPENED, 'updated_at': NOW, **changes}
                     for n in pulls]
 
         with mock.patch.object(measure, 'github_pages', pages), mock.patch.object(measure, 'read_file_at', read):
             return quietly(measure.find_reviews, self.files, measure.classify(self.files), self.old)
 
     def test_finds_migrations(self):
-        found, _ = self.find([2, 5, 6], lambda *_: SCSS)
+        found, _ = self.find([2, 6], lambda *_: SCSS)
         self.assertEqual(found, {CARD: [{'pull': 2, 'effect': 'finishes', 'opened': OPENED}]})
 
     def test_only_adding_scss_does_not_count(self):
         self.assertEqual(self.find([2], lambda *_: STYLED + SCSS)[0], {})
+
+    def draft(self, read, **changes):
+        found, _ = self.find([2], read, draft=True, **changes)
+        return [(r['effect'], r['draft']) for r in found.get(CARD, [])]
+
+    def test_drafts_that_have_started(self):
+        self.assertEqual(self.draft(lambda *_: SCSS), [('finishes', True)])
+        self.assertEqual(self.draft(lambda *_: STYLED + SCSS), [('starts', True)])
+        self.assertEqual(self.draft(lambda *_: STYLED, title='Migrate Card to SCSS'), [('starts', True)])
+
+    def test_other_drafts_do_not_count(self):
+        for title in ('Add a border to Card', 'Migrate Card/Title to SCSS', 'Migrate Cards to SCSS'):
+            self.assertEqual(self.draft(lambda *_: STYLED, title=title), [], title)
+        self.assertEqual(self.draft(lambda *_: SCSS, updated_at='2020-01-01T00:00:00Z'), [])
+
+    def test_names_outside_components(self):
+        for name, title, found in (('containers/Brand', 'Move containers/Brand to SCSS', True), ('pages', 'Migrate the pages to SCSS', False)):
+            self.assertEqual(measure.names(title, {'area': 'Legacy', 'component': name}), found, name)
 
     def test_one_unreadable_pull_request_keeps_its_old_review(self):
         found, printed = self.find([1, 2], lambda sha, _: not_found() if sha == '1' else SCSS)
