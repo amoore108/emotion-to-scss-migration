@@ -473,6 +473,10 @@ const find = document.getElementById('find'), found = document.getElementById('f
 const matches = () => [...document.querySelectorAll('.wall .match')];
 function search() {
   clear.hidden = !find.value;
+  // Keep the search in the address, so a link to the page opens with the same squares highlighted.
+  const url = new URL(location.href), text = find.value.trim();
+  if (text) url.searchParams.set('q', text); else url.searchParams.delete('q');
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
   const wall = document.querySelector('.wall[role=group]');
   if (!wall) return;
   const q = find.value.trim().toLowerCase();
@@ -488,6 +492,7 @@ function search() {
   wall.classList.toggle('searching', !!q);
   found.textContent = !q ? '' : n ? `${num(n)} found` : 'None found';
 }
+find.value = new URLSearchParams(location.search).get('q') ?? '';
 const clearSearch = () => { find.value = ''; search(); find.focus(); };
 find.addEventListener('input', search);
 // Some browsers clear a search box themselves on Escape and only fire a search event.

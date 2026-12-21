@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)data.json'",
   "functions": {
     "api/update.mjs": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }],
