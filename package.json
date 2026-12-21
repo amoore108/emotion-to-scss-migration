@@ -1,0 +1,10 @@
+{
+  "name": "emotion-to-scss-migration",
+  "version": "1.0.0",
+  "description": "A dashboard showing how much of bbc/simorgh has moved from Emotion to SCSS Modules",
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
