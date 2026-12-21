@@ -971,7 +971,8 @@
    "reviews": [
     {
      "pull": 14847,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-16T16:23:41Z"
     }
    ],
    "converted": false
@@ -1020,7 +1021,8 @@
    "reviews": [
     {
      "pull": 14835,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-16T13:37:32Z"
     }
    ],
    "converted": false
@@ -1344,7 +1346,8 @@
    "reviews": [
     {
      "pull": 14870,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-21T10:14:30Z"
     }
    ],
    "converted": false
@@ -1679,7 +1682,8 @@
    "reviews": [
     {
      "pull": 14849,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-16T17:07:29Z"
     }
    ],
    "converted": false
@@ -1728,7 +1732,8 @@
    "reviews": [
     {
      "pull": 14773,
-     "effect": "reduces"
+     "effect": "reduces",
+     "opened": "2026-12-08T20:15:05Z"
     }
    ],
    "converted": false
@@ -2206,7 +2211,8 @@
    "reviews": [
     {
      "pull": 14773,
-     "effect": "removes"
+     "effect": "removes",
+     "opened": "2026-12-08T20:15:05Z"
     }
    ],
    "converted": false
@@ -2299,7 +2305,8 @@
    "reviews": [
     {
      "pull": 14851,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-16T17:27:13Z"
     }
    ],
    "converted": false
@@ -2502,7 +2509,8 @@
    "reviews": [
     {
      "pull": 14870,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-21T10:14:30Z"
     }
    ],
    "converted": false
@@ -2518,7 +2526,8 @@
    "reviews": [
     {
      "pull": 14870,
-     "effect": "finishes"
+     "effect": "finishes",
+     "opened": "2026-12-21T10:14:30Z"
     }
    ],
    "converted": false
