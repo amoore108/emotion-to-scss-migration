@@ -8,7 +8,7 @@
   },
   "schedules": {
     "update-numbers": {
-      "schedule": "47 * * * *",
+      "schedule": "17,47 * * * *",
       "function": "api/update"
     }
   }
