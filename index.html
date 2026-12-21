@@ -293,6 +293,7 @@ body{margin:0;background:var(--color-bg)}
     <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
+    <p>Under Partially migrated, started means it moved from Emotion to partially migrated since the end of last week, and finished means it moved from partially migrated to fully on SCSS. Weeks end on a Friday.</p>
     <p>The finish estimate divides what's left to do, everything not fully on SCSS, by how much that fell each week over the last 4 weeks. It's hidden when it hasn't fallen.</p>
     <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every hour.</p>
   </details>
@@ -628,8 +629,16 @@ draw('week', (el) => {
   // The newest week is last week's until the first update of this week.
   const today = new Date(), friday = new Date(today.getTime() + ((5 - today.getDay() + 7) % 7) * 24 * 60 * 60 * 1000);
   const when = last.week < friday.toLocaleDateString('en-CA') ? 'last week' : 'this week';
+  // Partially migrated goes up when items are started and down when they're finished, so its
+  // net change can't say whether that was good. Show both moves instead.
+  if (el.dataset.key === 'partly') {
+    if (last.started == null) return;
+    const moves = [last.started && `${num(last.started)} started`, last.finished && `${num(last.finished)} finished`].filter(Boolean);
+    el.textContent = moves.length ? `${moves.join(', ')} ${when}` : `None started or finished ${when}`;
+    return;
+  }
   const n = last[el.dataset.key] - before[el.dataset.key];
-  el.textContent = n ? `${n > 0 ? '+' : '\u2212'}${num(Math.abs(n))} ${when}` : `No change ${when}`;
+  el.textContent = n ? `${num(Math.abs(n))} ${n > 0 ? 'more' : 'fewer'} ${when}` : `No change ${when}`;
 });
 // A rough finish date from the last 4 weeks. Hidden when there's no progress to go on.
 draw('pace', (el) => {
