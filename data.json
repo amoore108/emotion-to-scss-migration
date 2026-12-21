@@ -1,5 +1,5 @@
 {
- "commit": "ae756f6a807f3b9555775333f87e6f52686eab5a",
+ "commit": "e486bdc258b2808c07894e03888e6b077013f5fc",
  "date": "2026-12-21",
  "plan_readable": true,
  "components": [
@@ -46,6 +46,50 @@
    "plan_note": "",
    "reviews": [],
    "converted": false
+  },
+  {
+   "path": "src/app/components/Ad",
+   "component": "Ad",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Ad/Amp",
+   "component": "Ad/Amp",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Ad/Canonical",
+   "component": "Ad/Canonical",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Ad/MPU",
+   "component": "Ad/MPU",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
   },
   {
    "path": "src/app/components/ArticleLinksBlock",
@@ -259,6 +303,17 @@
   {
    "path": "src/app/components/EpisodeDescriptionFormatter",
    "component": "EpisodeDescriptionFormatter",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
+   "path": "src/app/components/ErrorMain",
+   "component": "ErrorMain",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -1224,22 +1279,6 @@
    "converted": false
   },
   {
-   "path": "src/app/legacy/components/ErrorMain",
-   "component": "components/ErrorMain",
-   "area": "Legacy",
-   "status": "Partly",
-   "style_lines": 17,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14860,
-     "effect": "removes"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/pages/ArticlePage/ArticleMessageBanner",
    "component": "ArticlePage/ArticleMessageBanner",
    "area": "Pages",
@@ -1462,22 +1501,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Ad",
-   "component": "Ad",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 140,
-   "lines_note": "",
-   "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [
-    {
-     "pull": 14872,
-     "effect": "finishes"
-    }
-   ],
    "converted": false
   },
   {
@@ -1876,22 +1899,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Ad/Amp",
-   "component": "Ad/Amp",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 38,
-   "lines_note": "",
-   "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [
-    {
-     "pull": 14872,
-     "effect": "finishes"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/psammead/psammead-social-embed/src/Notice",
    "component": "psammead/psammead-social-embed/src/Notice",
    "area": "Legacy",
@@ -2249,22 +2256,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Ad/MPU",
-   "component": "Ad/MPU",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 13,
-   "lines_note": "",
-   "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [
-    {
-     "pull": 14872,
-     "effect": "finishes"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/MostRead/Amp",
    "component": "MostRead/Amp",
    "area": "Components",
@@ -2366,22 +2357,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Ad/Canonical",
-   "component": "Ad/Canonical",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 10,
-   "lines_note": "",
-   "plan_note": "Deferred: AMP and Lite components",
-   "reviews": [
-    {
-     "pull": 14872,
-     "effect": "finishes"
-    }
-   ],
    "converted": false
   },
   {
@@ -3652,22 +3627,22 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-21",
-   "done": 77,
-   "partly": 39,
-   "emotion": 118,
+   "done": 82,
+   "partly": 38,
+   "emotion": 114,
    "total": 234,
    "areas": {
     "Components": {
-     "done": 60,
+     "done": 65,
      "partly": 14,
-     "emotion": 53,
-     "total": 127
+     "emotion": 49,
+     "total": 128
     },
     "Legacy": {
      "done": 3,
-     "partly": 6,
+     "partly": 5,
      "emotion": 42,
-     "total": 51
+     "total": 50
     },
     "Next.js app": {
      "done": 7,
