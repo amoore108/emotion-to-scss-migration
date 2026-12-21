@@ -16,7 +16,7 @@ const components = [
   item('Half', 'Partly'),
   item('Whole', 'Emotion'),
   item('Stuck', 'Emotion', {plan_note: 'Blocked: renders Grid from legacy'}),
-  item('Waiting', 'Emotion', {reviews: [{pull: 14321, effect: 'finishes'}]}),
+  item('Waiting', 'Emotion', {reviews: [{pull: 14321, effect: 'finishes', opened: '2026-12-12T09:00:00Z'}]}),
 ];
 const week = (date, done, partly, emotion, more = {}) => {
   const counts = {done, partly, emotion, total: done + partly + emotion};
@@ -153,6 +153,24 @@ test('the search placeholder is not cut off', async () => {
     });
     assert.ok(spare >= 0, `${spare}px spare at ${width}px`);
   }
+});
+
+test('says how long pull requests have been open', async () => {
+  const page = await open(falling);
+  assert.match(await page.textContent('.review-note'), /1 in review\. The oldest pull request has been open for 6 days\. These/);
+  await page.click('.wall .reviewing');
+  assert.match(await page.textContent('.menu'), /In review: finishes the migrationOpen for 6 days/);
+  const ages = {'2026-12-18T09:00:00Z': 'less than a day', '2026-12-17T09:00:00Z': '1 day', '2026-12-05T09:00:00Z': '13 days',
+    '2026-12-04T09:00:00Z': '2 weeks', '2026-10-19T09:00:00Z': '8 weeks', '2026-10-18T09:00:00Z': '2 months'};
+  assert.deepEqual(await page.evaluate((all) => all.map((t) => age(t)), Object.keys(ages)), Object.values(ages));
+});
+
+test('leaves out how long when it is not known', async () => {
+  const [review, ...rest] = [...components].reverse();
+  const page = await open({...falling, components: [...rest, {...review, reviews: [{pull: 14321, effect: 'finishes'}]}]});
+  assert.match(await page.textContent('.review-note'), /1 in review\. These/);
+  await page.click('.wall .reviewing');
+  assert.match(await page.textContent('.menu'), /In review: finishes the migrationView/);
 });
 
 test('fits a narrow phone', async () => {

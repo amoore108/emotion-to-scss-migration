@@ -250,7 +250,7 @@ def effect_of(before, after):
 
 
 def find_reviews(files, components, previous):
-    """Returns {folder: [{pull, effect}]} for open pull requests into BRANCH that aren't drafts.
+    """Returns {folder: [{pull, effect, opened}]} for open pull requests into BRANCH that aren't drafts.
 
     previous is the last answer. It's used for any pull request that can't be read, so that one
     doesn't hold up the rest of the numbers.
@@ -290,7 +290,7 @@ def find_reviews(files, components, previous):
         for path, item in unfinished.items():
             effect = effect_of(item, after.get(path))
             if effect:
-                reviews[path].append({'pull': pull['number'], 'effect': effect})
+                reviews[path].append({'pull': pull['number'], 'effect': effect, 'opened': pull['created_at']})
     return reviews
 
 

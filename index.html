@@ -67,7 +67,8 @@ body{margin:0;background:var(--color-bg)}
 .mg .hint b{font-weight:500;color:var(--color-fg)}
 .mg .find{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
 .mg .find .hint{margin:0}
-.mg .search{display:flex;align-items:center;gap:12px}
+.mg .search{display:flex;align-items:center}
+.mg .found:not(:empty){margin-inline-end:12px}
 .mg .search .field{position:relative}
 .mg .search svg{width:16px;height:16px;fill:none;stroke:var(--color-fg-muted);stroke-width:1.5;stroke-linecap:round}
 .mg .search .glass{position:absolute;left:12px;top:50%;margin-top:-8px;pointer-events:none}
@@ -82,7 +83,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .found{font-size:14px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 .mg .wall.searching button:not(.match){opacity:.15}
 .mg .wall .match{outline:2px solid var(--color-fg);outline-offset:1px}
-@media(max-width:620px){.mg .search{flex:1 1 100%;flex-direction:row-reverse}.mg .search .field{flex:1}.mg .search input{width:100%}}
+@media(max-width:620px){.mg .search{flex:1 1 100%;flex-direction:row-reverse}.mg .search .field{flex:1}.mg .found:not(:empty){margin-inline:12px 0}.mg .search input{width:100%}}
 .mg .review-note{gap:10px;align-items:baseline;margin:2px 0 14px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--color-fg) 7%,var(--color-bg));font-size:14px;color:var(--color-fg-muted)}
 .mg .review-note{display:inline-flex;margin:16px 0 0}
 .mg .pace{margin:0;font-size:17px;line-height:1.4;color:var(--color-fg-muted);text-wrap:pretty}
@@ -214,7 +215,7 @@ body{margin:0;background:var(--color-bg)}
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
       document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(234)}</div>`;
     </script>
-    <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b> These only count as progress once their pull request merges.</span></p>
+    <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b><span data-draw="oldest"></span> These only count as progress once their pull request merges.</span></p>
   </section>
 
   <details id="list" class="panel">
@@ -292,7 +293,7 @@ body{margin:0;background:var(--color-bg)}
     <summary>How this is counted</summary>
     <p>In <code>src/app/components</code>, every folder with an index file and its own styling counts, so sub-components count separately. Other areas rarely use index files, so there every folder that contains styled files counts. These are folders, not files: one large page counts the same as one small component.</p>
     <p>Something is done when it has no <code>@emotion</code> imports, style files or <code>css</code> props left, which is the migration plan's definition of done. It's partially migrated when it uses both approaches.</p>
-    <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count.</p>
+    <p>In review means an open pull request into <code>latest</code>, not a draft, would finish the migration, move some of its Emotion styling to SCSS or delete the folder, for example by moving it. Pull requests that only add SCSS don't count. How long one has been open includes any time it was a draft.</p>
     <p>Done includes <span data-draw="converted">—</span> converted from Emotion and <span data-draw="fresh">—</span> that were first built, or moved to where they are now, with SCSS. Tests, stories, mocks, fixtures, type declarations and the SCSS theme and example folders are ignored.</p>
     <p>Lines of Emotion styling are those in style files plus <code>styled</code> and <code>css</code> templates in other files. When an unfinished item has none, the notes say how it still uses Emotion. Blocked and deferred notes come from <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
     <p>Under Partially migrated, started means it moved from Emotion to partially migrated since the end of last week, and finished means it moved from partially migrated to fully on SCSS. Weeks end on a Friday.</p>
@@ -321,6 +322,11 @@ function totals() {
 }
 for (const name of ['done', 'total', 'partly', 'emotion', 'lines', 'converted', 'fresh', 'reviewing', 'todo'])
   draw(name, (el) => { el.textContent = num(totals()[name]); });
+// The pull request that has been open longest. Reviews kept from before opening times were saved have none.
+draw('oldest', (el) => {
+  const opened = data.components.flatMap((c) => c.reviews.map((r) => r.opened)).filter(Boolean).sort();
+  el.textContent = opened.length ? ` The oldest pull request has been open for ${age(opened[0])}.` : '';
+});
 // Rounded like the scores by area.
 draw('percent', (el) => { const {done, total} = totals(); el.textContent = total ? Math.round(100 * done / total) : 0; });
 const day = (s) => new Date(s + 'T00:00:00Z');
@@ -347,8 +353,16 @@ function line(cls, text) {
 const codeUrl = (c) => 'https://github.com/bbc/simorgh/tree/latest/' + c.path.split('/').map(encodeURIComponent).join('/');
 // Blocked items still get the link: their note is shown as a warning above it.
 const canMigrate = (c) => !c.reviews.length && c.status !== 'Done';
+// How long ago something was: in days, then weeks after a fortnight, then months.
+function age(since) {
+  const days = Math.floor((Date.now() - new Date(since)) / (24 * 60 * 60 * 1000));
+  if (days < 1) return 'less than a day';
+  const [n, unit] = days < 14 ? [days, 'day'] : days < 61 ? [Math.floor(days / 7), 'week'] : [Math.floor(days / 30.4), 'month'];
+  return `${n} ${unit}${n === 1 ? '' : 's'}`;
+}
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
+const openNote = (r) => (r.opened ? `Open for ${age(r.opened)}` : '');
 // A warning triangle for blocked notes.
 function warning() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -370,7 +384,7 @@ function cardTitle(c) {
     pills.append(p);
     return p;
   };
-  if (c.reviews.length) for (const r of c.reviews) pill(reviewNote(r), 'review');
+  if (c.reviews.length) for (const r of c.reviews) { pill(reviewNote(r), 'review'); if (r.opened) pill(openNote(r)); }
   else if (c.plan_note.startsWith('Blocked')) pill(c.plan_note, 'blocked').prepend(warning());
   else if (c.plan_note) pill(c.plan_note);
   else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
@@ -746,7 +760,9 @@ draw('rows', (body) => {
       if (f === 'notes') for (const r of [...c.reviews].reverse()) {
         const note = document.createElement('div'), a = document.createElement('a');
         a.href = pullUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = `#${r.pull}`;
-        note.append(`${reviewNote(r)} (`, a, ')'); td.prepend(note);
+        note.append(`${reviewNote(r)} (`, a, ')');
+        if (r.opened) note.append(document.createElement('br'), openNote(r));
+        td.prepend(note);
       }
       if (f === 'component' && c.area !== 'Components') { const s = document.createElement('small'); s.textContent = c.area; td.append(s); }
       tr.append(td);
@@ -788,6 +804,8 @@ async function refresh() {
     page.classList.remove('loading');
     show('problem', data ? "Couldn't check for newer numbers." : "Couldn't load the numbers from GitHub. Try again in a few minutes.");
   }
+  // It grows even when the numbers don't change.
+  if (data) redraw('oldest');
   try {
     const {checked_at} = await getJson('/api/checked');
     if (checked_at) {
