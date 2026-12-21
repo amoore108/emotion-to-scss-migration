@@ -1301,7 +1301,12 @@
    "style_lines": 603,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14870,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -2514,7 +2519,12 @@
    "style_lines": 0,
    "lines_note": "Uses Emotion styles from another folder",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14870,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
@@ -2525,7 +2535,12 @@
    "style_lines": 0,
    "lines_note": "Uses Emotion styles from another folder",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14870,
+     "effect": "finishes"
+    }
+   ],
    "converted": false
   },
   {
