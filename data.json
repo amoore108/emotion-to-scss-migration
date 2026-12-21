@@ -1,5 +1,5 @@
 {
- "commit": "5c36a87000957dd8b672209934d2ff225c13a140",
+ "commit": "ae756f6a807f3b9555775333f87e6f52686eab5a",
  "date": "2026-12-21",
  "plan_readable": true,
  "components": [
@@ -83,6 +83,39 @@
   {
    "path": "src/app/components/BulletedList",
    "component": "BulletedList",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Byline",
+   "component": "Byline",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Byline/ArticleContributor",
+   "component": "Byline/ArticleContributor",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Byline/PostContributor",
+   "component": "Byline/PostContributor",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -911,22 +944,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Byline/ArticleContributor",
-   "component": "Byline/ArticleContributor",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 117,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14868,
-     "effect": "finishes"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File",
    "component": "send/[id]/FormField/File",
    "area": "Next.js app",
@@ -1006,22 +1023,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Byline/PostContributor",
-   "component": "Byline/PostContributor",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 66,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14868,
-     "effect": "finishes"
-    }
-   ],
    "converted": false
   },
   {
@@ -2043,22 +2044,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Byline",
-   "component": "Byline",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 28,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14868,
-     "effect": "finishes"
-    }
-   ],
    "converted": false
   },
   {
@@ -3647,15 +3632,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-21",
-   "done": 74,
-   "partly": 41,
-   "emotion": 119,
+   "done": 77,
+   "partly": 39,
+   "emotion": 118,
    "total": 234,
    "areas": {
     "Components": {
-     "done": 57,
-     "partly": 16,
-     "emotion": 54,
+     "done": 60,
+     "partly": 14,
+     "emotion": 53,
      "total": 127
     },
     "Legacy": {
