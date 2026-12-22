@@ -1,7 +1,15 @@
 {
- "commit": "174634fee406e3681864a950fdd749b9f6deba42",
+ "commit": "38bcedc1805e53be424a1c1fc5d99e13a6f85b22",
  "date": "2026-12-22",
  "plan_readable": true,
+ "emotion_packages": [
+  "@emotion/cache",
+  "@emotion/jest",
+  "@emotion/react",
+  "@emotion/server",
+  "@emotion/styled"
+ ],
+ "finished": null,
  "components": [
   {
    "path": "src/app/components/ATIAnalytics/amp",
@@ -127,6 +135,28 @@
   {
    "path": "src/app/components/ArticleLinksBlock/PromoList",
    "component": "ArticleLinksBlock/PromoList",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Billboard",
+   "component": "Billboard",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Billboard/BillboardCurationGrid",
+   "component": "Billboard/BillboardCurationGrid",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -928,6 +958,28 @@
    "converted": true
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField",
+   "component": "send/[id]/FormField",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File",
+   "component": "send/[id]/FormField/File",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File/FileList",
    "component": "send/[id]/FormField/File/FileList",
    "area": "Next.js app",
@@ -989,40 +1041,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Billboard",
-   "component": "Billboard",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 179,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14880,
-     "effect": "finishes",
-     "opened": "2026-12-22T12:31:40Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField",
-   "component": "send/[id]/FormField",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 170,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14884,
-     "effect": "finishes",
-     "opened": "2026-12-22T13:39:09Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/containers/EpisodeList",
    "component": "containers/EpisodeList",
    "area": "Legacy",
@@ -1041,7 +1059,13 @@
    "style_lines": 164,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14886,
+     "effect": "finishes",
+     "opened": "2026-12-22T14:33:55Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1080,7 +1104,13 @@
    "style_lines": 126,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14887,
+     "effect": "finishes",
+     "opened": "2026-12-22T14:34:24Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1196,7 +1226,13 @@
    "style_lines": 58,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14888,
+     "effect": "finishes",
+     "opened": "2026-12-22T14:38:49Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1247,23 +1283,6 @@
    "lines_note": "",
    "plan_note": "Blocked: renders GridItemLarge from legacy/components/Grid",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/send/[id]/FormField/File",
-   "component": "send/[id]/FormField/File",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 43,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14884,
-     "effect": "finishes",
-     "opened": "2026-12-22T13:39:09Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -1535,23 +1554,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Billboard/BillboardCurationGrid",
-   "component": "Billboard/BillboardCurationGrid",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 162,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14880,
-     "effect": "finishes",
-     "opened": "2026-12-22T12:31:40Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3732,15 +3734,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-22",
-   "done": 88,
-   "partly": 35,
-   "emotion": 111,
+   "done": 92,
+   "partly": 32,
+   "emotion": 110,
    "total": 234,
    "areas": {
     "Components": {
-     "done": 68,
-     "partly": 13,
-     "emotion": 47,
+     "done": 70,
+     "partly": 12,
+     "emotion": 46,
      "total": 128
     },
     "Legacy": {
@@ -3750,8 +3752,8 @@
      "total": 50
     },
     "Next.js app": {
-     "done": 9,
-     "partly": 14,
+     "done": 11,
+     "partly": 12,
      "emotion": 7,
      "total": 30
     },
@@ -3769,7 +3771,7 @@
     }
    },
    "started": 0,
-   "finished": 5
+   "finished": 8
   }
  ],
  "plan_notes": {
