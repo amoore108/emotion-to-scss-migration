@@ -1,5 +1,5 @@
 {
- "commit": "38bcedc1805e53be424a1c1fc5d99e13a6f85b22",
+ "commit": "cb3f8e678708c9508bb1f77f02cf9be11640f403",
  "date": "2026-12-22",
  "plan_readable": true,
  "emotion_packages": [
@@ -903,6 +903,17 @@
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header",
+   "component": "live/[id]/Header",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveElectionBanner",
    "component": "live/[id]/Header/LiveElectionBanner",
    "area": "Next.js app",
@@ -914,8 +925,30 @@
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveLabelHeader",
+   "component": "live/[id]/Header/LiveLabelHeader",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/live/[id]/LatestPostButton",
    "component": "live/[id]/LatestPostButton",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Post",
+   "component": "live/[id]/Post",
    "area": "Next.js app",
    "status": "Done",
    "style_lines": 0,
@@ -1024,23 +1057,6 @@
    "converted": false
   },
   {
-   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header",
-   "component": "live/[id]/Header",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 218,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14881,
-     "effect": "finishes",
-     "opened": "2026-12-22T12:32:51Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/containers/EpisodeList",
    "component": "containers/EpisodeList",
    "area": "Legacy",
@@ -1094,23 +1110,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/live/[id]/Post",
-   "component": "live/[id]/Post",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 126,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14887,
-     "effect": "finishes",
-     "opened": "2026-12-22T14:34:24Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -1231,23 +1230,6 @@
      "pull": 14888,
      "effect": "finishes",
      "opened": "2026-12-22T14:38:49Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/live/[id]/Header/LiveLabelHeader",
-   "component": "live/[id]/Header/LiveLabelHeader",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 58,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14881,
-     "effect": "finishes",
-     "opened": "2026-12-22T12:32:51Z"
     }
    ],
    "converted": false
@@ -1652,7 +1634,13 @@
    "style_lines": 99,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14889,
+     "effect": "removes",
+     "opened": "2026-12-22T15:30:28Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2060,7 +2048,13 @@
    "style_lines": 34,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14889,
+     "effect": "reduces",
+     "opened": "2026-12-22T15:30:28Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2071,7 +2065,13 @@
    "style_lines": 34,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14889,
+     "effect": "removes",
+     "opened": "2026-12-22T15:30:28Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2115,7 +2115,13 @@
    "style_lines": 31,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14889,
+     "effect": "removes",
+     "opened": "2026-12-22T15:30:28Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2192,7 +2198,13 @@
    "style_lines": 24,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14889,
+     "effect": "reduces",
+     "opened": "2026-12-22T15:30:28Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -3734,8 +3746,8 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-22",
-   "done": 92,
-   "partly": 32,
+   "done": 95,
+   "partly": 29,
    "emotion": 110,
    "total": 234,
    "areas": {
@@ -3752,8 +3764,8 @@
      "total": 50
     },
     "Next.js app": {
-     "done": 11,
-     "partly": 12,
+     "done": 14,
+     "partly": 9,
      "emotion": 7,
      "total": 30
     },
@@ -3771,7 +3783,7 @@
     }
    },
    "started": 0,
-   "finished": 8
+   "finished": 11
   }
  ],
  "plan_notes": {
