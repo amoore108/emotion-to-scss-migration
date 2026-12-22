@@ -4,12 +4,12 @@
   "functions": {
     "api/update.mjs": {
       "experimentalTriggers": [{ "type": "schedule/v1beta" }],
-      "maxDuration": 300
+      "maxDuration": 30
     }
   },
   "schedules": {
     "update-numbers": {
-      "schedule": "17,47 * * * *",
+      "schedule": "*/15 * * * *",
       "function": "api/update"
     }
   },
