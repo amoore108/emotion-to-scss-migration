@@ -985,14 +985,7 @@
    "style_lines": 126,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14785,
-     "effect": "reduces",
-     "opened": "2026-12-09T17:53:29Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -1130,14 +1123,7 @@
    "style_lines": 59,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14785,
-     "effect": "reduces",
-     "opened": "2026-12-09T17:53:29Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -1407,14 +1393,7 @@
    "style_lines": 246,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14708,
-     "effect": "starts",
-     "opened": "2026-11-24T15:45:35Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -1728,14 +1707,7 @@
    "style_lines": 68,
    "lines_note": "",
    "plan_note": "Blocked: imports a legacy Emotion styles file directly (OptimoPromos/PromoItem/index.styles)",
-   "reviews": [
-    {
-     "pull": 14708,
-     "effect": "starts",
-     "opened": "2026-11-24T15:45:35Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
