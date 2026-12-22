@@ -289,6 +289,19 @@ test('marks components with a draft as being worked on, not in review', async ()
   assert.equal(await none.isVisible('#working'), false);
 });
 
+test('does not repeat the note when several pull requests migrate the same component', async () => {
+  const draft = (pull, day) => ({pull, effect: 'finishes', opened: `2026-12-${day}T09:00:00Z`, draft: true}), rest = components.filter((c) => !c.reviews.length);
+  const pills = async (selector, reviews) => {
+    const page = await open({...falling, components: [...rest, item('Shared', 'Emotion', {reviews})]});
+    await page.click(selector);
+    return [await page.locator('.menu .pill').allTextContents(), await page.locator('.menu a').allTextContents()];
+  };
+  assert.deepEqual(await pills('.wall .working', [draft(14402, 17), draft(14401, 15)]),
+    [['Being worked on', '2 drafts, oldest open for 3 days'], ['View draft pull request #14402', 'View draft pull request #14401', 'View code']]);
+  assert.deepEqual(await pills('.wall .reviewing', [draft(14402, 17), {pull: 14400, effect: 'finishes', opened: '2026-12-12T09:00:00Z'}]),
+    [['In review: finishes the migration', 'Open for 6 days', 'Being worked on', 'Draft open for 1 day'], ['View pull request #14400', 'View draft pull request #14402', 'View code']]);
+});
+
 test('leaves out how long when it is not known', async () => {
   const review = components.find((c) => c.component === 'Waiting'), rest = components.filter((c) => c !== review);
   const page = await open({...falling, components: [...rest, {...review, reviews: [{pull: 14321, effect: 'finishes'}]}]});

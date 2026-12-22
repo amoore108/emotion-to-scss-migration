@@ -421,6 +421,18 @@ function age(since) {
 const pullUrl = (r) => `https://github.com/bbc/simorgh/pull/${r.pull}`;
 const reviewNote = (r) => r.draft ? 'Being worked on' : `In review: ${{finishes: 'finishes the migration', reduces: 'removes some of its Emotion', removes: 'deletes or moves this folder'}[r.effect]}`;
 const openNote = (r) => (r.opened ? `${r.draft ? 'Draft open' : 'Open'} for ${age(r.opened)}` : '');
+// A component's pull requests, those in review first.
+const inOrder = (c) => [...c.reviews].sort((a, b) => !!a.draft - !!b.draft);
+// The notes for a component's pull requests. Those with the same note share it, so it isn't repeated.
+function reviewNotes(c) {
+  const byNote = new Map();
+  for (const r of inOrder(c)) byNote.set(reviewNote(r), [...(byNote.get(reviewNote(r)) ?? []), r]);
+  return [...byNote].map(([note, same]) => {
+    const oldest = same.map((r) => r.opened).filter(Boolean).sort()[0];
+    if (same.length === 1) return [note, openNote(same[0])];
+    return [note, `${same.length} ${same[0].draft ? 'drafts' : 'pull requests'}${oldest ? `, oldest open for ${age(oldest)}` : ''}`];
+  });
+}
 // A warning triangle for blocked notes.
 function warning() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -442,7 +454,7 @@ function cardTitle(c) {
     pills.append(p);
     return p;
   };
-  if (c.reviews.length) for (const r of c.reviews) { pill(reviewNote(r), 'review'); if (r.opened) pill(openNote(r)); }
+  if (c.reviews.length) for (const [note, open] of reviewNotes(c)) { pill(note, 'review'); if (open) pill(open); }
   else if (c.plan_note.startsWith('Blocked')) pill(c.plan_note, 'blocked').prepend(warning());
   else if (c.plan_note) pill(c.plan_note);
   else { const i = document.createElement('i'); i.className = 'i-' + c.status; pill(label[c.status]).prepend(i); }
@@ -516,7 +528,7 @@ function openMenu(c, from, like) {
   picked?.classList.add('picked');
   const title = cardTitle(c);
   const actions = c.reviews.length
-    ? c.reviews.map((r) => [`View ${r.draft ? 'draft ' : ''}pull request #${r.pull}`, pullUrl(r)])
+    ? inOrder(c).map((r) => [`View ${r.draft ? 'draft ' : ''}pull request #${r.pull}`, pullUrl(r)])
     : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with GitHub\u00a0Copilot\u00a0app' : 'Migrate with GitHub\u00a0Copilot\u00a0app', copilotLink(c)]] : [];
   // Buttons, the first one filled. The arrow says it opens in a new tab.
   const links = [...actions, ['View code', codeUrl(c)]].map(([text, href], i) => {
@@ -848,7 +860,7 @@ draw('rows', (body) => {
         warn.className = 'warn'; warn.append(warning(), c.plan_note);
         td.replaceChildren(warn, ...(c.lines_note ? [`. ${c.lines_note}`] : []));
       }
-      if (f === 'notes') for (const r of [...c.reviews].reverse()) {
+      if (f === 'notes') for (const r of inOrder(c).reverse()) {
         const note = document.createElement('div'), a = document.createElement('a');
         a.href = pullUrl(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = `#${r.pull}`;
         note.append(`${reviewNote(r)} (`, a, ')');
