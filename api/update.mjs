@@ -1,14 +1,10 @@
 const WORKFLOW = 'https://api.github.com/repos/amoore108/emotion-to-scss-migration/actions/workflows/update.yml';
 
-// On Hobby, Vercel starts a schedule up to 15 minutes after its time, so it can't run at :00 or :30.
-// vercel.json schedules this at :17 and :47 so that it starts shortly before the half hour. Wait for
-// it, as long as it's under 4.5 minutes away (the function may run for 5); otherwise start now.
-const MAX_WAIT = 270_000;
+// On Hobby, Vercel starts a schedule up to 15 minutes after its time. Don't wait here for an exact time:
+// Vercel charges for the memory while a function waits, and every 15 minutes that could go over the
+// monthly allowance.
 
 export async function POST() {
-  const half = 1_800_000;
-  const wait = half - (Date.now() % half);
-  if (wait <= MAX_WAIT) await new Promise((done) => setTimeout(done, wait));
   const response = await fetch(`${WORKFLOW}/dispatches`, {
     method: 'POST',
     headers: {
