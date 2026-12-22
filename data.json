@@ -1085,7 +1085,14 @@
    "style_lines": 73,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14879,
+     "effect": "reduces",
+     "opened": "2026-12-22T12:29:32Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
