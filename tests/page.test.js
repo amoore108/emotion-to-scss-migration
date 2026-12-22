@@ -149,8 +149,8 @@ test('the mouse can move from a square to its links', async () => {
   // Pressing a link takes focus from this square, which shouldn't close the card.
   await page.locator('.wall button').first().focus();
   await page.mouse.move(x, from.y + from.height / 2);
-  assert.match((await card.locator('a').allTextContents())[0], /^Complete migration/);
   await page.waitForSelector('.card.live');
+  assert.match((await card.locator('a').allTextContents())[0], /^Complete migration/);
   const link = await card.locator('a').last().boundingBox();
   // Slowly, so it crosses the gap.
   await page.mouse.move(x, link.y + link.height / 2, {steps: 80});
@@ -162,24 +162,53 @@ test('the mouse can move from a square to its links', async () => {
   // Selecting the square puts the menu exactly where the card is.
   await page.mouse.move(0, 0);
   await square.hover();
+  await page.waitForSelector('.card.live');
   const before = await card.boundingBox();
   await square.click();
   assert.deepEqual(await page.locator('.menu').boundingBox(), before);
   await page.keyboard.press('Escape');
   await page.mouse.move(0, 0);
   await square.hover();
+  await page.waitForSelector('.card.live');
   await page.keyboard.press('Escape');
   assert.equal(await card.isVisible(), false);
   assert.deepEqual(page.errors, []);
 });
 
-test('a mouse passing over the squares is not caught by the card', async () => {
-  const page = await open(falling);
-  await page.locator('.wall button').first().hover();
-  assert.equal(await page.locator('.card').evaluate((c) => getComputedStyle(c).pointerEvents), 'none');
-  await page.waitForSelector('.card.live');
+test('the card is never in the way or slipped past', async () => {
+  // Enough squares for several rows.
+  const many = Array.from({length: 120}, (_, i) => item(`Many${i}`, 'Emotion'));
+  const page = await open({...falling, components: many});
+  const boxes = await page.locator('.wall button').evaluateAll((all) => all.map((b) => b.getBoundingClientRect()).map((r) => ({x: r.x + r.width / 2, y: r.y + r.height / 2})));
+  const start = boxes[10], on = () => page.evaluate(() => document.querySelector('.wall .on')?.__c.component);
+  // Record every card shown while the mouse passes over without stopping.
+  await page.evaluate(() => {
+    window.shown = 0;
+    new MutationObserver(() => { if (!document.querySelector('.card').hidden) window.shown++; }).observe(document.querySelector('.card'), {attributes: true});
+  });
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.move(start.x, start.y + 62, {steps: 6});
   await page.mouse.move(0, 0);
-  assert.equal(await page.locator('.card').isVisible(), false);
+  assert.equal(await page.evaluate(() => window.shown), 0);
+  // As soon as a card can be seen, moving down goes into it.
+  await page.mouse.move(start.x, start.y);
+  await page.waitForSelector('.card', {state: 'visible'});
+  await page.mouse.move(start.x, start.y + 40, {steps: 8});
+  assert.equal(await on(), 'Many10');
+  await page.mouse.move(0, 0);
+  // At an angle, over the corner of the next square.
+  await page.mouse.move(start.x, start.y);
+  await page.waitForSelector('.card.live');
+  await page.mouse.move(start.x + 40, start.y + 30, {steps: 10});
+  await page.waitForTimeout(250);
+  assert.equal(await on(), 'Many10');
+  await page.mouse.move(0, 0);
+  // Sideways still changes it.
+  await page.mouse.move(start.x, start.y);
+  await page.waitForSelector('.card.live');
+  await page.mouse.move(boxes[11].x, start.y, {steps: 8});
+  assert.equal(await on(), 'Many11');
+  assert.deepEqual(page.errors, []);
 });
 
 for (const colorScheme of ['light', 'dark']) {
