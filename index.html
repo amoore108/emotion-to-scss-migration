@@ -440,7 +440,9 @@ function copilotLink(c) {
     c.status === 'Partly' ? "Keep the SCSS that's already there." : '',
   ].filter(Boolean).join(' ');
   const done = "It's only finished when no `@emotion` imports, Emotion style files or `css` props are left in it.";
-  const prompt = [request, plan, left, done, `If any of its files are still JavaScript, including tests and stories, convert them to TypeScript. Follow \`.github/instructions/component-standards.instructions.md\` and the TypeScript section of \`docs/Coding-Standards/React-Components.mdx\`.`].filter(Boolean).join(' ');
+  // An early draft marks the square as being worked on. measure.py looks for the name and SCSS in its title.
+  const draft = `Once you've confirmed the migration can go ahead and made the first changes, suggest opening a draft pull request into \`latest\` titled "Migrate ${c.component} to SCSS Modules", so others can see it's being worked on. Ask me first, and only open it if I say yes. If I say no, carry on without it.`;
+  const prompt = [request, plan, left, done, `If any of its files are still JavaScript, including tests and stories, convert them to TypeScript. Follow \`.github/instructions/component-standards.instructions.md\` and the TypeScript section of \`docs/Coding-Standards/React-Components.mdx\`.`, draft].filter(Boolean).join(' ');
   const session = Object.entries({repo: 'bbc/simorgh', branch: 'latest', mode: 'interactive', prompt})
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
   return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);

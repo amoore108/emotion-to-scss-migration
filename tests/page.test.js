@@ -136,10 +136,13 @@ test('a square opens links that suit its status', async () => {
   assert.deepEqual((await links('Finished')).map(([text]) => text), ['View code']);
   assert.equal((await links('Waiting'))[0][1], 'https://github.com/bbc/simorgh/pull/14321');
   assert.match((await links('Half'))[0][0], /^Complete migration/);
+  const promptIn = (link) => new URL(new URL(link).searchParams.get('open')).searchParams.get('prompt');
+  assert.match(promptIn((await links('Half'))[0][1]), /suggest opening a draft pull request into `latest` titled "Migrate Half to SCSS Modules",.* only open it if I say yes\./);
   const [text, href] = (await links('Stuck'))[0];
   assert.match(text, /^Migrate with/);
-  const prompt = new URL(new URL(href).searchParams.get('open')).searchParams.get('prompt');
+  const prompt = promptIn(href);
   assert.match(prompt, /marks this as blocked: renders Grid from legacy\./);
+  assert.match(prompt, /titled "Migrate Stuck to SCSS Modules",/);
 });
 
 for (const colorScheme of ['light', 'dark']) {
