@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Emotion to SCSS migration</title>
-<meta name="description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated approximately every 15 minutes.">
+<meta name="description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated every 15 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Emotion to SCSS migration">
-<meta property="og:description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated approximately every 15 minutes.">
+<meta property="og:description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated every 15 minutes.">
 <meta property="og:url" content="https://emotion-to-scss-migration.vercel.app/">
 <meta property="og:image" content="https://emotion-to-scss-migration.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -345,7 +345,7 @@ body{margin:0;background:var(--color-bg)}
     <p>Weeks end on a Friday. The finish estimate uses the average progress over the last 8 weeks.</p>
     <h3>Notes</h3>
     <p>Blocked and deferred come from simorgh's <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
-    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs approximately every 15 minutes.</p>
+    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every 15 minutes.</p>
   </details>
   <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
 </main>
@@ -917,9 +917,9 @@ function showChecked() {
     return;
   }
   const date = new Date(lastChecked);
-  // Updates run about every 15 minutes, so an hour without one means they have stopped.
+  // Updates run every 15 minutes, so an hour without one means they have stopped.
   const late = Date.now() - date > 60 * 60 * 1000;
-  show('checked', `Last checked ${when(date)}. ${late ? "That's over an hour ago, so updates may have stopped." : 'Updates approximately every 15 minutes.'}`);
+  show('checked', `Last checked ${when(date)}. ${late ? "That's over an hour ago, so updates may have stopped." : 'Updates every 15 minutes.'}`);
 }
 const when = (date) => {
   const time = {hour: '2-digit', minute: '2-digit'};
@@ -1001,8 +1001,12 @@ const saved = recall();
 if (saved) render(saved);
 if (lastChecked) showChecked();
 refresh();
-// Updates come about every 15 minutes, but not at set times.
-setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
+// Updates start every quarter hour and take about a minute, and the numbers are cached for a minute or
+// two. Check every 5 minutes, timed so that one check is 3 minutes after each update starts.
+(function checkAgain() {
+  const gap = 5 * 60 * 1000, wait = gap - (Date.now() - 3 * 60 * 1000) % gap;
+  setTimeout(() => { if (!document.hidden) refresh(); checkAgain(); }, wait);
+})();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   if (data && rippledStage !== stage()) ripple();
