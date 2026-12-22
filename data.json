@@ -1,5 +1,5 @@
 {
- "commit": "3788e77ecce1fc8edcf87145d53e2d68a636ab3c",
+ "commit": "174634fee406e3681864a950fdd749b9f6deba42",
  "date": "2026-12-22",
  "plan_readable": true,
  "components": [
@@ -950,6 +950,17 @@
    "converted": true
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/MessageBox",
+   "component": "send/[id]/MessageBox",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/send/[id]/SignInRequiredScreen",
    "component": "send/[id]/SignInRequiredScreen",
    "area": "Next.js app",
@@ -1134,23 +1145,6 @@
    "converted": false
   },
   {
-   "path": "ws-nextjs-app/pages/[service]/send/[id]/MessageBox",
-   "component": "send/[id]/MessageBox",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 73,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14879,
-     "effect": "finishes",
-     "opened": "2026-12-22T12:29:32Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "ws-nextjs-app/pages/[service]/watch/[id]/[live]",
    "component": "watch/[id]/[live]",
    "area": "Next.js app",
@@ -1306,8 +1300,7 @@
     {
      "pull": 14883,
      "effect": "finishes",
-     "opened": "2026-12-22T13:38:53Z",
-     "draft": true
+     "opened": "2026-12-22T13:38:53Z"
     }
    ],
    "converted": false
@@ -1528,8 +1521,7 @@
     {
      "pull": 14883,
      "effect": "reduces",
-     "opened": "2026-12-22T13:38:53Z",
-     "draft": true
+     "opened": "2026-12-22T13:38:53Z"
     }
    ],
    "converted": false
@@ -3740,8 +3732,8 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-22",
-   "done": 87,
-   "partly": 36,
+   "done": 88,
+   "partly": 35,
    "emotion": 111,
    "total": 234,
    "areas": {
@@ -3758,8 +3750,8 @@
      "total": 50
     },
     "Next.js app": {
-     "done": 8,
-     "partly": 15,
+     "done": 9,
+     "partly": 14,
      "emotion": 7,
      "total": 30
     },
@@ -3777,7 +3769,7 @@
     }
    },
    "started": 0,
-   "finished": 4
+   "finished": 5
   }
  ],
  "plan_notes": {
