@@ -1,5 +1,5 @@
 {
- "commit": "cb3f8e678708c9508bb1f77f02cf9be11640f403",
+ "commit": "04a193289f1d4b8530985645b480822e49bba4e3",
  "date": "2026-12-22",
  "plan_readable": true,
  "emotion_packages": [
@@ -584,6 +584,17 @@
    "converted": false
   },
   {
+   "path": "src/app/components/OnDemandHeading",
+   "component": "OnDemandHeading",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
    "path": "src/app/components/OnDemandImage",
    "component": "OnDemandImage",
    "area": "Components",
@@ -795,17 +806,6 @@
   {
    "path": "src/app/legacy/containers/Headings",
    "component": "containers/Headings",
-   "area": "Legacy",
-   "status": "Done",
-   "style_lines": 0,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [],
-   "converted": true
-  },
-  {
-   "path": "src/app/legacy/containers/OnDemandHeading",
-   "component": "containers/OnDemandHeading",
    "area": "Legacy",
    "status": "Done",
    "style_lines": 0,
@@ -1286,7 +1286,13 @@
    "style_lines": 38,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14890,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:49:21Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1314,7 +1320,20 @@
    "style_lines": 29,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14893,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:58:16Z",
+     "draft": true
+    },
+    {
+     "pull": 14892,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:53:42Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1347,7 +1366,14 @@
    "style_lines": 19,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14891,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:50:29Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -2143,7 +2169,14 @@
    "style_lines": 31,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14893,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:58:16Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -2237,7 +2270,14 @@
    "style_lines": 21,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14893,
+     "effect": "finishes",
+     "opened": "2026-12-22T15:58:16Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -3752,16 +3792,16 @@
    "total": 234,
    "areas": {
     "Components": {
-     "done": 70,
+     "done": 71,
      "partly": 12,
      "emotion": 46,
-     "total": 128
+     "total": 129
     },
     "Legacy": {
-     "done": 3,
+     "done": 2,
      "partly": 5,
      "emotion": 42,
-     "total": 50
+     "total": 49
     },
     "Next.js app": {
      "done": 14,
