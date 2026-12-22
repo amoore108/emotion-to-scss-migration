@@ -1,5 +1,5 @@
 {
- "commit": "04a193289f1d4b8530985645b480822e49bba4e3",
+ "commit": "1d602b3cb70ad6b0da291409f2b2b83933351e98",
  "date": "2026-12-22",
  "plan_readable": true,
  "emotion_packages": [
@@ -1181,7 +1181,14 @@
    "style_lines": 65,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14894,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:00:36Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1227,6 +1234,12 @@
    "plan_note": "",
    "reviews": [
     {
+     "pull": 14894,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:00:36Z",
+     "draft": true
+    },
+    {
      "pull": 14888,
      "effect": "finishes",
      "opened": "2026-12-22T14:38:49Z"
@@ -1240,6 +1253,17 @@
    "area": "Components",
    "status": "Partly",
    "style_lines": 57,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
+   "path": "src/app/components/Footer",
+   "component": "Footer",
+   "area": "Components",
+   "status": "Partly",
+   "style_lines": 50,
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
@@ -1330,8 +1354,7 @@
     {
      "pull": 14892,
      "effect": "finishes",
-     "opened": "2026-12-22T15:53:42Z",
-     "draft": true
+     "opened": "2026-12-22T15:53:42Z"
     }
    ],
    "converted": false
@@ -1370,8 +1393,7 @@
     {
      "pull": 14891,
      "effect": "finishes",
-     "opened": "2026-12-22T15:50:29Z",
-     "draft": true
+     "opened": "2026-12-22T15:50:29Z"
     }
    ],
    "converted": false
@@ -1808,23 +1830,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Footer",
-   "component": "Footer",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 66,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14773,
-     "effect": "reduces",
-     "opened": "2026-12-08T20:15:05Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/ThemeProvider",
    "component": "ThemeProvider",
    "area": "Components",
@@ -2171,6 +2176,12 @@
    "plan_note": "",
    "reviews": [
     {
+     "pull": 14894,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:00:36Z",
+     "draft": true
+    },
+    {
      "pull": 14893,
      "effect": "finishes",
      "opened": "2026-12-22T15:58:16Z",
@@ -2325,23 +2336,6 @@
    "converted": false
   },
   {
-   "path": "src/app/legacy/containers/Footer",
-   "component": "containers/Footer",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 17,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14773,
-     "effect": "removes",
-     "opened": "2026-12-08T20:15:05Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/PageLayoutWrapper",
    "component": "PageLayoutWrapper",
    "area": "Components",
@@ -2382,7 +2376,14 @@
    "style_lines": 14,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14894,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:00:36Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -3787,21 +3788,21 @@
    "week": "2026-12-25",
    "date": "2026-12-22",
    "done": 95,
-   "partly": 29,
-   "emotion": 110,
-   "total": 234,
+   "partly": 30,
+   "emotion": 108,
+   "total": 233,
    "areas": {
     "Components": {
      "done": 71,
-     "partly": 12,
-     "emotion": 46,
+     "partly": 13,
+     "emotion": 45,
      "total": 129
     },
     "Legacy": {
      "done": 2,
      "partly": 5,
-     "emotion": 42,
-     "total": 49
+     "emotion": 41,
+     "total": 48
     },
     "Next.js app": {
      "done": 14,
@@ -3822,7 +3823,7 @@
      "total": 7
     }
    },
-   "started": 0,
+   "started": 1,
    "finished": 11
   }
  ],
