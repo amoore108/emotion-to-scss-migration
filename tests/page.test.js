@@ -60,7 +60,7 @@ test('shows the numbers without loading anything from other sites', async () => 
   assert.equal(await page.textContent('h1'), '50% of components and pages are fully on SCSS');
   assert.match(await page.textContent('p.pace'), /^About 5 more weeks to go, finishing around January 2027/);
   assert.deepEqual(await page.locator('.key small').allTextContents(), ['4 more this week', 'None started or finished this week', '4 fewer this week']);
-  assert.match(await page.textContent('#checked'), /^Last checked today at 12:00\. Updates every 30 minutes\.$/);
+  assert.match(await page.textContent('#checked'), /^Last checked today at 12:00\. Updates approximately every 30 minutes\.$/);
   assert.equal(await page.locator('.wall button').count(), components.length);
   assert.deepEqual(page.outside, []);
   assert.deepEqual(page.errors, []);
