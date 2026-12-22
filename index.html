@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Emotion to SCSS migration</title>
-<meta name="description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated every 30 minutes.">
+<meta name="description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated approximately every 30 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Emotion to SCSS migration">
-<meta property="og:description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated every 30 minutes.">
+<meta property="og:description" content="How much of bbc/simorgh has moved from Emotion to SCSS Modules, with what's left to migrate. Updated approximately every 30 minutes.">
 <meta property="og:url" content="https://emotion-to-scss-migration.vercel.app/">
 <meta property="og:image" content="https://emotion-to-scss-migration.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -318,12 +318,12 @@ body{margin:0;background:var(--color-bg)}
     <h3>Status</h3>
     <p>Done means no <code>@emotion</code> imports, style files or <code>css</code> props are left. Partially migrated means it uses both. Of those done, <span data-draw="converted">—</span> were converted and <span data-draw="fresh">—</span> were built, or moved to where they are now, with SCSS.</p>
     <h3>In review and being worked on</h3>
-    <p>In review means an open pull request would remove some or all of its Emotion. Being worked on means a draft would, has started adding SCSS, or names it in a title about migrating. Drafts unchanged for 30 days don't count.</p>
+    <p>In review means an open pull request would remove some or all of its Emotion. Being worked on means a draft with a title about the migration would, has started adding SCSS, or names it. Drafts unchanged for 30 days don't count.</p>
     <h3>Progress</h3>
     <p>Weeks end on a Friday. The finish estimate uses the average progress over the last 8 weeks.</p>
     <h3>Notes</h3>
     <p>Blocked and deferred come from simorgh's <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
-    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every 30 minutes.</p>
+    <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs approximately every 30 minutes.</p>
   </details>
   <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
 </main>
@@ -867,7 +867,7 @@ function showChecked() {
   const date = new Date(lastChecked);
   // Updates run every 30 minutes, so an hour without one means they have stopped.
   const late = Date.now() - date > 60 * 60 * 1000;
-  show('checked', `Last checked ${when(date)}. ${late ? "That's over an hour ago, so updates may have stopped." : 'Updates every 30 minutes.'}`);
+  show('checked', `Last checked ${when(date)}. ${late ? "That's over an hour ago, so updates may have stopped." : 'Updates approximately every 30 minutes.'}`);
 }
 const when = (date) => {
   const time = {hour: '2-digit', minute: '2-digit'};

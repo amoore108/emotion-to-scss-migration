@@ -137,14 +137,17 @@ class Reviews(unittest.TestCase):
         return [(r['effect'], r['draft']) for r in found.get(CARD, [])]
 
     def test_drafts_that_have_started(self):
-        self.assertEqual(self.draft(lambda *_: SCSS), [('finishes', True)])
-        self.assertEqual(self.draft(lambda *_: STYLED + SCSS), [('starts', True)])
+        self.assertEqual(self.draft(lambda *_: SCSS, title='Migrate a batch'), [('finishes', True)])
+        self.assertEqual(self.draft(lambda *_: STYLED + SCSS, title='WS-1: SCSS batch 4'), [('starts', True)])
         self.assertEqual(self.draft(lambda *_: STYLED, title='Migrate Card to SCSS'), [('starts', True)])
 
     def test_other_drafts_do_not_count(self):
         for title in ('Add a border to Card', 'Migrate Card/Title to SCSS', 'Migrate Cards to SCSS'):
             self.assertEqual(self.draft(lambda *_: STYLED, title=title), [], title)
-        self.assertEqual(self.draft(lambda *_: SCSS, updated_at='2020-01-01T00:00:00Z'), [])
+        # Whatever it changes, its title has to be about the migration.
+        for read in (lambda *_: SCSS, lambda *_: STYLED + SCSS):
+            self.assertEqual(self.draft(read, title='Redesign Card'), [])
+        self.assertEqual(self.draft(lambda *_: SCSS, title='Migrate Card to SCSS', updated_at='2020-01-01T00:00:00Z'), [])
 
     def test_names_outside_components(self):
         for name, title, found in (('containers/Brand', 'Move containers/Brand to SCSS', True), ('pages', 'Migrate the pages to SCSS', False)):

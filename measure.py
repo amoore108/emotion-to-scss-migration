@@ -46,6 +46,8 @@ READ_ERRORS = (OSError, http.client.HTTPException, ValueError)
 MAX_UNREADABLE = 3
 # A draft that hasn't changed for this long doesn't mark anything as being worked on.
 IDLE_DRAFT = datetime.timedelta(days=30)
+# A draft can touch styles for other reasons, so its title has to say it's about the migration.
+MIGRATION_TITLE = re.compile(r's[ac]ss|css modules|emotion|migrat', re.I)
 DATA = pathlib.Path(__file__).with_name('data.json')
 
 IGNORED = re.compile(
@@ -252,15 +254,11 @@ def effect_of(before, after):
 
 
 def names(title, item):
-    """Whether a pull request's title says it migrates a component."""
+    """Whether a migration pull request's title names a component."""
     name = item['component']
     # Outside components, a name like pages or av-embeds is too general to look for.
     distinct = item['area'] == 'Components' or '/' in name or name[0].isupper()
-    return bool(
-        distinct
-        and re.search(r'scss|emotion|migrat', title, re.I)
-        and re.search(rf"(?<![\w/]){re.escape(name)}(?![\w/])", title)
-    )
+    return bool(distinct and re.search(rf"(?<![\w/]){re.escape(name)}(?![\w/])", title))
 
 
 def draft_effect(title, before, after):
@@ -295,7 +293,10 @@ def find_reviews(files, components, previous):
         # A pull request into another branch wouldn't change BRANCH when it merges.
         if pull['base']['ref'] != BRANCH:
             continue
-        if pull['draft'] and now - datetime.datetime.fromisoformat(pull['updated_at']) > IDLE_DRAFT:
+        if pull['draft'] and (
+            not MIGRATION_TITLE.search(pull['title'])
+            or now - datetime.datetime.fromisoformat(pull['updated_at']) > IDLE_DRAFT
+        ):
             continue
         after = None
         if unreadable < MAX_UNREADABLE:
