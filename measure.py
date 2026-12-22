@@ -327,6 +327,20 @@ def week_of(day):
     return day + datetime.timedelta((4 - day.weekday()) % 7)
 
 
+def emotion_packages(repo):
+    """The @emotion packages simorgh still installs, or None if that can't be read."""
+    found = set()
+    try:
+        for path in ('package.json', 'ws-nextjs-app/package.json'):
+            package = json.loads(git(repo, 'show', f'HEAD:{path}'))
+            for kind in ('dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'):
+                found |= {name for name in package.get(kind, {}) if name.startswith('@emotion/')}
+    except (subprocess.CalledProcessError, ValueError) as error:
+        print(f"::warning::Couldn't read simorgh's packages ({error!r}).")
+        return None
+    return sorted(found)
+
+
 def main(repo):
     previous = json.loads(DATA.read_text())
     commit, date = git(repo, 'log', '-1', '--format=%H %cs', 'HEAD').decode().split()
@@ -377,10 +391,20 @@ def main(repo):
     entry['finished'] = moved['Partly', 'Done']
     history = [h for h in previous['history'] if h['week'] != entry['week']] + [entry]
 
+    # The migration is finished once everything is done and the packages have gone too.
+    packages = emotion_packages(repo)
+    finished = previous.get('finished')
+    if entry['partly'] or entry['emotion'] or packages:
+        finished = None
+    elif packages is not None:
+        finished = finished or str(today)
+
     DATA.write_text(json.dumps({
         'commit': commit,
         'date': date,
         'plan_readable': plan_readable,
+        'emotion_packages': packages,
+        'finished': finished,
         'components': rows,
         'history': history,
         'plan_notes': notes,

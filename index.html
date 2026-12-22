@@ -90,6 +90,14 @@ body{margin:0;background:var(--color-bg)}
 .mg .notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .mg .review-note{display:flex;margin:0}
 .mg .review-note[hidden]{display:none}
+/* Parts for only some stages of the migration. */
+.mg:not([data-stage=going]) #stats{gap:6px}
+.mg [data-when][hidden]{display:none}
+.mg:not([data-stage=going]) #component-table :is(th,td):nth-child(n+2){display:none}
+.mg .packages{margin:28px 0 40px;padding:16px 20px;border:1px solid var(--color-border-line);border-radius:14px}
+.mg .packages.empty{display:none}
+.mg .packages ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mg .packages li{padding:4px 12px;border-radius:14px;background:color-mix(in srgb,var(--color-fg) 9%,var(--color-bg))}
 .mg .pace{margin:0;font-size:17px;line-height:1.4;color:var(--color-fg-muted);text-wrap:pretty}
 .mg .pace b{font-weight:500;color:var(--color-fg)}
 .mg .review-note b{font-weight:500;color:var(--color-fg)}
@@ -115,6 +123,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+/* Once everything is done, the squares turn green in a wave from the first one. */
+.mg .wall .ripple{animation:ripple .55s ease-out both}
+@keyframes ripple{0%{background:var(--todo);transform:none}45%{background:var(--done);transform:scale(1.22)}100%{background:var(--done);transform:none}}
 /* The square whose menu is open. */
 .mg .wall .picked{outline:2px solid var(--color-fg);outline-offset:2px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
@@ -209,20 +220,32 @@ body{margin:0;background:var(--color-bg)}
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<main class="mg">
+<main class="mg" data-stage="going">
 <script>document.currentScript.parentElement.classList.add('loading');</script>
   <section id="progress">
-    <h1 id="headline"><span data-draw="percent">—</span>% of components and pages are fully on SCSS</h1>
+    <h1 id="headline"><span data-when="going"><span data-draw="percent">—</span>% of components and pages are fully on SCSS</span><span data-when="last" hidden>Every component and page is on SCSS</span><span data-when="finished" hidden>Simorgh is fully on SCSS</span></h1>
     <p class="pace" data-draw="pace" hidden></p>
+    <p class="pace" data-when="last" hidden><b>Last step: remove Emotion's packages.</b> After that, simorgh is fully on SCSS.</p>
+    <p class="pace" data-when="finished" hidden><b><span data-draw="total">—</span> components and pages</b>, finished on <span data-draw="finished">—</span>.</p>
     <p class="sub hint" id="checked">Checking for updates…</p>
+    <p class="sub hint" id="preview" hidden><b>Preview.</b> The dates and numbers are made up.</p>
     <p class="problem" id="problem" role="status" hidden></p>
-    <div class="keys">
+    <div class="keys" data-when="going">
       <div class="key"><b data-draw="done">—</b><span><i class="i-Done"></i>Fully on SCSS</span><small data-draw="week" data-key="done"></small></div>
       <div class="key"><b data-draw="partly">—</b><span><i class="i-Partly"></i>Partially migrated</span><small data-draw="week" data-key="partly"></small></div>
       <div class="key"><b data-draw="emotion">—</b><span><i class="i-Emotion"></i>Still on Emotion</span><small data-draw="week" data-key="emotion"></small></div>
     </div>
+    <div class="keys" data-when="finished" hidden>
+      <div class="key"><b data-draw="weeks">—</b><span>Weeks</span><small data-draw="months"></small></div>
+      <div class="key"><b data-draw="converted">—</b><span>Converted from Emotion</span><small data-draw="added"></small></div>
+      <div class="key"><b data-draw="busiest">—</b><span>Finished in the busiest week</span><small data-draw="busiest-week"></small></div>
+    </div>
+    <div class="packages" data-when="last" hidden>
+      <h2>Still in <code>package.json</code></h2>
+      <ul data-draw="packages"></ul>
+    </div>
     <div class="find">
-      <p class="sub hint"><b>Select a square</b> to migrate it with Copilot or view its code.</p>
+      <p class="sub hint"><b>Select a square</b> to <span data-when="going">migrate it with Copilot or </span>view its code.</p>
       <div class="search">
         <span class="found" id="found" role="status"></span>
         <div class="field"><svg class="glass" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input type="search" id="find" placeholder="Component or PR #" autocomplete="off" spellcheck="false" aria-label="Find a component or page by name, path or pull request number" aria-describedby="found"><button type="button" class="clear" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
@@ -233,7 +256,7 @@ body{margin:0;background:var(--color-bg)}
       // Roughly one placeholder per square, so the page doesn't jump when the real squares arrive.
       document.querySelector('[data-draw=wall]').innerHTML = `<div class="wall" aria-hidden="true">${'<i></i>'.repeat(234)}</div>`;
     </script>
-    <div class="notes">
+    <div class="notes" data-when="going">
     <p class="review-note"><i class="ring"></i><span><b><span data-draw="reviewing">—</span> in review.</b><span data-draw="oldest"></span></span></p>
     <p class="review-note" id="working" data-draw="taken" hidden><i class="ring working"></i><span><b><span data-draw="working">—</span> being worked on.</b></span></p>
     </div>
@@ -242,10 +265,10 @@ body{margin:0;background:var(--color-bg)}
   <details id="list" class="panel">
     <summary>
       <h2 id="list-title">Full list</h2>
-      <span class="sub"><span data-draw="todo">—</span> to do · <span data-draw="lines">—</span> lines of Emotion left</span>
+      <span class="sub"><span data-when="going"><span data-draw="todo">—</span> to do · <span data-draw="lines">—</span> lines of Emotion left</span><span data-when="last finished" hidden><span data-draw="total">—</span> components and pages</span></span>
     </summary>
     <div class="panel-body">
-    <p class="sub">Largest first, by lines of Emotion styling. Select a name to migrate it with GitHub Copilot or view its code.</p>
+    <p class="sub"><span data-when="going">Largest first, by lines of Emotion styling. </span>Select a name to <span data-when="going">migrate it with GitHub Copilot or </span>view its code.</p>
     <div class="tabs" role="group" aria-label="Filter the list">
       <select id="area" aria-label="Area">
         <option value="">All areas</option>
@@ -255,11 +278,11 @@ body{margin:0;background:var(--color-bg)}
         <option>Pages</option>
         <option>Other</option>
       </select>
-      <button type="button" data-show="left" aria-pressed="true">To do <span data-draw="count" data-count="left">—</span></button>
-      <button type="button" data-show="partly" aria-pressed="false">Partially migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
-      <button type="button" data-show="review" aria-pressed="false">In review <span data-draw="count" data-count="review" style="--digits:.65em">—</span></button>
-      <button type="button" data-show="blocked" aria-pressed="false">Blocked <span data-draw="count" data-count="blocked" style="--digits:.65em">—</span></button>
-      <button type="button" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
+      <button type="button" data-when="going" data-show="left" aria-pressed="true">To do <span data-draw="count" data-count="left">—</span></button>
+      <button type="button" data-when="going" data-show="partly" aria-pressed="false">Partially migrated <span data-draw="count" data-count="partly" style="--digits:1.25em">—</span></button>
+      <button type="button" data-when="going" data-show="review" aria-pressed="false">In review <span data-draw="count" data-count="review" style="--digits:.65em">—</span></button>
+      <button type="button" data-when="going" data-show="blocked" aria-pressed="false">Blocked <span data-draw="count" data-count="blocked" style="--digits:.65em">—</span></button>
+      <button type="button" data-when="going" data-show="done" aria-pressed="false">Done <span data-draw="count" data-count="done" style="--digits:1.25em">—</span></button>
     </div>
     <table id="component-table" role="table">
       <thead role="rowgroup"><tr role="row"><th class="c1" role="columnheader">Name</th><th class="c2" role="columnheader">Status</th><th class="c3" role="columnheader">Emotion lines</th><th role="columnheader">Additional notes</th></tr></thead>
@@ -269,8 +292,8 @@ body{margin:0;background:var(--color-bg)}
   </details>
 
   <section id="stats" aria-labelledby="stats-title">
-    <h2 id="stats-title">Progress</h2>
-    <section id="areas">
+    <h2 id="stats-title"><span data-when="going">Progress</span><span data-when="last finished" hidden>How it went</span></h2>
+    <section id="areas" data-when="going">
       <h3 id="areas-title">By area</h3>
       <p class="sub">Each bar shows how much of that area is done, partially migrated and still on Emotion.</p>
       <ul class="areas">
@@ -303,7 +326,7 @@ body{margin:0;background:var(--color-bg)}
     </section>
 
     <section id="trend">
-      <h3 id="trend-title">Left to do</h3>
+      <h3 id="trend-title" data-when="going">Left to do</h3>
       <p class="sub">Components and pages not fully on SCSS, each week.<span data-draw="projection" hidden> The dashed line carries on at the last 8 weeks' pace.</span></p>
       <div class="box chart" data-draw="trend"></div>
     </section>
@@ -315,7 +338,7 @@ body{margin:0;background:var(--color-bg)}
     <h3>What counts</h3>
     <p>Folders with their own styling, so a large page counts the same as a small component. In <code>src/app/components</code> they also need an index file. Tests, stories and other supporting files are left out.</p>
     <h3>Status</h3>
-    <p>Done means no <code>@emotion</code> imports, style files or <code>css</code> props are left. Partially migrated means it uses both. Of those done, <span data-draw="converted">—</span> were converted and <span data-draw="fresh">—</span> were built, or moved to where they are now, with SCSS.</p>
+    <p>Done means no <code>@emotion</code> imports, style files or <code>css</code> props are left. Partially migrated means it uses both. Of those done, <span data-draw="converted">—</span> were converted and <span data-draw="fresh">—</span> were built, or moved to where they are now, with SCSS. The whole migration is finished once simorgh's <code>@emotion</code> packages are removed too.</p>
     <h3>In review and being worked on</h3>
     <p>In review means an open pull request would remove some or all of its Emotion. Being worked on means a draft with a title about the migration would, has started adding SCSS, or names it. Drafts unchanged for 30 days don't count.</p>
     <h3>Progress</h3>
@@ -356,8 +379,14 @@ draw('oldest', (el) => {
   const opened = data.components.flatMap((c) => c.reviews.filter((r) => !r.draft).map((r) => r.opened)).filter(Boolean).sort();
   el.textContent = opened.length ? ` The oldest pull request has been open for ${age(opened[0])}.` : '';
 });
-// Rounded like the scores by area.
-draw('percent', (el) => { const {done, total} = totals(); el.textContent = total ? Math.round(100 * done / total) : 0; });
+// Rounded like the scores by area, but only 100 when nothing is left.
+draw('percent', (el) => { const {done, total, todo} = totals(); el.textContent = total ? Math.min(Math.round(100 * done / total), todo ? 99 : 100) : 0; });
+// going until everything is done, then last while simorgh still installs Emotion, then finished.
+const stage = () => totals().todo ? 'going' : data.finished ? 'finished' : 'last';
+function showStage() {
+  page.dataset.stage = stage();
+  for (const el of document.querySelectorAll('[data-when]')) el.hidden = !el.dataset.when.split(' ').includes(stage());
+}
 const day = (s) => new Date(s + 'T00:00:00Z');
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const short = (d) => `${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
@@ -711,9 +740,9 @@ draw('trend', (el) => {
   }
   addSvg(svg, 'path', {d: `M${line}`, class: 'burn'});
   addSvg(svg, 'circle', {cx: lx, cy: ly, r: 5, class: 'now'});
-  // Beside the dot, or above it when it's near the right edge.
+  // Beside the dot, or above it when it's near the right edge, where it would cover the line when nothing is left.
   const room = lx + 70 < W;
-  addSvg(svg, 'text', {x: room ? lx + 10 : W - m.r, y: room ? ly - 8 : ly - 12, 'text-anchor': room ? 'start' : 'end', class: 'now-label'}, `${left(last)} left`);
+  if (left(last)) addSvg(svg, 'text', {x: room ? lx + 10 : W - m.r, y: room ? ly - 8 : ly - 12, 'text-anchor': room ? 'start' : 'end', class: 'now-label'}, `${left(last)} left`);
   const rule = addSvg(svg, 'line', {y1: m.t, y2: H - m.b, class: 'rule', visibility: 'hidden'});
   const dot = addSvg(svg, 'circle', {r: 4, class: 'now', visibility: 'hidden'});
   const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
@@ -752,6 +781,26 @@ draw('week', (el) => {
   const n = last[el.dataset.key] - before[el.dataset.key];
   el.textContent = n ? `${num(Math.abs(n))} ${n > 0 ? 'more' : 'fewer'} ${when}` : `No change ${when}`;
 });
+// How it went, once it's finished.
+const longDate = (s) => day(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+draw('finished', (el) => { el.textContent = data.finished ? longDate(data.finished) : ''; });
+draw('weeks', (el) => { el.textContent = data.finished ? num(Math.round((day(data.finished) - day(data.history[0].date)) / (7 * 24 * 60 * 60 * 1000))) : ''; });
+draw('months', (el) => { el.textContent = data.finished ? `${monthYear(day(data.history[0].date))} to ${monthYear(day(data.finished))}` : ''; });
+function busiest() {
+  const weeks = data.history.slice(1).map((w, i) => ({date: w.week, done: w.done - data.history[i].done}));
+  return weeks.reduce((best, w) => w.done > best.done ? w : best, {date: data.history[0].week, done: 0});
+}
+draw('added', (el) => { el.textContent = `${num(totals().fresh)} more were added with SCSS`; });
+draw('busiest', (el) => { el.textContent = num(busiest().done); });
+draw('busiest-week', (el) => { el.textContent = `Week ending ${longDate(busiest().date)}`; });
+draw('packages', (el) => {
+  el.closest('.packages').classList.toggle('empty', !data.emotion_packages?.length);
+  el.replaceChildren(...(data.emotion_packages ?? []).map((name) => {
+    const li = document.createElement('li'), code = document.createElement('code');
+    code.textContent = name; li.append(code);
+    return li;
+  }));
+});
 draw('projection', (el) => { el.hidden = !pace(); });
 draw('pace', (el) => {
   const p = pace();
@@ -769,7 +818,9 @@ const keep = {left: (c) => c.status !== 'Done', partly: (c) => c.status === 'Par
 draw('count', (el) => { el.textContent = num(data.components.filter((c) => keep[el.dataset.count](c) && inArea(c)).length); });
 draw('rows', (body) => {
   const full = (t) => { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = t; tr.setAttribute('role', 'row'); td.setAttribute('role', 'cell'); tr.append(td); body.replaceChildren(tr); };
-  const rows = data.components.filter((c) => keep[showing](c) && inArea(c)).sort((a, b) => b.style_lines - a.style_lines || (a.component < b.component ? -1 : 1));
+  // The buttons are hidden once everything is done.
+  const kept = keep[stage() === 'going' ? showing : 'done'];
+  const rows = data.components.filter((c) => kept(c) && inArea(c)).sort((a, b) => b.style_lines - a.style_lines || (a.component < b.component ? -1 : 1));
   if (!rows.length) return full('Nothing matches these filters.');
   body.replaceChildren(...rows.map((c) => {
     // Phones lay the table out with display: grid, which can drop its meaning for screen readers, so state the roles.
@@ -834,7 +885,7 @@ async function refresh() {
       return getJson(`https://raw.githubusercontent.com/${own}/main/data.json`);
     });
     show('problem', latest.plan_readable ? '' : "The migration plan's format has changed, so the blocked and deferred notes may be out of date.");
-    if (JSON.stringify(latest) !== JSON.stringify(data)) {
+    if (JSON.stringify(latest) !== JSON.stringify(actual)) {
       // Redrawing would replace the square the open menu belongs to, so wait for it to close.
       if (menu.matches(':popover-open')) waiting = latest; else render(latest);
       remember(latest);
@@ -877,10 +928,57 @@ const when = (date) => {
     : date.toLocaleString('en-GB', {weekday: 'short', day: 'numeric', month: 'short', ...time});
 };
 const page = document.querySelector('.mg');
+// ?preview=finished and ?preview=last-step show the page as it will be, with made-up numbers.
+const previewing = {finished: 'finished', 'last-step': 'last'}[new URLSearchParams(location.search).get('preview')];
+document.getElementById('preview').hidden = !previewing;
+function pretend(real) {
+  const next = structuredClone(real), last = next.history[next.history.length - 1], total = last.total;
+  for (const c of next.components) if (c.status !== 'Done') Object.assign(c, {status: 'Done', converted: true, style_lines: 0, lines_note: '', plan_note: '', reviews: []});
+  // Carry on to nothing left at an uneven 8 or so a week.
+  for (let done = last.done, i = 1; done < total; i++) {
+    done = Math.min(total, done + [8, 5, 11, 7, 9][i % 5]);
+    const date = new Date(day(last.week).getTime() + i * 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    next.history.push({...last, week: date, date, done, partly: 0, emotion: total - done, started: 0, finished: 0});
+  }
+  next.finished = previewing === 'finished' ? next.history[next.history.length - 1].date : null;
+  next.emotion_packages = next.finished ? [] : real.emotion_packages?.length ? real.emotion_packages : ['cache', 'jest', 'react', 'server', 'styled'].map((name) => `@emotion/${name}`);
+  return next;
+}
+// Turns the squares green in a wave, the first time someone sees that everything is done, and again
+// when the migration is finished. The preview does it every time.
+const rippledKey = 'migration-rippled', STEP = 35, RIPPLE = 550;
+let rippleStart, rippledStage;
+function ripple() {
+  if (stage() === 'going' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const now = performance.now();
+  if (rippledStage !== stage()) {
+    const key = `${rippledKey}-${stage()}`;
+    if (!previewing) {
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, 'yes');
+      } catch { return; }
+    }
+    rippleStart = now; rippledStage = stage();
+  }
+  const squares = [...document.querySelectorAll('.wall button')], columns = squares.filter((b) => b.offsetTop === squares[0].offsetTop).length;
+  squares.forEach((b, i) => {
+    // New numbers replace the squares, so carry on from where the wave had got to.
+    const delay = (i % columns + Math.floor(i / columns)) * STEP - (now - rippleStart);
+    if (delay <= -RIPPLE) return;
+    b.classList.add('ripple');
+    b.style.animationDelay = `${delay}ms`;
+    b.addEventListener('animationend', () => { b.classList.remove('ripple'); b.style.animationDelay = ''; }, {once: true});
+  });
+}
+let actual;
 function render(next) {
-  data = next;
+  actual = next;
+  data = previewing ? pretend(next) : next;
   page.classList.remove('loading');
+  showStage();
   Object.keys(drawings).forEach(redraw);
+  ripple();
 }
 // Change the key if the shape of data.json changes, so old copies aren't used.
 const savedKey = 'migration-data-4';
@@ -910,7 +1008,11 @@ setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
   const half = 30 * 60 * 1000, wait = (half - (Date.now() - 3 * 60 * 1000) % half) % half || half;
   setTimeout(() => { if (!document.hidden) refresh(); afterUpdate(); }, wait);
 })();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (data && rippledStage !== stage()) ripple();
+  refresh();
+});
 </script>
 </body>
 </html>
