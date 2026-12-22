@@ -207,6 +207,30 @@ test('the preview does not touch the saved numbers', async () => {
   assert.equal(await (await open(falling)).isVisible('#preview'), false);
 });
 
+test('the squares ripple once when the migration is finished', async () => {
+  const all = {...numbers(weeks(40, 30, 12, 0)), components: components.map((c) => ({...c, status: 'Done', style_lines: 0, plan_note: '', reviews: [], converted: true})), emotion_packages: [], finished: '2026-12-18'};
+  // Counts the squares that start to move.
+  const count = () => { window.moved = 0; addEventListener('animationstart', (e) => { if (e.animationName === 'ripple') window.moved++; }); };
+  const moved = async (page) => { await page.evaluate(count); await page.reload(); await page.waitForSelector('#trend svg'); await page.waitForTimeout(400); return page.evaluate(() => window.moved); };
+  const first = async (data, options) => {
+    const page = await open(data, options);
+    await page.evaluate(() => localStorage.clear());
+    await page.addInitScript(count);
+    return page;
+  };
+  const page = await first(all);
+  assert.equal(await moved(page), 6);
+  await page.waitForFunction(() => !document.querySelector('.ripple'));
+  assert.equal(await moved(page), 0);
+  assert.equal(await moved(await first(all, {reducedMotion: 'reduce'})), 0);
+  assert.equal(await moved(await first(falling)), 0);
+  const preview = await first(falling, {url: 'https://dash.test/?preview=finished'});
+  assert.equal(await moved(preview), 6);
+  assert.equal(await moved(preview), 6);
+  assert.equal(await preview.evaluate(() => localStorage.getItem(rippledKey)), null);
+  assert.deepEqual([...page.errors, ...preview.errors], []);
+});
+
 test('only says 100% when nothing is left', async () => {
   const nearly = numbers([week('2026-12-11', 990, 0, 10), week('2026-12-18', 999, 0, 1)]);
   assert.match(await (await open(nearly)).innerText('h1'), /^99% of/);

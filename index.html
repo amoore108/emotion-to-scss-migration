@@ -123,6 +123,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+/* Once the migration is finished, the squares turn green in a wave from the first one. */
+.mg .wall .ripple{animation:ripple .55s ease-out both}
+@keyframes ripple{0%{background:var(--todo);transform:none}45%{background:var(--done);transform:scale(1.22)}100%{background:var(--done);transform:none}}
 /* The square whose menu is open. */
 .mg .wall .picked{outline:2px solid var(--color-fg);outline-offset:2px}
 .mg .tip{position:absolute;z-index:3;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;max-width:260px;overflow-wrap:anywhere}
@@ -941,6 +944,31 @@ function pretend(real) {
   next.emotion_packages = next.finished ? [] : real.emotion_packages?.length ? real.emotion_packages : ['cache', 'jest', 'react', 'server', 'styled'].map((name) => `@emotion/${name}`);
   return next;
 }
+// Turns the squares green in a wave, the first time someone sees that the migration is finished. The preview does it every time.
+const rippledKey = 'migration-rippled', STEP = 35, RIPPLE = 550;
+let rippleStart;
+function ripple() {
+  if (stage() !== 'finished' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const now = performance.now();
+  if (rippleStart === undefined) {
+    if (!previewing) {
+      try {
+        if (localStorage.getItem(rippledKey)) return;
+        localStorage.setItem(rippledKey, 'yes');
+      } catch { return; }
+    }
+    rippleStart = now;
+  }
+  const squares = [...document.querySelectorAll('.wall button')], columns = squares.filter((b) => b.offsetTop === squares[0].offsetTop).length;
+  squares.forEach((b, i) => {
+    // New numbers replace the squares, so carry on from where the wave had got to.
+    const delay = (i % columns + Math.floor(i / columns)) * STEP - (now - rippleStart);
+    if (delay <= -RIPPLE) return;
+    b.classList.add('ripple');
+    b.style.animationDelay = `${delay}ms`;
+    b.addEventListener('animationend', () => { b.classList.remove('ripple'); b.style.animationDelay = ''; }, {once: true});
+  });
+}
 let actual;
 function render(next) {
   actual = next;
@@ -948,6 +976,7 @@ function render(next) {
   page.classList.remove('loading');
   showStage();
   Object.keys(drawings).forEach(redraw);
+  ripple();
 }
 // Change the key if the shape of data.json changes, so old copies aren't used.
 const savedKey = 'migration-data-4';
@@ -977,7 +1006,11 @@ setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
   const half = 30 * 60 * 1000, wait = (half - (Date.now() - 3 * 60 * 1000) % half) % half || half;
   setTimeout(() => { if (!document.hidden) refresh(); afterUpdate(); }, wait);
 })();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (data && rippleStart === undefined) ripple();
+  refresh();
+});
 </script>
 </body>
 </html>
