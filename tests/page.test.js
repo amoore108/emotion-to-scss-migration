@@ -142,6 +142,46 @@ test('a square opens links that suit its status', async () => {
   assert.match(prompt, /marks this as blocked: renders Grid from legacy\./);
 });
 
+test('the mouse can move from a square to its links', async () => {
+  const page = await open(falling);
+  const card = page.locator('.card'), square = page.locator('.wall button').nth(1);
+  const from = await square.boundingBox(), x = from.x + from.width / 2;
+  // Pressing a link takes focus from this square, which shouldn't close the card.
+  await page.locator('.wall button').first().focus();
+  await page.mouse.move(x, from.y + from.height / 2);
+  assert.match((await card.locator('a').allTextContents())[0], /^Complete migration/);
+  await page.waitForSelector('.card.live');
+  const link = await card.locator('a').last().boundingBox();
+  // Slowly, so it crosses the gap.
+  await page.mouse.move(x, link.y + link.height / 2, {steps: 80});
+  assert.equal(await card.isVisible(), true);
+  assert.equal(await page.evaluate(() => document.querySelector('.wall .on').__c.component), 'Half');
+  const [opened] = await Promise.all([page.context().waitForEvent('page'), page.mouse.click(x, link.y + link.height / 2)]);
+  await opened.close();
+  assert.equal(await card.isVisible(), false);
+  // Selecting the square puts the menu exactly where the card is.
+  await page.mouse.move(0, 0);
+  await square.hover();
+  const before = await card.boundingBox();
+  await square.click();
+  assert.deepEqual(await page.locator('.menu').boundingBox(), before);
+  await page.keyboard.press('Escape');
+  await page.mouse.move(0, 0);
+  await square.hover();
+  await page.keyboard.press('Escape');
+  assert.equal(await card.isVisible(), false);
+  assert.deepEqual(page.errors, []);
+});
+
+test('a mouse passing over the squares is not caught by the card', async () => {
+  const page = await open(falling);
+  await page.locator('.wall button').first().hover();
+  assert.equal(await page.locator('.card').evaluate((c) => getComputedStyle(c).pointerEvents), 'none');
+  await page.waitForSelector('.card.live');
+  await page.mouse.move(0, 0);
+  assert.equal(await page.locator('.card').isVisible(), false);
+});
+
 for (const colorScheme of ['light', 'dark']) {
   test(`has no accessibility problems axe can find in ${colorScheme} mode`, async () => {
     const page = await open(falling, {colorScheme});

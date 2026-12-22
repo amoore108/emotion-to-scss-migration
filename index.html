@@ -105,7 +105,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px}
 .mg .wall button{aspect-ratio:1;border-radius:4px;display:block}
 .mg .wall button{width:100%;border:0;padding:0;cursor:pointer}
-.mg :is(.wall button,.menu a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg :is(.wall button,.menu a,.card a){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* GitHub's attention yellow, as on its pending review dot. */
 .mg{--review:light-dark(#bf8700,#d29922);--blocked:light-dark(#cf222e,#f85149)}
 .mg .wall .reviewing,.mg .ring{box-shadow:inset 0 0 0 2px var(--review)}
@@ -128,17 +128,21 @@ body{margin:0;background:var(--color-bg)}
 .mg :is(.menu,.card) .pill i{flex:none;width:10px;height:10px;border-radius:3px}
 /* The Emotion grey is close to the pill's, so use a stronger grey here. A filled square, not an outline, so it doesn't look like a checkbox. */
 .mg :is(.menu,.card) .pill i.i-Emotion{background:color-mix(in srgb,var(--color-fg) 35%,var(--color-bg))}
-.mg .menu .actions{display:grid;gap:6px;padding:6px 10px 10px}
-.mg .menu a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:8px 12px 8px 14px;border-radius:10px;font-size:14px;line-height:1.3;border:1px solid var(--cds-border);background:color-mix(in srgb,var(--color-fg) 6%,var(--cds-surface-popover));color:var(--color-fg);font-weight:500;text-decoration:none;transition:background .12s,transform .06s}
-.mg .menu a:hover{background:color-mix(in srgb,var(--color-fg) 12%,var(--cds-surface-popover))}
-.mg .menu a.primary{background:var(--color-fg);border-color:transparent;color:var(--color-bg)}
-.mg .menu a.primary:hover{background:color-mix(in srgb,var(--color-fg) 86%,var(--cds-surface-popover))}
-.mg .menu a:active{transform:scale(.98)}
-.mg .menu a:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.mg .menu a svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
-@media(prefers-reduced-motion:reduce){.mg .menu a{transition:none}.mg .menu a:active{transform:none}}
+.mg :is(.menu,.card) .actions{display:grid;gap:6px;padding:6px 10px 10px}
+.mg :is(.menu,.card) a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:8px 12px 8px 14px;border-radius:10px;font-size:14px;line-height:1.3;border:1px solid var(--cds-border);background:color-mix(in srgb,var(--color-fg) 6%,var(--cds-surface-popover));color:var(--color-fg);font-weight:500;text-decoration:none;transition:background .12s,transform .06s}
+.mg :is(.menu,.card) a:hover{background:color-mix(in srgb,var(--color-fg) 12%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) a.primary{background:var(--color-fg);border-color:transparent;color:var(--color-bg)}
+.mg :is(.menu,.card) a.primary:hover{background:color-mix(in srgb,var(--color-fg) 86%,var(--cds-surface-popover))}
+.mg :is(.menu,.card) a:active{transform:scale(.98)}
+.mg :is(.menu,.card) a:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.mg :is(.menu,.card) a svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
+@media(prefers-reduced-motion:reduce){.mg :is(.menu,.card) a{transition:none}.mg :is(.menu,.card) a:active{transform:none}}
 .mg .tip b{display:block;font-weight:500}
 .mg .tip.card{width:316px;max-width:100%;padding:6px;border-radius:12px;font-size:15px}
+/* Once the mouse has rested on a square it can move into the card. The strip covers the gap between them. */
+.mg .card.live{pointer-events:auto}
+.mg .card.live::before{content:'';position:absolute;inset:-7px 0 auto;height:7px}
+.mg .card.live[data-side=above]::before{inset:auto 0 -7px}
 .mg .tip div{display:flex;gap:7px;align-items:center}
 .mg .chart{min-height:280px;margin-top:16px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
@@ -365,13 +369,13 @@ const short = (d) => `${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
 const label = {Done: 'Fully on SCSS', Partly: 'Partially migrated', Emotion: 'Still on Emotion'};
 // The status as shown in the list. data.json keeps the shorter Partly.
 const statusName = {Done: 'Done', Partly: 'Partially', Emotion: 'Emotion'};
-// Below the square, like the menu, unless there's no room for the menu's links there too.
-// Selecting the square then opens the menu in the same place, so the links just appear.
+// Below the square, like the menu, unless there's no room there. The card shown from the keyboard has
+// no links, so leave room for them: selecting the square opens the menu in the same place.
 const LINKS = 110;
 function place(tip, box, sq) {
   tip.hidden = false;
   const w = tip.offsetWidth, h = tip.offsetHeight, at = sq.getBoundingClientRect();
-  const below = at.bottom + 6 + h + LINKS <= innerHeight || at.top - 6 - h < 0;
+  const below = at.bottom + 6 + h + (tip.querySelector('a') ? 0 : LINKS) <= innerHeight || at.top - 6 - h < 0;
   tip.dataset.side = below ? 'below' : 'above';
   tip.style.left = Math.max(0, Math.min(sq.offsetLeft + sq.offsetWidth / 2 - w / 2, box.clientWidth - w)) + 'px';
   tip.style.top = (below ? sq.offsetTop + sq.offsetHeight + 6 : sq.offsetTop - h - 6) + 'px';
@@ -445,6 +449,25 @@ function copilotLink(c) {
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
   return 'https://github.com/copilot/app/launch?open=' + encodeURIComponent('ghapp://session/new?' + session);
 }
+// The buttons under the title, in the menu and in the card shown when the mouse is over a square.
+function cardLinks(c, close) {
+  const actions = c.reviews.length
+    ? c.reviews.map((r) => [`View ${r.draft ? 'draft ' : ''}pull request #${r.pull}`, pullUrl(r)])
+    : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with GitHub\u00a0Copilot\u00a0app' : 'Migrate with GitHub\u00a0Copilot\u00a0app', copilotLink(c)]] : [];
+  // Buttons, the first one filled. The arrow says it opens in a new tab.
+  const links = [...actions, ['View code', codeUrl(c)]].map(([text, href], i) => {
+    const a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    if (i === 0) a.className = 'primary';
+    a.append(text);
+    a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg>');
+    a.onclick = close;
+    return a;
+  });
+  const buttons = document.createElement('div');
+  buttons.className = 'actions'; buttons.append(...links);
+  return buttons;
+}
 // One menu, opened from the squares and from the list.
 const menu = document.createElement('div');
 menu.className = 'menu'; menu.popover = 'auto'; menu.setAttribute('role', 'dialog');
@@ -484,24 +507,8 @@ function openMenu(c, from, like) {
   picked?.classList.remove('picked');
   picked = from.closest('.wall') ? from : null;
   picked?.classList.add('picked');
-  const title = cardTitle(c);
-  const actions = c.reviews.length
-    ? c.reviews.map((r) => [`View ${r.draft ? 'draft ' : ''}pull request #${r.pull}`, pullUrl(r)])
-    : canMigrate(c) ? [[c.status === 'Partly' ? 'Complete migration with GitHub\u00a0Copilot\u00a0app' : 'Migrate with GitHub\u00a0Copilot\u00a0app', copilotLink(c)]] : [];
-  // Buttons, the first one filled. The arrow says it opens in a new tab.
-  const links = [...actions, ['View code', codeUrl(c)]].map(([text, href], i) => {
-    const a = document.createElement('a');
-    a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    if (i === 0) a.className = 'primary';
-    a.append(text);
-    a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg>');
-    a.onclick = () => menu.hidePopover();
-    return a;
-  });
-  const buttons = document.createElement('div');
-  buttons.className = 'actions'; buttons.append(...links);
   menu.setAttribute('aria-label', c.component);
-  menu.replaceChildren(title, buttons);
+  menu.replaceChildren(cardTitle(c), cardLinks(c, () => menu.hidePopover()));
   menu.showPopover();
   const at = from.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight, W = document.documentElement.clientWidth;
   if (like) {
@@ -512,7 +519,7 @@ function openMenu(c, from, like) {
     menu.style.left = Math.max(8, Math.min(at.left + at.width / 2 - w / 2, W - w - 8)) + 'px';
     menu.style.top = (at.bottom + 6 + h > innerHeight ? Math.max(8, at.top - h - 6) : at.bottom + 6) + 'px';
   }
-  links[0].focus({preventScroll: true});
+  menu.querySelector('a').focus({preventScroll: true});
 }
 // Find: outlines the squares whose name or path matches, or that a pull request in review would
 // change, and dims the rest.
@@ -555,7 +562,8 @@ find.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && all.length === 1) all[0].click();
 });
 // The squares are one Tab stop: arrow keys move between them. Remember which one had it across redraws.
-let wallStop;
+let wallStop, hideCard;
+addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCard?.(); });
 draw('wall', (el) => {
   el.replaceChildren();
   const wall = document.createElement('div'), tip = document.createElement('div');
@@ -606,8 +614,8 @@ draw('wall', (el) => {
     e.preventDefault();
     if (j >= 0 && j < squares.length) move(squares[j]);
   });
-  let on;
-  const off = () => { on?.classList.remove('on'); on = null; tip.hidden = true; };
+  let on, rest;
+  const off = () => { clearTimeout(rest); tip.classList.remove('live'); on?.classList.remove('on'); on = null; tip.hidden = true; };
   const show = (e) => {
     const t = e.target;
     // On touch screens the tooltip would flash up just before the menu or the code opens.
@@ -616,14 +624,23 @@ draw('wall', (el) => {
     if (t === on) return;
     off(); on = t; t.classList.add('on');
     tip.replaceChildren(cardTitle(t.__c));
+    if (e.type !== 'focusin') {
+      tip.append(cardLinks(t.__c, off));
+      // Not straight away, so the card doesn't get in the way of a mouse passing over the squares.
+      rest = setTimeout(() => tip.classList.add('live'), 150);
+    }
     place(tip, el, t);
   };
   const tooltipAt = () => tip.hidden ? null : {at: tip.getBoundingClientRect(), side: tip.dataset.side};
   let pressed;
   wall.addEventListener('pointerdown', () => { pressed = tooltipAt(); }, {capture: true});
   wall.addEventListener('keydown', () => { pressed = undefined; }, {capture: true});
-  wall.onpointerover = show; wall.onpointerdown = show; wall.onpointerleave = off;
-  wall.addEventListener('focusin', show); wall.addEventListener('focusout', off);
+  wall.onpointerover = show; wall.onpointerdown = show;
+  // Going into the card keeps it open. Pressing a link there can also take focus from a square.
+  const leave = (e) => { if (!tip.contains(e.relatedTarget)) off(); };
+  wall.onpointerleave = leave;
+  tip.onpointerleave = (e) => { if (e.relatedTarget !== on) off(); };
+  wall.addEventListener('focusin', show); wall.addEventListener('focusout', leave);
   wall.onclick = (e) => {
     if (!e.target.__c) return;
     // Open the menu where the tooltip is, if it's showing. Moving focus from another square can
@@ -633,6 +650,7 @@ draw('wall', (el) => {
     off();
     openMenu(e.target.__c, e.target, like);
   };
+  hideCard = off;
   el.append(wall, tip);
   search();
 });
