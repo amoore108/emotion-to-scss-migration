@@ -972,8 +972,7 @@
     {
      "pull": 14881,
      "effect": "finishes",
-     "opened": "2026-12-22T12:32:51Z",
-     "draft": true
+     "opened": "2026-12-22T12:32:51Z"
     }
    ],
    "converted": false
@@ -1003,7 +1002,13 @@
    "style_lines": 170,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14884,
+     "effect": "finishes",
+     "opened": "2026-12-22T13:39:09Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1212,8 +1217,7 @@
     {
      "pull": 14881,
      "effect": "finishes",
-     "opened": "2026-12-22T12:32:51Z",
-     "draft": true
+     "opened": "2026-12-22T12:32:51Z"
     }
    ],
    "converted": false
@@ -1259,7 +1263,13 @@
    "style_lines": 43,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14884,
+     "effect": "finishes",
+     "opened": "2026-12-22T13:39:09Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -1292,7 +1302,14 @@
    "style_lines": 33,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14883,
+     "effect": "finishes",
+     "opened": "2026-12-22T13:38:53Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1507,7 +1524,14 @@
    "style_lines": 175,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14883,
+     "effect": "reduces",
+     "opened": "2026-12-22T13:38:53Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
