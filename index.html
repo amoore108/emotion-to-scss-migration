@@ -178,18 +178,18 @@ body{margin:0;background:var(--color-bg)}
 .mg td.m a{color:var(--color-fg)}
 .mg td .warn{color:var(--color-fg)}
 .mg td .warn svg{width:13px;height:13px;margin-right:5px;vertical-align:-1px;fill:var(--blocked)}
-.mg details{border-top:1px solid var(--color-border-line);padding-top:14px}
-.mg summary{cursor:pointer;font-weight:500}
 .mg :is(.foot,details) a{color:var(--color-fg);text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px}
 .mg :is(.foot,details) a:hover{text-decoration-color:currentColor}
 .mg :is(.foot,details) a svg{width:12px;height:12px;margin-left:5px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;opacity:.7}
 .mg .foot{margin-top:28px;font-size:14px;color:var(--color-fg-muted)}
 .mg #method h3{font-size:16px;margin:20px 0 0}
 .mg #method h3+p{margin-top:4px}
+.mg #method .panel-body{padding-bottom:20px}
+.mg #method .panel-body>h3:first-child{margin-top:4px}
 .mg details p{margin-top:10px;max-width:72ch;color:var(--color-fg-muted)}
-/* The full list: a bordered panel with a heading, so it stands out more than How this is counted. */
-.mg details.panel{border:1px solid var(--color-border-line);border-radius:14px;padding:0}
-.mg .panel>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:16px 20px;border-radius:13px;list-style:none;font-weight:400}
+/* The full list and How this is counted: bordered panels with a heading. */
+.mg .panel{border:1px solid var(--color-border-line);border-radius:14px}
+.mg .panel>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:16px 20px;border-radius:13px;list-style:none;cursor:pointer}
 .mg .panel>summary::-webkit-details-marker{display:none}
 .mg .panel>summary:hover{background:color-mix(in srgb,var(--color-fg) 4%,var(--color-bg))}
 .mg .panel>summary h2{margin:0}
@@ -333,8 +333,12 @@ body{margin:0;background:var(--color-bg)}
   </section>
 
 
-  <details id="method">
-    <summary>How this is counted</summary>
+  <details id="method" class="panel">
+    <summary>
+      <h2>How this is counted</h2>
+      <span class="sub">What counts, what each status means and where the numbers come from</span>
+    </summary>
+    <div class="panel-body">
     <h3>What counts</h3>
     <p>Folders with their own styling, so a large page counts the same as a small component. In <code>src/app/components</code> they also need an index file. Tests, stories and other supporting files are left out.</p>
     <h3>Status</h3>
@@ -346,6 +350,7 @@ body{margin:0;background:var(--color-bg)}
     <h3>Notes</h3>
     <p>Blocked and deferred come from simorgh's <code>docs/SCSS-Modules-Migration.mdx</code>, which only covers <code>src/app/components</code>.</p>
     <p>The counting is done by <a href="https://github.com/amoore108/emotion-to-scss-migration/blob/main/measure.py" target="_blank" rel="noopener"><code>measure.py</code><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a>, which runs every 15 minutes.</p>
+    </div>
   </details>
   <footer class="foot"><a href="https://github.com/amoore108/emotion-to-scss-migration" target="_blank" rel="noopener">View source on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5l-9 9"/></svg></a></footer>
 </main>
