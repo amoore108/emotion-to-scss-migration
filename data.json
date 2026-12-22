@@ -1,5 +1,5 @@
 {
- "commit": "1d602b3cb70ad6b0da291409f2b2b83933351e98",
+ "commit": "cd9a42b5e91bc272c0674c28842577da0d8a2376",
  "date": "2026-12-22",
  "plan_readable": true,
  "emotion_packages": [
@@ -661,6 +661,17 @@
    "converted": true
   },
   {
+   "path": "src/app/components/RadioSchedule/Link",
+   "component": "RadioSchedule/Link",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
    "path": "src/app/components/ReadTime",
    "component": "ReadTime",
    "area": "Components",
@@ -714,6 +725,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": true
+  },
+  {
+   "path": "src/app/components/StoryPromoList",
+   "component": "StoryPromoList",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
   },
   {
    "path": "src/app/components/Text",
@@ -1163,8 +1185,7 @@
     {
      "pull": 14898,
      "effect": "finishes",
-     "opened": "2026-12-22T16:26:14Z",
-     "draft": true
+     "opened": "2026-12-22T16:26:14Z"
     }
    ],
    "converted": false
@@ -1253,8 +1274,7 @@
     {
      "pull": 14897,
      "effect": "finishes",
-     "opened": "2026-12-22T16:26:09Z",
-     "draft": true
+     "opened": "2026-12-22T16:26:09Z"
     }
    ],
    "converted": false
@@ -1304,8 +1324,7 @@
     {
      "pull": 14896,
      "effect": "finishes",
-     "opened": "2026-12-22T16:23:09Z",
-     "draft": true
+     "opened": "2026-12-22T16:23:09Z"
     }
    ],
    "converted": false
@@ -1395,8 +1414,7 @@
     {
      "pull": 14898,
      "effect": "finishes",
-     "opened": "2026-12-22T16:26:14Z",
-     "draft": true
+     "opened": "2026-12-22T16:26:14Z"
     },
     {
      "pull": 14891,
@@ -1429,11 +1447,33 @@
    "converted": false
   },
   {
+   "path": "src/app/legacy/components/RadioSchedule/ScheduleItemHeader",
+   "component": "components/RadioSchedule/ScheduleItemHeader",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 16,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
    "path": "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
    "component": "ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
    "area": "Pages",
    "status": "Partly",
    "style_lines": 13,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/CpsFeaturesAnalysis",
+   "component": "containers/CpsFeaturesAnalysis",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 8,
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
@@ -1680,23 +1720,6 @@
    "lines_note": "",
    "plan_note": "Blocked: renders Grid from legacy/components/Grid",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/legacy/psammead/psammead-story-promo/src",
-   "component": "psammead/psammead-story-promo/src",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 99,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14889,
-     "effect": "removes",
-     "opened": "2026-12-22T15:30:28Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -2080,40 +2103,6 @@
    "converted": false
   },
   {
-   "path": "src/app/legacy/containers/CpsFeaturesAnalysis",
-   "component": "containers/CpsFeaturesAnalysis",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 34,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14889,
-     "effect": "reduces",
-     "opened": "2026-12-22T15:30:28Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "src/app/legacy/psammead/psammead-story-promo/src/IndexAlsos",
-   "component": "psammead/psammead-story-promo/src/IndexAlsos",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 34,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14889,
-     "effect": "removes",
-     "opened": "2026-12-22T15:30:28Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/MostRead/Canonical/List",
    "component": "MostRead/Canonical/List",
    "area": "Components",
@@ -2144,23 +2133,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/legacy/psammead/psammead-story-promo-list/src",
-   "component": "psammead/psammead-story-promo-list/src",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 31,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14889,
-     "effect": "removes",
-     "opened": "2026-12-22T15:30:28Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -2227,23 +2199,6 @@
    "lines_note": "",
    "plan_note": "Deferred: Components with heavy legacy coupling",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/legacy/components/RadioSchedule/ScheduleItemHeader",
-   "component": "components/RadioSchedule/ScheduleItemHeader",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 24,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14889,
-     "effect": "reduces",
-     "opened": "2026-12-22T15:30:28Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3768,22 +3723,22 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-22",
-   "done": 95,
-   "partly": 30,
-   "emotion": 108,
-   "total": 233,
+   "done": 97,
+   "partly": 32,
+   "emotion": 103,
+   "total": 232,
    "areas": {
     "Components": {
-     "done": 71,
+     "done": 73,
      "partly": 13,
      "emotion": 45,
-     "total": 129
+     "total": 131
     },
     "Legacy": {
      "done": 2,
-     "partly": 5,
-     "emotion": 41,
-     "total": 48
+     "partly": 7,
+     "emotion": 36,
+     "total": 45
     },
     "Next.js app": {
      "done": 14,
@@ -3804,7 +3759,7 @@
      "total": 7
     }
    },
-   "started": 1,
+   "started": 3,
    "finished": 11
   }
  ],
