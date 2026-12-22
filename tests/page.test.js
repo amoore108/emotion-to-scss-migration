@@ -155,6 +155,30 @@ for (const colorScheme of ['light', 'dark']) {
   });
 }
 
+test('everything that takes focus has the same outline', async () => {
+  for (const [colorScheme, color] of [['dark', 'rgb(245, 245, 243)'], ['light', 'rgb(20, 20, 19)']]) {
+    const page = await open(falling, {colorScheme});
+    await page.click('#list summary');
+    await page.click('#method summary');
+    await page.fill('#find', 'a');
+    // The search box is the first thing on the page to take focus.
+    const seen = [];
+    for (let i = 0; i < 40; i++) {
+      if (i) await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => {
+        const e = document.activeElement, s = getComputedStyle(e);
+        return e === document.body ? null : [e.id || e.className || e.tagName, `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`];
+      });
+      if (!at) break;
+      seen.push(at);
+    }
+    for (const id of ['find', 'area', 'SUMMARY', 'name', 'A']) assert.ok(seen.some(([name]) => name === id), id);
+    for (const [name, outline] of seen) assert.equal(outline, `solid 2px ${color}`, name);
+    await page.locator('.wall button').first().press('Enter');
+    assert.equal(await page.locator('.menu a:focus-visible').first().evaluate((a) => getComputedStyle(a).outlineColor), color);
+  }
+});
+
 test('month labels do not touch on a phone when the finish is far off', async () => {
   const page = await open(numbers(weeks(40, 40, 39, 39, 39, 39)), {viewport: {width: 393, height: 852}});
   const edges = await page.locator('#trend svg text[text-anchor=middle]').evaluateAll((all) => all.map((t) => t.getBoundingClientRect()).map((r) => [r.left, r.right]));
