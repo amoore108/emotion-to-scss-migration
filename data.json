@@ -1159,7 +1159,14 @@
    "style_lines": 85,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14898,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:26:14Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1181,14 +1188,7 @@
    "style_lines": 65,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14894,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:00:36Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -1234,12 +1234,6 @@
    "plan_note": "",
    "reviews": [
     {
-     "pull": 14894,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:00:36Z",
-     "draft": true
-    },
-    {
      "pull": 14888,
      "effect": "finishes",
      "opened": "2026-12-22T14:38:49Z"
@@ -1255,7 +1249,14 @@
    "style_lines": 57,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14897,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:26:09Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1299,7 +1300,14 @@
    "style_lines": 39,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14896,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:23:09Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1346,12 +1354,6 @@
    "plan_note": "",
    "reviews": [
     {
-     "pull": 14893,
-     "effect": "finishes",
-     "opened": "2026-12-22T15:58:16Z",
-     "draft": true
-    },
-    {
      "pull": 14892,
      "effect": "finishes",
      "opened": "2026-12-22T15:53:42Z"
@@ -1390,6 +1392,12 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [
+    {
+     "pull": 14898,
+     "effect": "finishes",
+     "opened": "2026-12-22T16:26:14Z",
+     "draft": true
+    },
     {
      "pull": 14891,
      "effect": "finishes",
@@ -2174,20 +2182,7 @@
    "style_lines": 31,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14894,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:00:36Z",
-     "draft": true
-    },
-    {
-     "pull": 14893,
-     "effect": "finishes",
-     "opened": "2026-12-22T15:58:16Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -2281,14 +2276,7 @@
    "style_lines": 21,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14893,
-     "effect": "finishes",
-     "opened": "2026-12-22T15:58:16Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
@@ -2376,14 +2364,7 @@
    "style_lines": 14,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14894,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:00:36Z",
-     "draft": true
-    }
-   ],
+   "reviews": [],
    "converted": false
   },
   {
