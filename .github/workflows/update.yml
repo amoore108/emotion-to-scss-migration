@@ -2,14 +2,30 @@ name: Update numbers
 
 on:
   workflow_dispatch:
+    inputs:
+      wait:
+        description: Wait for the next quarter hour
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency: update-numbers
-
 jobs:
+  # Vercel starts this up to 15 minutes late, so wait for the next quarter hour to keep updates regular.
+  # Waiting is free here, but on Vercel it uses up the monthly memory allowance.
+  wait:
+    if: inputs.wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {}
+    steps:
+      - run: sleep $((900 - $(date +%s) % 900))
   update:
+    needs: wait
+    # Runs started by hand skip the wait.
+    if: ${{ !failure() && !cancelled() }}
+    concurrency: update-numbers
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
