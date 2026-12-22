@@ -188,7 +188,7 @@ test('says how long pull requests have been open', async () => {
 test('marks components with a draft as being worked on, not in review', async () => {
   const page = await open(falling);
   assert.equal(await page.locator('.wall .working').count(), 1);
-  assert.match(await page.textContent('#working'), /^1 being worked on\./);
+  assert.match(await page.textContent('#working'), /^1 being worked on\.$/);
   assert.match(await page.textContent('.review-note'), /^1 in review\./);
   await page.click('.wall .working');
   assert.match(await page.textContent('.menu'), /Being worked onDraft open for 3 days/);
