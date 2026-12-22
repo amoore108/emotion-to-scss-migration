@@ -57,9 +57,9 @@ const falling = numbers(weeks(40, 36, 32, 28, 24, 20));
 
 test('shows the numbers without loading anything from other sites', async () => {
   const page = await open(falling);
-  assert.equal(await page.textContent('h1'), '50% of components and pages are fully on SCSS');
-  assert.match(await page.textContent('p.pace'), /^About 5 more weeks to go, finishing around January 2027/);
-  assert.deepEqual(await page.locator('.key small').allTextContents(), ['4 more this week', 'None started or finished this week', '4 fewer this week']);
+  assert.equal(await page.innerText('h1'), '50% of components and pages are fully on SCSS');
+  assert.match(await page.innerText('p.pace'), /^About 5 more weeks to go, finishing around January 2027/);
+  assert.deepEqual(await page.locator('.keys:visible small').allTextContents(), ['4 more this week', 'None started or finished this week', '4 fewer this week']);
   assert.match(await page.textContent('#checked'), /^Last checked today at 12:00\. Updates approximately every 30 minutes\.$/);
   assert.equal(await page.locator('.wall button').count(), components.length);
   assert.deepEqual(page.outside, []);
@@ -177,6 +177,39 @@ test('everything that takes focus has the same outline', async () => {
     await page.locator('.wall button').first().press('Enter');
     assert.equal(await page.locator('.menu a:focus-visible').first().evaluate((a) => getComputedStyle(a).outlineColor), color);
   }
+});
+
+test('changes once everything is done, then once Emotion is gone', async () => {
+  const all = {...numbers(weeks(40, 30, 12, 0)), components: components.map((c) => ({...c, status: 'Done', style_lines: 0, plan_note: '', reviews: [], converted: true}))};
+  const last = await open({...all, emotion_packages: ['@emotion/react'], finished: null});
+  assert.equal(await last.innerText('h1'), 'Every component and page is on SCSS');
+  assert.deepEqual(await last.locator('.packages li').allTextContents(), ['@emotion/react']);
+  const page = await open({...all, emotion_packages: [], finished: '2026-12-18'});
+  assert.equal(await page.innerText('h1'), 'Simorgh is fully on SCSS');
+  assert.equal(await page.innerText('.pace:visible'), '40 components and pages, finished on 18 December 2026.');
+  assert.deepEqual(await page.locator('.keys:visible b').allTextContents(), ['3', '6', '18']);
+  assert.doesNotMatch(await page.innerText('.mg'), /Copilot|in review\.|to do|Left to do|Preview/);
+  await page.click('#list summary');
+  assert.equal(await page.locator('#component-table tbody tr').count(), 6);
+  assert.deepEqual(page.errors, []);
+});
+
+test('the preview does not touch the saved numbers', async () => {
+  for (const [preview, headline] of [['finished', 'Simorgh is fully on SCSS'], ['last-step', 'Every component and page is on SCSS']]) {
+    const page = await open(falling, {url: `https://dash.test/?preview=${preview}`});
+    assert.equal(await page.innerText('h1'), headline);
+    assert.equal(await page.isVisible('#preview'), true);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem(savedKey))), falling);
+    await page.addScriptTag({content: fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')});
+    assert.deepEqual(await page.evaluate(async () => (await axe.run()).violations.map((v) => `${v.id}: ${v.nodes[0].html}`)), []);
+    assert.deepEqual(page.errors, []);
+  }
+  assert.equal(await (await open(falling)).isVisible('#preview'), false);
+});
+
+test('only says 100% when nothing is left', async () => {
+  const nearly = numbers([week('2026-12-11', 990, 0, 10), week('2026-12-18', 999, 0, 1)]);
+  assert.match(await (await open(nearly)).innerText('h1'), /^99% of/);
 });
 
 test('month labels do not touch on a phone when the finish is far off', async () => {

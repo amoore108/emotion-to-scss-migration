@@ -209,6 +209,19 @@ class Updating(unittest.TestCase):
         self.assertEqual([h['emotion'] for h in data['history'][1:]], [1, 1, 1])
         self.assertEqual(data['history'][-1]['date'], '2026-12-29')
 
+    def test_finished_once_the_packages_are_gone(self):
+        packages = lambda *names: json.dumps({'dependencies': {name: '1.0.0' for name in names}})
+        self.assertIsNone(self.update('2026-12-18')['emotion_packages'])
+        self.commit({'package.json': packages('react', '@emotion/react'), 'ws-nextjs-app/package.json': packages('next'), f'{CARD}/index.tsx': SCSS})
+        data = self.update('2026-12-21')
+        self.assertEqual((data['emotion_packages'], data['finished']), (['@emotion/react'], None))
+        self.commit({'package.json': packages('react')})
+        self.assertEqual(self.update('2026-12-22')['finished'], '2026-12-22')
+        # The date stays, unless Emotion comes back.
+        self.assertEqual(self.update('2026-12-29')['finished'], '2026-12-22')
+        self.commit({f'{CARD}/index.tsx': STYLED})
+        self.assertIsNone(self.update('2026-12-30')['finished'])
+
     def test_started_and_finished(self):
         self.update('2026-12-18')
         self.commit({f'{CARD}/index.tsx': STYLED + SCSS})
