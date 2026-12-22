@@ -123,7 +123,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .ring{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:2px}
 .mg .wall button:active{opacity:.6}
 .mg .wall .on,.mg .wall :focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
-/* Once the migration is finished, the squares turn green in a wave from the first one. */
+/* Once everything is done, the squares turn green in a wave from the first one. */
 .mg .wall .ripple{animation:ripple .55s ease-out both}
 @keyframes ripple{0%{background:var(--todo);transform:none}45%{background:var(--done);transform:scale(1.22)}100%{background:var(--done);transform:none}}
 /* The square whose menu is open. */
@@ -944,20 +944,22 @@ function pretend(real) {
   next.emotion_packages = next.finished ? [] : real.emotion_packages?.length ? real.emotion_packages : ['cache', 'jest', 'react', 'server', 'styled'].map((name) => `@emotion/${name}`);
   return next;
 }
-// Turns the squares green in a wave, the first time someone sees that the migration is finished. The preview does it every time.
+// Turns the squares green in a wave, the first time someone sees that everything is done, and again
+// when the migration is finished. The preview does it every time.
 const rippledKey = 'migration-rippled', STEP = 35, RIPPLE = 550;
-let rippleStart;
+let rippleStart, rippledStage;
 function ripple() {
-  if (stage() !== 'finished' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (stage() === 'going' || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const now = performance.now();
-  if (rippleStart === undefined) {
+  if (rippledStage !== stage()) {
+    const key = `${rippledKey}-${stage()}`;
     if (!previewing) {
       try {
-        if (localStorage.getItem(rippledKey)) return;
-        localStorage.setItem(rippledKey, 'yes');
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, 'yes');
       } catch { return; }
     }
-    rippleStart = now;
+    rippleStart = now; rippledStage = stage();
   }
   const squares = [...document.querySelectorAll('.wall button')], columns = squares.filter((b) => b.offsetTop === squares[0].offsetTop).length;
   squares.forEach((b, i) => {
@@ -1008,7 +1010,7 @@ setInterval(() => { if (!document.hidden) refresh(); }, 10 * 60 * 1000);
 })();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
-  if (data && rippleStart === undefined) ripple();
+  if (data && rippledStage !== stage()) ripple();
   refresh();
 });
 </script>

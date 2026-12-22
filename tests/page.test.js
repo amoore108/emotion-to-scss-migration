@@ -207,7 +207,7 @@ test('the preview does not touch the saved numbers', async () => {
   assert.equal(await (await open(falling)).isVisible('#preview'), false);
 });
 
-test('the squares ripple once when the migration is finished', async () => {
+test('the squares ripple once when everything is done and once when it is finished', async () => {
   const all = {...numbers(weeks(40, 30, 12, 0)), components: components.map((c) => ({...c, status: 'Done', style_lines: 0, plan_note: '', reviews: [], converted: true})), emotion_packages: [], finished: '2026-12-18'};
   // Counts the squares that start to move.
   const count = () => { window.moved = 0; addEventListener('animationstart', (e) => { if (e.animationName === 'ripple') window.moved++; }); };
@@ -218,17 +218,28 @@ test('the squares ripple once when the migration is finished', async () => {
     await page.addInitScript(count);
     return page;
   };
-  const page = await first(all);
+  // The same browser sees both stages.
+  let current = {...all, emotion_packages: ['@emotion/react'], finished: null};
+  const page = await first(current);
+  await page.route('**/api/data', (route) => route.fulfill({json: current}));
   assert.equal(await moved(page), 6);
+  assert.equal(await moved(page), 0);
+  // It finishes while the page is open.
+  current = all;
+  await page.evaluate(() => refresh());
+  await page.waitForFunction(() => window.moved === 6);
   await page.waitForFunction(() => !document.querySelector('.ripple'));
   assert.equal(await moved(page), 0);
   assert.equal(await moved(await first(all, {reducedMotion: 'reduce'})), 0);
   assert.equal(await moved(await first(falling)), 0);
-  const preview = await first(falling, {url: 'https://dash.test/?preview=finished'});
-  assert.equal(await moved(preview), 6);
-  assert.equal(await moved(preview), 6);
-  assert.equal(await preview.evaluate(() => localStorage.getItem(rippledKey)), null);
-  assert.deepEqual([...page.errors, ...preview.errors], []);
+  for (const name of ['finished', 'last-step']) {
+    const preview = await first(falling, {url: `https://dash.test/?preview=${name}`});
+    assert.equal(await moved(preview), 6);
+    assert.equal(await moved(preview), 6);
+    assert.deepEqual(await preview.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith(rippledKey))), []);
+    assert.deepEqual(preview.errors, []);
+  }
+  assert.deepEqual(page.errors, []);
 });
 
 test('only says 100% when nothing is left', async () => {
