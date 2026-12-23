@@ -1,5 +1,5 @@
 {
- "commit": "a5d39af6b82ba74a607726c42403469f6ce07854",
+ "commit": "95a63e44049aad2909c11d813b9cc32ac071ce38",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -450,6 +450,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": false
+  },
+  {
+   "path": "src/app/components/ImageWithCaption",
+   "component": "ImageWithCaption",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
   },
   {
    "path": "src/app/components/InlineLink",
@@ -2322,23 +2333,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/ImageWithCaption",
-   "component": "ImageWithCaption",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 12,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14851,
-     "effect": "finishes",
-     "opened": "2026-12-16T17:27:13Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/MostRead/Label",
    "component": "MostRead/Label",
    "area": "Components",
@@ -3706,15 +3700,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 101,
+   "done": 102,
    "partly": 29,
-   "emotion": 101,
+   "emotion": 100,
    "total": 231,
    "areas": {
     "Components": {
-     "done": 76,
+     "done": 77,
      "partly": 11,
-     "emotion": 44,
+     "emotion": 43,
      "total": 131
     },
     "Legacy": {
