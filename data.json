@@ -2552,7 +2552,14 @@
    "style_lines": 3,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14904,
+     "effect": "removes",
+     "opened": "2026-12-23T09:51:27Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
