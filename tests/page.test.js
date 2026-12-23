@@ -61,6 +61,7 @@ test('shows the numbers without loading anything from other sites', async () => 
   assert.match(await page.innerText('p.pace'), /^About 5 more weeks to go, finishing around January 2027/);
   assert.deepEqual(await page.locator('.keys:visible small').allTextContents(), ['4 more this week', 'None started or finished this week', '4 fewer this week']);
   assert.match(await page.textContent('#checked'), /^Last checked today at 12:00\. Updates every 15 minutes\.$/);
+  assert.equal(await page.isVisible('h2:text-is("Pick one to migrate")'), true);
   assert.equal(await page.locator('.wall button').count(), components.length);
   assert.deepEqual(page.outside, []);
   assert.deepEqual(page.errors, []);
@@ -188,7 +189,7 @@ test('changes once everything is done, then once Emotion is gone', async () => {
   assert.equal(await page.innerText('h1'), 'Simorgh is fully on SCSS');
   assert.equal(await page.innerText('.pace:visible'), '40 components and pages, finished on 18 December 2026.');
   assert.deepEqual(await page.locator('.keys:visible b').allTextContents(), ['3', '6', '18']);
-  assert.doesNotMatch(await page.innerText('.mg'), /Copilot|in review\.|to do|Left to do|Preview/);
+  assert.doesNotMatch(await page.innerText('.mg'), /Copilot|Pick one|in review\.|to do|Left to do|Preview/);
   await page.click('#list summary');
   assert.equal(await page.locator('#component-table tbody tr').count(), 6);
   assert.deepEqual(page.errors, []);
