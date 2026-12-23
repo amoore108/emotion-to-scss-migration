@@ -1,5 +1,5 @@
 {
- "commit": "e971d8594b7396df4ca8d2d9d73c0a8288f0cbaa",
+ "commit": "ced45f783eeaada0cb3e3d8c2bdd093efcbb1294",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -307,6 +307,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": false
+  },
+  {
+   "path": "src/app/components/EmbedConsentBanner",
+   "component": "EmbedConsentBanner",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
   },
   {
    "path": "src/app/components/Embeds/EmbedError",
@@ -1264,23 +1275,6 @@
      "pull": 14888,
      "effect": "finishes",
      "opened": "2026-12-22T14:38:49Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/EmbedConsentBanner",
-   "component": "EmbedConsentBanner",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 57,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14897,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:26:09Z"
     }
    ],
    "converted": false
@@ -2313,23 +2307,6 @@
    "converted": false
   },
   {
-   "path": "src/app/legacy/psammead/psammead-media-indicator/src",
-   "component": "psammead/psammead-media-indicator/src",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 14,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14899,
-     "effect": "removes",
-     "opened": "2026-12-22T19:09:07Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "ws-nextjs-app/pages/[service]/av-embeds",
    "component": "av-embeds",
    "area": "Next.js app",
@@ -2556,8 +2533,7 @@
     {
      "pull": 14904,
      "effect": "removes",
-     "opened": "2026-12-23T09:51:27Z",
-     "draft": true
+     "opened": "2026-12-23T09:51:27Z"
     }
    ],
    "converted": false
@@ -3748,22 +3724,22 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 97,
-   "partly": 32,
-   "emotion": 103,
-   "total": 232,
+   "done": 98,
+   "partly": 31,
+   "emotion": 102,
+   "total": 231,
    "areas": {
     "Components": {
-     "done": 73,
-     "partly": 13,
+     "done": 74,
+     "partly": 12,
      "emotion": 45,
      "total": 131
     },
     "Legacy": {
      "done": 2,
      "partly": 7,
-     "emotion": 36,
-     "total": 45
+     "emotion": 35,
+     "total": 44
     },
     "Next.js app": {
      "done": 14,
@@ -3785,7 +3761,7 @@
     }
    },
    "started": 3,
-   "finished": 11
+   "finished": 12
   }
  ],
  "plan_notes": {
