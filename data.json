@@ -1,5 +1,5 @@
 {
- "commit": "371247bf798fa7a38e8a7806145cead01f1c6ecc",
+ "commit": "c66ac3c08a60228c9747f582223a1664abf7d6d1",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -289,6 +289,17 @@
   {
    "path": "src/app/components/CallToActionLink/Text",
    "component": "CallToActionLink/Text",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Caption",
+   "component": "Caption",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -1068,6 +1079,17 @@
    "converted": true
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/KeyPoints",
+   "component": "live/[id]/KeyPoints",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/live/[id]/LatestPostButton",
    "component": "live/[id]/LatestPostButton",
    "area": "Next.js app",
@@ -1256,6 +1278,17 @@
    "converted": false
   },
   {
+   "path": "src/app/components/MediaLoader",
+   "component": "MediaLoader",
+   "area": "Components",
+   "status": "Partly",
+   "style_lines": 152,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
    "path": "src/app/components/PortraitVideoCarousel/PortraitVideoPromo",
    "component": "PortraitVideoCarousel/PortraitVideoPromo",
    "area": "Components",
@@ -1402,40 +1435,6 @@
    "lines_note": "",
    "plan_note": "Blocked: renders GridItemLarge from legacy/components/Grid",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/live/[id]/KeyPoints",
-   "component": "live/[id]/KeyPoints",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 39,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14896,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:23:09Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Caption",
-   "component": "Caption",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 33,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14883,
-     "effect": "finishes",
-     "opened": "2026-12-22T13:38:53Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -1623,23 +1622,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/MediaLoader",
-   "component": "MediaLoader",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 175,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14883,
-     "effect": "reduces",
-     "opened": "2026-12-22T13:38:53Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3667,15 +3649,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 110,
-   "partly": 26,
-   "emotion": 95,
+   "done": 112,
+   "partly": 25,
+   "emotion": 94,
    "total": 231,
    "areas": {
     "Components": {
-     "done": 79,
+     "done": 80,
      "partly": 11,
-     "emotion": 42,
+     "emotion": 41,
      "total": 132
     },
     "Legacy": {
@@ -3685,8 +3667,8 @@
      "total": 43
     },
     "Next.js app": {
-     "done": 18,
-     "partly": 5,
+     "done": 19,
+     "partly": 4,
      "emotion": 7,
      "total": 30
     },
@@ -3703,8 +3685,8 @@
      "total": 7
     }
    },
-   "started": 4,
-   "finished": 18
+   "started": 5,
+   "finished": 20
   }
  ],
  "plan_notes": {
