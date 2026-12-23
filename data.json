@@ -1,5 +1,5 @@
 {
- "commit": "c66ac3c08a60228c9747f582223a1664abf7d6d1",
+ "commit": "9554e27530f9ebe73d170d150aa702963fde8566",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -639,6 +639,17 @@
    "converted": true
   },
   {
+   "path": "src/app/components/MediaIndicator",
+   "component": "MediaIndicator",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
    "path": "src/app/components/MyNewsSpinner",
    "component": "MyNewsSpinner",
    "area": "Components",
@@ -780,6 +791,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": true
+  },
+  {
+   "path": "src/app/components/RoundedPlayButton",
+   "component": "RoundedPlayButton",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
   },
   {
    "path": "src/app/components/SaveArticleButton",
@@ -1244,23 +1266,6 @@
    "converted": true
   },
   {
-   "path": "src/app/legacy/containers/EpisodeList",
-   "component": "containers/EpisodeList",
-   "area": "Legacy",
-   "status": "Partly",
-   "style_lines": 168,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14900,
-     "effect": "reduces",
-     "opened": "2026-12-22T19:15:59Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/components/Account/AccountSignInModal",
    "component": "Account/AccountSignInModal",
    "area": "Components",
@@ -1275,6 +1280,17 @@
      "opened": "2026-12-22T14:33:55Z"
     }
    ],
+   "converted": false
+  },
+  {
+   "path": "src/app/legacy/containers/EpisodeList",
+   "component": "containers/EpisodeList",
+   "area": "Legacy",
+   "status": "Partly",
+   "style_lines": 163,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
    "converted": false
   },
   {
@@ -2229,23 +2245,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/legacy/components/OptimoPromos/MediaIndicator",
-   "component": "components/OptimoPromos/MediaIndicator",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 18,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14900,
-     "effect": "removes",
-     "opened": "2026-12-22T19:15:59Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3649,22 +3648,22 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 112,
+   "done": 114,
    "partly": 25,
-   "emotion": 94,
-   "total": 231,
+   "emotion": 93,
+   "total": 232,
    "areas": {
     "Components": {
-     "done": 80,
+     "done": 82,
      "partly": 11,
      "emotion": 41,
-     "total": 132
+     "total": 134
     },
     "Legacy": {
      "done": 2,
      "partly": 7,
-     "emotion": 34,
-     "total": 43
+     "emotion": 33,
+     "total": 42
     },
     "Next.js app": {
      "done": 19,
