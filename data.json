@@ -1,5 +1,5 @@
 {
- "commit": "7aa5d49fa6992493f9750e396bf249132f4a521f",
+ "commit": "371247bf798fa7a38e8a7806145cead01f1c6ecc",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -11,6 +11,39 @@
  ],
  "finished": null,
  "components": [
+  {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2",
+   "area": "Other",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2/components",
+   "area": "Other",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
+   "component": "components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
+   "area": "Other",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
   {
    "path": "src/app/components/ATIAnalytics/amp",
    "component": "ATIAnalytics/amp",
@@ -1068,6 +1101,17 @@
    "converted": true
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/live/[id]/Stream",
+   "component": "live/[id]/Stream",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/liveRadio",
    "component": "liveRadio",
    "area": "Next.js app",
@@ -1395,23 +1439,6 @@
    "converted": false
   },
   {
-   "path": "ws-nextjs-app/pages/[service]/live/[id]/Stream",
-   "component": "live/[id]/Stream",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 29,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14892,
-     "effect": "finishes",
-     "opened": "2026-12-22T15:53:42Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/components/RadioSchedule/StartTime",
    "component": "components/RadioSchedule/StartTime",
    "area": "Legacy",
@@ -1508,23 +1535,6 @@
    "lines_note": "No Emotion styles of its own, but accepts them from other components",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2",
-   "component": "components-webcore/SportDataHeader/head-to-head-v2",
-   "area": "Other",
-   "status": "Emotion",
-   "style_lines": 603,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14870,
-     "effect": "finishes",
-     "opened": "2026-12-21T10:14:30Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -2514,40 +2524,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components",
-   "component": "components-webcore/SportDataHeader/head-to-head-v2/components",
-   "area": "Other",
-   "status": "Emotion",
-   "style_lines": 0,
-   "lines_note": "Uses Emotion styles from another folder",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14870,
-     "effect": "finishes",
-     "opened": "2026-12-21T10:14:30Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "src/app/components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
-   "component": "components-webcore/SportDataHeader/head-to-head-v2/components/sport-badge",
-   "area": "Other",
-   "status": "Emotion",
-   "style_lines": 0,
-   "lines_note": "Uses Emotion styles from another folder",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14870,
-     "effect": "finishes",
-     "opened": "2026-12-21T10:14:30Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3691,9 +3667,9 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 106,
-   "partly": 27,
-   "emotion": 98,
+   "done": 110,
+   "partly": 26,
+   "emotion": 95,
    "total": 231,
    "areas": {
     "Components": {
@@ -3709,8 +3685,8 @@
      "total": 43
     },
     "Next.js app": {
-     "done": 17,
-     "partly": 6,
+     "done": 18,
+     "partly": 5,
      "emotion": 7,
      "total": 30
     },
@@ -3721,14 +3697,14 @@
      "total": 19
     },
     "Other": {
-     "done": 2,
+     "done": 5,
      "partly": 0,
-     "emotion": 5,
+     "emotion": 2,
      "total": 7
     }
    },
    "started": 4,
-   "finished": 17
+   "finished": 18
   }
  ],
  "plan_notes": {
