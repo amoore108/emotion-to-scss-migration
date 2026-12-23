@@ -1998,7 +1998,13 @@
    "style_lines": 40,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14905,
+     "effect": "finishes",
+     "opened": "2026-12-23T11:18:39Z"
+    }
+   ],
    "converted": false
   },
   {
