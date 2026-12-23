@@ -229,7 +229,7 @@ body{margin:0;background:var(--color-bg)}
     <p class="pace" data-draw="pace" hidden></p>
     <p class="pace" data-when="last" hidden><b>Last step: remove Emotion's packages.</b> After that, simorgh is fully on SCSS.</p>
     <p class="pace" data-when="finished" hidden><b><span data-draw="total">—</span> components and pages</b>, finished on <span data-draw="finished">—</span>.</p>
-    <p class="sub hint" id="checked">Checking for updates…</p>
+    <p class="sub hint" id="checked">Updates every 15 minutes.</p>
     <p class="sub hint" id="preview" hidden><b>Preview.</b> The dates and numbers are made up.</p>
     <p class="problem" id="problem" role="status" hidden></p>
     <div class="keys" data-when="going">
@@ -921,27 +921,20 @@ async function refresh() {
   if (data) redraw('oldest');
   try {
     const {checked_at} = await getJson('/api/checked');
-    if (checked_at) {
-      lastChecked = checked_at;
-      try { localStorage.setItem(checkedKey, checked_at); } catch {}
-    }
+    if (checked_at) lastChecked = checked_at;
   } catch (error) {
     console.error(error);
   }
   showChecked();
 }
-// Keep the last time we heard, so a failed lookup doesn't hide it.
-const checkedKey = 'migration-checked';
-let lastChecked = (() => { try { return localStorage.getItem(checkedKey); } catch { return null; } })();
+// When the numbers were last updated. Only mentioned if updates seem to have stopped.
+let lastChecked;
 function showChecked() {
-  if (!lastChecked) {
-    show('checked', "Couldn't find out when this was last checked.");
-    return;
-  }
+  if (!lastChecked) return;
   const date = new Date(lastChecked);
   // Updates run every 15 minutes, so an hour without one means they have stopped.
   const late = Date.now() - date > 60 * 60 * 1000;
-  show('checked', `Last checked ${when(date)}. ${late ? "That's over an hour ago, so updates may have stopped." : 'Updates every 15 minutes.'}`);
+  show('checked', late ? `Last checked ${when(date)}. That's over an hour ago, so updates may have stopped.` : 'Updates every 15 minutes.');
 }
 const when = (date) => {
   const time = {hour: '2-digit', minute: '2-digit'};
@@ -1021,7 +1014,6 @@ function recall() {
 }
 const saved = recall();
 if (saved) render(saved);
-if (lastChecked) showChecked();
 refresh();
 // Updates start every quarter hour and take about a minute, and the numbers are cached for a minute or
 // two. Check every 5 minutes, timed so that one check is 3 minutes after each update starts.

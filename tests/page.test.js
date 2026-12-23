@@ -60,7 +60,7 @@ test('shows the numbers without loading anything from other sites', async () => 
   assert.equal(await page.innerText('h1'), '50% of components and pages are fully on SCSS');
   assert.match(await page.innerText('p.pace'), /^About 5 more weeks to go, finishing around January 2027/);
   assert.deepEqual(await page.locator('.keys:visible small').allTextContents(), ['4 more this week', 'None started or finished this week', '4 fewer this week']);
-  assert.match(await page.textContent('#checked'), /^Last checked today at 12:00\. Updates every 15 minutes\.$/);
+  assert.match(await page.textContent('#checked'), /^Updates every 15 minutes\.$/);
   assert.equal(await page.isVisible('h2:text-is("Pick one to migrate")'), true);
   assert.equal(await page.locator('.wall button').count(), components.length);
   assert.deepEqual(page.outside, []);
@@ -266,6 +266,13 @@ test('the search placeholder is not cut off', async () => {
     });
     assert.ok(spare >= 0, `${spare}px spare at ${width}px`);
   }
+});
+
+test('says when updates seem to have stopped', async () => {
+  const page = await open(falling);
+  await page.route('**/api/checked', (route) => route.fulfill({json: {checked_at: '2026-12-18T11:00:00Z'}}));
+  await page.evaluate(() => refresh());
+  assert.equal(await page.textContent('#checked'), "Last checked today at 11:00. That's over an hour ago, so updates may have stopped.");
 });
 
 test('says how long pull requests have been open', async () => {
