@@ -1,5 +1,5 @@
 {
- "commit": "5cd4798803b9e382ce33d800e0a93668295ce7d3",
+ "commit": "2d88cfb26bcf518f49c867376ba611a1f0b15e5f",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -164,6 +164,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": true
+  },
+  {
+   "path": "src/app/components/Blocks",
+   "component": "Blocks",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
   },
   {
    "path": "src/app/components/BulletedList",
@@ -2498,23 +2509,6 @@
    "converted": false
   },
   {
-   "path": "src/app/legacy/containers/Blocks",
-   "component": "containers/Blocks",
-   "area": "Legacy",
-   "status": "Emotion",
-   "style_lines": 3,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14904,
-     "effect": "removes",
-     "opened": "2026-12-23T09:51:27Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/containers/BulletedList",
    "component": "containers/BulletedList",
    "area": "Legacy",
@@ -3700,22 +3694,22 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 103,
+   "done": 104,
    "partly": 29,
-   "emotion": 99,
+   "emotion": 98,
    "total": 231,
    "areas": {
     "Components": {
-     "done": 78,
+     "done": 79,
      "partly": 11,
      "emotion": 42,
-     "total": 131
+     "total": 132
     },
     "Legacy": {
      "done": 2,
      "partly": 7,
-     "emotion": 35,
-     "total": 44
+     "emotion": 34,
+     "total": 43
     },
     "Next.js app": {
      "done": 15,
