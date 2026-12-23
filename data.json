@@ -1,5 +1,5 @@
 {
- "commit": "95a63e44049aad2909c11d813b9cc32ac071ce38",
+ "commit": "5cd4798803b9e382ce33d800e0a93668295ce7d3",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -428,6 +428,17 @@
    "plan_note": "",
    "reviews": [],
    "converted": false
+  },
+  {
+   "path": "src/app/components/Header/ScriptLink",
+   "component": "Header/ScriptLink",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
   },
   {
    "path": "src/app/components/Heading",
@@ -1812,23 +1823,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/Header/ScriptLink",
-   "component": "Header/ScriptLink",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 74,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14849,
-     "effect": "finishes",
-     "opened": "2026-12-16T17:07:29Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3700,15 +3694,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 102,
+   "done": 103,
    "partly": 29,
-   "emotion": 100,
+   "emotion": 99,
    "total": 231,
    "areas": {
     "Components": {
-     "done": 77,
+     "done": 78,
      "partly": 11,
-     "emotion": 43,
+     "emotion": 42,
      "total": 131
     },
     "Legacy": {
