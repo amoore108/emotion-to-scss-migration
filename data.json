@@ -1,5 +1,5 @@
 {
- "commit": "b9f8c6b841d4f2aeec3d6919e9c9889b8e3ac570",
+ "commit": "7aa5d49fa6992493f9750e396bf249132f4a521f",
  "date": "2026-12-23",
  "plan_readable": true,
  "emotion_packages": [
@@ -1167,6 +1167,17 @@
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/SuccessScreen",
+   "component": "send/[id]/SuccessScreen",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "src/app/legacy/containers/EpisodeList",
    "component": "containers/EpisodeList",
    "area": "Legacy",
@@ -1362,23 +1373,6 @@
      "pull": 14896,
      "effect": "finishes",
      "opened": "2026-12-22T16:23:09Z"
-    }
-   ],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/send/[id]/SuccessScreen",
-   "component": "send/[id]/SuccessScreen",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 38,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14890,
-     "effect": "finishes",
-     "opened": "2026-12-22T15:49:21Z"
     }
    ],
    "converted": false
@@ -3697,8 +3691,8 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-23",
-   "done": 105,
-   "partly": 28,
+   "done": 106,
+   "partly": 27,
    "emotion": 98,
    "total": 231,
    "areas": {
@@ -3715,8 +3709,8 @@
      "total": 43
     },
     "Next.js app": {
-     "done": 16,
-     "partly": 7,
+     "done": 17,
+     "partly": 6,
      "emotion": 7,
      "total": 30
     },
@@ -3734,7 +3728,7 @@
     }
    },
    "started": 4,
-   "finished": 16
+   "finished": 17
   }
  ],
  "plan_notes": {
