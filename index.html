@@ -68,7 +68,9 @@ body{margin:0;background:var(--color-bg)}
 .mg .hint{font-size:14px;margin-bottom:10px;max-width:none}
 .mg .hint b{font-weight:500;color:var(--color-fg)}
 .mg .find{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
+.mg .find h2{margin:0 0 2px}
 .mg .find .hint{margin:0}
+.mg[data-stage=going] .hint{font-size:16px}
 .mg .search{display:flex;align-items:center}
 .mg .found:not(:empty){margin-inline-end:12px}
 .mg .search .field{position:relative}
@@ -245,7 +247,10 @@ body{margin:0;background:var(--color-bg)}
       <ul data-draw="packages"></ul>
     </div>
     <div class="find">
-      <p class="sub hint"><b>Select a square</b> to <span data-when="going">migrate it with Copilot or </span>view its code.</p>
+      <div>
+        <h2 data-when="going">Pick one to migrate</h2>
+        <p class="sub hint"><b>Select a square</b> to <span data-when="going">migrate it with Copilot or </span>view its code.</p>
+      </div>
       <div class="search">
         <span class="found" id="found" role="status"></span>
         <div class="field"><svg class="glass" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input type="search" id="find" placeholder="Component or PR #" autocomplete="off" spellcheck="false" aria-label="Find a component or page by name, path or pull request number" aria-describedby="found"><button type="button" class="clear" id="clear" aria-label="Clear search" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7"/></svg></button></div>
