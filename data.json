@@ -1,6 +1,6 @@
 {
- "commit": "9554e27530f9ebe73d170d150aa702963fde8566",
- "date": "2026-12-23",
+ "commit": "82857a25ec4c76b8f57339978047d5e64f9760d7",
+ "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
   "@emotion/cache",
@@ -1167,6 +1167,17 @@
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/my-news/MyNewsPage",
+   "component": "my-news/MyNewsPage",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/my-news/MyNewsPage/MyNewsPageGuest",
    "component": "my-news/MyNewsPage/MyNewsPageGuest",
    "area": "Next.js app",
@@ -1349,23 +1360,6 @@
    "converted": false
   },
   {
-   "path": "ws-nextjs-app/pages/[service]/my-news/MyNewsPage",
-   "component": "my-news/MyNewsPage",
-   "area": "Next.js app",
-   "status": "Partly",
-   "style_lines": 85,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14898,
-     "effect": "finishes",
-     "opened": "2026-12-22T16:26:14Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "ws-nextjs-app/pages/[service]/send/[id]/FormScreen",
    "component": "send/[id]/FormScreen",
    "area": "Next.js app",
@@ -1505,7 +1499,14 @@
    "style_lines": 17,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14915,
+     "effect": "finishes",
+     "opened": "2026-12-24T07:45:49Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1527,7 +1528,14 @@
    "style_lines": 13,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14916,
+     "effect": "finishes",
+     "opened": "2026-12-24T07:52:59Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -3677,8 +3685,8 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 114,
-   "partly": 25,
+   "done": 115,
+   "partly": 24,
    "emotion": 93,
    "total": 232,
    "areas": {
@@ -3695,8 +3703,8 @@
      "total": 42
     },
     "Next.js app": {
-     "done": 19,
-     "partly": 4,
+     "done": 20,
+     "partly": 3,
      "emotion": 7,
      "total": 30
     },
@@ -3714,7 +3722,7 @@
     }
    },
    "started": 5,
-   "finished": 20
+   "finished": 21
   }
  ],
  "plan_notes": {
