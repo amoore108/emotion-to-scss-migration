@@ -1,5 +1,5 @@
 {
- "commit": "2b5aa2f913d7f1bdf9d934a65d023be6d16422ff",
+ "commit": "9b576c6135bfde5ec7dd25afc00542dc4b6f7829",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -1013,6 +1013,28 @@
    "converted": true
   },
   {
+   "path": "src/app/pages/ArticlePage/ArticleMessageBanner",
+   "component": "ArticlePage/ArticleMessageBanner",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
+   "component": "ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
+   "area": "Pages",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "src/app/pages/HomePage/HomePageElectionBanner",
    "component": "HomePage/HomePageElectionBanner",
    "area": "Pages",
@@ -1481,23 +1503,6 @@
    "converted": false
   },
   {
-   "path": "src/app/pages/ArticlePage/ArticleMessageBanner",
-   "component": "ArticlePage/ArticleMessageBanner",
-   "area": "Pages",
-   "status": "Partly",
-   "style_lines": 17,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14915,
-     "effect": "finishes",
-     "opened": "2026-12-24T07:45:49Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/components/RadioSchedule/ScheduleItemHeader",
    "component": "components/RadioSchedule/ScheduleItemHeader",
    "area": "Legacy",
@@ -1506,23 +1511,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/pages/ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
-   "component": "ArticlePage/PagePromoSections/TopStoriesSection/TopStoriesItem",
-   "area": "Pages",
-   "status": "Partly",
-   "style_lines": 13,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14916,
-     "effect": "finishes",
-     "opened": "2026-12-24T07:52:59Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -1688,7 +1676,14 @@
    "style_lines": 133,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14924,
+     "effect": "finishes",
+     "opened": "2026-12-24T10:46:51Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -3653,8 +3648,8 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 116,
-   "partly": 22,
+   "done": 118,
+   "partly": 20,
    "emotion": 93,
    "total": 231,
    "areas": {
@@ -3677,8 +3672,8 @@
      "total": 30
     },
     "Pages": {
-     "done": 6,
-     "partly": 3,
+     "done": 8,
+     "partly": 1,
      "emotion": 10,
      "total": 19
     },
@@ -3690,7 +3685,7 @@
     }
    },
    "started": 5,
-   "finished": 23
+   "finished": 25
   }
  ],
  "plan_notes": {
