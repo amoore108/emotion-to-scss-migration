@@ -1,5 +1,5 @@
 {
- "commit": "40a9d0d468d8ef29058091eaa819f3a8c244ff0a",
+ "commit": "2b5aa2f913d7f1bdf9d934a65d023be6d16422ff",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -674,17 +674,6 @@
   {
    "path": "src/app/components/MyNewsSpinner",
    "component": "MyNewsSpinner",
-   "area": "Components",
-   "status": "Done",
-   "style_lines": 0,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/NielsenAnalytics/Amp",
-   "component": "NielsenAnalytics/Amp",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -3664,16 +3653,16 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 117,
+   "done": 116,
    "partly": 22,
    "emotion": 93,
-   "total": 232,
+   "total": 231,
    "areas": {
     "Components": {
-     "done": 84,
+     "done": 83,
      "partly": 9,
      "emotion": 41,
-     "total": 134
+     "total": 133
     },
     "Legacy": {
      "done": 2,
