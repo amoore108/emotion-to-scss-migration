@@ -1,5 +1,5 @@
 {
- "commit": "24bff4801d7f824d7269dcdf6bff244a1c531abe",
+ "commit": "cec33c21e7627915ea35aa2be5d5c4fd3f886176",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -388,6 +388,17 @@
   {
    "path": "src/app/components/Embeds/EmbedError",
    "component": "Embeds/EmbedError",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Embeds/EmbedHtml",
+   "component": "Embeds/EmbedHtml",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -2044,23 +2055,6 @@
    "converted": false
   },
   {
-   "path": "src/app/components/Embeds/EmbedHtml",
-   "component": "Embeds/EmbedHtml",
-   "area": "Components",
-   "status": "Emotion",
-   "style_lines": 37,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14927,
-     "effect": "finishes",
-     "opened": "2026-12-24T11:24:39Z"
-    }
-   ],
-   "converted": false
-  },
-  {
    "path": "src/app/legacy/containers/Gist",
    "component": "containers/Gist",
    "area": "Legacy",
@@ -3653,15 +3647,15 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 119,
+   "done": 120,
    "partly": 20,
-   "emotion": 92,
+   "emotion": 91,
    "total": 231,
    "areas": {
     "Components": {
-     "done": 83,
+     "done": 84,
      "partly": 9,
-     "emotion": 41,
+     "emotion": 40,
      "total": 133
     },
     "Legacy": {
