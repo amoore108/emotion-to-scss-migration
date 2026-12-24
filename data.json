@@ -1277,8 +1277,7 @@
     {
      "pull": 14913,
      "effect": "reduces",
-     "opened": "2026-12-24T06:33:27Z",
-     "draft": true
+     "opened": "2026-12-24T06:33:27Z"
     },
     {
      "pull": 14886,
@@ -1322,8 +1321,7 @@
     {
      "pull": 14913,
      "effect": "reduces",
-     "opened": "2026-12-24T06:33:27Z",
-     "draft": true
+     "opened": "2026-12-24T06:33:27Z"
     }
    ],
    "converted": false
@@ -1555,8 +1553,7 @@
     {
      "pull": 14914,
      "effect": "finishes",
-     "opened": "2026-12-24T06:45:39Z",
-     "draft": true
+     "opened": "2026-12-24T06:45:39Z"
     }
    ],
    "converted": false
@@ -1573,8 +1570,7 @@
     {
      "pull": 14913,
      "effect": "finishes",
-     "opened": "2026-12-24T06:33:27Z",
-     "draft": true
+     "opened": "2026-12-24T06:33:27Z"
     }
    ],
    "converted": false
@@ -1635,8 +1631,7 @@
     {
      "pull": 14913,
      "effect": "reduces",
-     "opened": "2026-12-24T06:33:27Z",
-     "draft": true
+     "opened": "2026-12-24T06:33:27Z"
     }
    ],
    "converted": false
