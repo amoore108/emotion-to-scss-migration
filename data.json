@@ -1680,8 +1680,7 @@
     {
      "pull": 14924,
      "effect": "finishes",
-     "opened": "2026-12-24T10:46:51Z",
-     "draft": true
+     "opened": "2026-12-24T10:46:51Z"
     }
    ],
    "converted": false
@@ -2041,7 +2040,14 @@
    "style_lines": 37,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14927,
+     "effect": "finishes",
+     "opened": "2026-12-24T11:24:39Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -2234,7 +2240,13 @@
    "style_lines": 21,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14926,
+     "effect": "finishes",
+     "opened": "2026-12-24T11:18:08Z"
+    }
+   ],
    "converted": false
   },
   {
