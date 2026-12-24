@@ -1275,6 +1275,12 @@
    "plan_note": "",
    "reviews": [
     {
+     "pull": 14913,
+     "effect": "reduces",
+     "opened": "2026-12-24T06:33:27Z",
+     "draft": true
+    },
+    {
      "pull": 14886,
      "effect": "finishes",
      "opened": "2026-12-22T14:33:55Z"
@@ -1312,7 +1318,14 @@
    "style_lines": 126,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14913,
+     "effect": "reduces",
+     "opened": "2026-12-24T06:33:27Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1549,7 +1562,14 @@
    "style_lines": 0,
    "lines_note": "No Emotion styles of its own, but accepts them from other components",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14913,
+     "effect": "finishes",
+     "opened": "2026-12-24T06:33:27Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
@@ -1604,7 +1624,14 @@
    "style_lines": 229,
    "lines_note": "",
    "plan_note": "Deferred: largest components",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14913,
+     "effect": "reduces",
+     "opened": "2026-12-24T06:33:27Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
