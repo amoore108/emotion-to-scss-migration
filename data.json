@@ -1,5 +1,5 @@
 {
- "commit": "9b576c6135bfde5ec7dd25afc00542dc4b6f7829",
+ "commit": "24bff4801d7f824d7269dcdf6bff244a1c531abe",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -1299,6 +1299,17 @@
    "converted": false
   },
   {
+   "path": "ws-nextjs-app/pages/[service]/send/[id]/SubmitButton",
+   "component": "send/[id]/SubmitButton",
+   "area": "Next.js app",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
    "path": "ws-nextjs-app/pages/[service]/send/[id]/SuccessScreen",
    "component": "send/[id]/SuccessScreen",
    "area": "Next.js app",
@@ -2229,23 +2240,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "ws-nextjs-app/pages/[service]/send/[id]/SubmitButton",
-   "component": "send/[id]/SubmitButton",
-   "area": "Next.js app",
-   "status": "Emotion",
-   "style_lines": 21,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14926,
-     "effect": "finishes",
-     "opened": "2026-12-24T11:18:08Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3659,9 +3653,9 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 118,
+   "done": 119,
    "partly": 20,
-   "emotion": 93,
+   "emotion": 92,
    "total": 231,
    "areas": {
     "Components": {
@@ -3677,9 +3671,9 @@
      "total": 42
     },
     "Next.js app": {
-     "done": 20,
+     "done": 21,
      "partly": 3,
-     "emotion": 7,
+     "emotion": 6,
      "total": 30
     },
     "Pages": {
