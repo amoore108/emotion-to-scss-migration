@@ -1,5 +1,5 @@
 {
- "commit": "9d2f6966e24b6b298d4572610e2c2148d4236de0",
+ "commit": "40a9d0d468d8ef29058091eaa819f3a8c244ff0a",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -80,6 +80,17 @@
   {
    "path": "src/app/components/Account/AccountPromotionalBanner",
    "component": "Account/AccountPromotionalBanner",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/Account/AccountSignInModal",
+   "component": "Account/AccountSignInModal",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -1286,28 +1297,6 @@
    "plan_note": "",
    "reviews": [],
    "converted": true
-  },
-  {
-   "path": "src/app/components/Account/AccountSignInModal",
-   "component": "Account/AccountSignInModal",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 164,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14913,
-     "effect": "reduces",
-     "opened": "2026-12-24T06:33:27Z"
-    },
-    {
-     "pull": 14886,
-     "effect": "finishes",
-     "opened": "2026-12-22T14:33:55Z"
-    }
-   ],
-   "converted": false
   },
   {
    "path": "src/app/legacy/containers/EpisodeList",
@@ -3675,14 +3664,14 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 116,
-   "partly": 23,
+   "done": 117,
+   "partly": 22,
    "emotion": 93,
    "total": 232,
    "areas": {
     "Components": {
-     "done": 83,
-     "partly": 10,
+     "done": 84,
+     "partly": 9,
      "emotion": 41,
      "total": 134
     },
@@ -3712,7 +3701,7 @@
     }
    },
    "started": 5,
-   "finished": 22
+   "finished": 23
   }
  ],
  "plan_notes": {
