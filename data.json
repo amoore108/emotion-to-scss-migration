@@ -1551,7 +1551,14 @@
    "style_lines": 0,
    "lines_note": "No Emotion styles of its own, but reads the theme from Emotion",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14914,
+     "effect": "finishes",
+     "opened": "2026-12-24T06:45:39Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
