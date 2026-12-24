@@ -1,5 +1,5 @@
 {
- "commit": "82857a25ec4c76b8f57339978047d5e64f9760d7",
+ "commit": "bd20866b49f1249d6e93d170613970b57663b723",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -454,6 +454,17 @@
   {
    "path": "src/app/components/Fragment",
    "component": "Fragment",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": true
+  },
+  {
+   "path": "src/app/components/FrostedGlassPromo",
+   "component": "FrostedGlassPromo",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -1545,23 +1556,6 @@
    "lines_note": "",
    "plan_note": "",
    "reviews": [],
-   "converted": false
-  },
-  {
-   "path": "src/app/components/FrostedGlassPromo",
-   "component": "FrostedGlassPromo",
-   "area": "Components",
-   "status": "Partly",
-   "style_lines": 0,
-   "lines_note": "No Emotion styles of its own, but reads the theme from Emotion",
-   "plan_note": "",
-   "reviews": [
-    {
-     "pull": 14914,
-     "effect": "finishes",
-     "opened": "2026-12-24T06:45:39Z"
-    }
-   ],
    "converted": false
   },
   {
@@ -3683,14 +3677,14 @@
   {
    "week": "2026-12-25",
    "date": "2026-12-24",
-   "done": 115,
-   "partly": 24,
+   "done": 116,
+   "partly": 23,
    "emotion": 93,
    "total": 232,
    "areas": {
     "Components": {
-     "done": 82,
-     "partly": 11,
+     "done": 83,
+     "partly": 10,
      "emotion": 41,
      "total": 134
     },
@@ -3720,7 +3714,7 @@
     }
    },
    "started": 5,
-   "finished": 21
+   "finished": 22
   }
  ],
  "plan_notes": {
