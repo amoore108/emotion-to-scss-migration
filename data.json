@@ -1,5 +1,5 @@
 {
- "commit": "cec33c21e7627915ea35aa2be5d5c4fd3f886176",
+ "commit": "4670ed59561653dbd0831eeca26d62be6143479a",
  "date": "2026-12-24",
  "plan_readable": true,
  "emotion_packages": [
@@ -443,6 +443,17 @@
   {
    "path": "src/app/components/ErrorMain",
    "component": "ErrorMain",
+   "area": "Components",
+   "status": "Done",
+   "style_lines": 0,
+   "lines_note": "",
+   "plan_note": "",
+   "reviews": [],
+   "converted": false
+  },
+  {
+   "path": "src/app/components/FauxHeadline",
+   "component": "FauxHeadline",
    "area": "Components",
    "status": "Done",
    "style_lines": 0,
@@ -967,17 +978,6 @@
    "plan_note": "",
    "reviews": [],
    "converted": false
-  },
-  {
-   "path": "src/app/legacy/containers/FauxHeadline",
-   "component": "containers/FauxHeadline",
-   "area": "Legacy",
-   "status": "Done",
-   "style_lines": 0,
-   "lines_note": "",
-   "plan_note": "",
-   "reviews": [],
-   "converted": true
   },
   {
    "path": "src/app/legacy/containers/Headings",
@@ -2062,7 +2062,13 @@
    "style_lines": 37,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14922,
+     "effect": "removes",
+     "opened": "2026-12-24T10:04:19Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2470,7 +2476,13 @@
    "style_lines": 5,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14922,
+     "effect": "removes",
+     "opened": "2026-12-24T10:04:19Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -2503,7 +2515,13 @@
    "style_lines": 3,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14922,
+     "effect": "removes",
+     "opened": "2026-12-24T10:04:19Z"
+    }
+   ],
    "converted": false
   },
   {
@@ -3653,16 +3671,16 @@
    "total": 231,
    "areas": {
     "Components": {
-     "done": 84,
+     "done": 85,
      "partly": 9,
      "emotion": 40,
-     "total": 133
+     "total": 134
     },
     "Legacy": {
-     "done": 2,
+     "done": 1,
      "partly": 7,
      "emotion": 33,
-     "total": 42
+     "total": 41
     },
     "Next.js app": {
      "done": 21,
