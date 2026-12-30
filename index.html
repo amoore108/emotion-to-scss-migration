@@ -44,8 +44,11 @@ body{margin:0;background:var(--color-bg)}
 .mg .key i,.mg .tip i{flex:none;width:11px;height:11px;border-radius:3px;display:inline-block}
 /* Partially migrated sits midway between done and the Emotion grey: done mixed into the background, 63% in light mode and 58% in dark. */
 .mg .i-Done{background:var(--done)}.mg .i-Partly{background:var(--partly)}.mg .i-Emotion{background:var(--todo)}
-.mg .areas{list-style:none;margin:12px 0 0;padding:0}
-.mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 130px;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid var(--color-border-line)}
+/* Filled panels, like the ones on the Simorgh performance fixes page. */
+.mg #stats{--panel:color-mix(in srgb,var(--color-fg) 5%,var(--color-bg));--todo:color-mix(in srgb,var(--color-fg) 20%,var(--color-bg))}
+.mg :is(.areas li,.chart-panel){padding:20px 24px;border-radius:12px;background:var(--panel)}
+.mg .areas{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.mg .areas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 84px;gap:12px 24px;align-items:start}
 /* By area and By week, inside the Progress group, look like the other section headings. */
 .mg h3{font-size:20px;line-height:1.3;font-weight:500;margin:0 0 4px}
 .mg h4{font-size:16px;line-height:1.4;font-weight:500;margin:0}
@@ -54,12 +57,13 @@ body{margin:0;background:var(--color-bg)}
 .mg .areas .sub{font-size:14px}
 .mg code{font-family:"Geist Mono",ui-monospace,monospace;font-size:.88em}
 .mg .areas code{display:block}
-.mg .split{display:flex;gap:2px;height:16px}
+.mg .split{display:flex;gap:2px;height:12px;margin-top:5px}
 .mg .split i{display:block;border-radius:3px;min-width:3px}
-.mg .score{text-align:end;font-variant-numeric:tabular-nums}
+.mg .score{font-variant-numeric:tabular-nums;line-height:1.4}
 .mg .score b{font-weight:500}
+.mg .score small{display:block;font-size:14px;color:var(--color-fg-muted)}
 .mg.loading .split{background:var(--todo);border-radius:3px}
-.mg.loading .areas b[data-draw]{min-width:7em}
+.mg.loading .areas b[data-draw]{min-width:2.4em}
 .mg td small{display:block;font-size:13px;color:var(--color-fg-muted)}
 .mg .name{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-border-line);text-underline-offset:3px;touch-action:manipulation}
 .mg .name:hover{text-decoration-color:currentColor}
@@ -154,7 +158,8 @@ body{margin:0;background:var(--color-bg)}
 .mg .tip b{display:block;font-weight:500}
 .mg .tip.card{width:316px;max-width:100%;padding:6px;border-radius:12px;font-size:15px}
 .mg .tip div{display:flex;gap:7px;align-items:center}
-.mg .chart{min-height:280px;margin-top:16px}
+.mg .chart-panel{margin-top:20px}
+.mg .chart{min-height:280px}
 .mg .chart svg{display:block;width:100%;overflow:visible}
 .mg .chart text{font-size:13px;font-family:var(--font);fill:var(--cds-text-secondary);font-variant-numeric:tabular-nums}
 .mg .chart .grid{stroke:var(--cds-chart-grid)}
@@ -162,7 +167,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .chart .wash{fill:var(--color-fg);opacity:.08}
 .mg .chart .burn{fill:none;stroke:var(--color-fg);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .mg .chart .projection{stroke:var(--color-fg-muted);stroke-width:2;stroke-dasharray:6 5}
-.mg .chart .now{fill:var(--color-fg);stroke:var(--color-bg);stroke-width:2}
+.mg .chart .now{fill:var(--color-fg);stroke:var(--panel);stroke-width:2}
 .mg .chart .now-label{fill:var(--color-fg);font-weight:500}
 .mg .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
 .mg .tabs select{font:inherit;font-size:16px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
@@ -202,7 +207,7 @@ body{margin:0;background:var(--color-bg)}
 .mg .panel-body{padding:0 20px 8px}
 .mg .panel-body>p.sub{margin-top:0}
 @media(prefers-reduced-motion:reduce){.mg .panel>summary::after{transition:none}}
-@media(max-width:620px){.mg .areas li{grid-template-columns:minmax(0,1fr) 125px}.mg .areas .split{grid-row:2;grid-column:1/-1}}
+@media(max-width:620px){.mg :is(.areas li,.chart-panel){padding:16px}.mg .areas li{grid-template-columns:minmax(0,1fr) auto}.mg .areas .split{grid-row:2;grid-column:1/-1;margin-top:0}.mg .score{text-align:end}}
 .mg td .unit{display:none}
 /* On phones each row is the name, then its status and lines, then any notes. */
 @media(max-width:620px){
@@ -305,27 +310,27 @@ body{margin:0;background:var(--color-bg)}
         <li>
           <div><h4>Components</h4><p class="sub">The current focus of the migration plan. <code>src/app/components</code></p></div>
           <div class="split" data-draw="split" data-area="Components"></div>
-          <p class="score"><b data-draw="score" data-area="Components">—</b></p>
+          <p class="score"><b data-draw="score" data-area="Components">—</b><small data-draw="score-of" data-area="Components"></small></p>
         </li>
         <li>
           <div><h4>Legacy</h4><p class="sub">Planned for after components. Some will be deleted rather than converted. <code>src/app/legacy</code></p></div>
           <div class="split" data-draw="split" data-area="Legacy"></div>
-          <p class="score"><b data-draw="score" data-area="Legacy">—</b></p>
+          <p class="score"><b data-draw="score" data-area="Legacy">—</b><small data-draw="score-of" data-area="Legacy"></small></p>
         </li>
         <li>
           <div><h4>Next.js app</h4><p class="sub">Includes live pages, My News and the send form. <code>ws-nextjs-app</code></p></div>
           <div class="split" data-draw="split" data-area="Next.js app"></div>
-          <p class="score"><b data-draw="score" data-area="Next.js app">—</b></p>
+          <p class="score"><b data-draw="score" data-area="Next.js app">—</b><small data-draw="score-of" data-area="Next.js app"></small></p>
         </li>
         <li>
           <div><h4>Pages</h4><p class="sub">Article, home, topic and other page layouts. <code>src/app/pages</code></p></div>
           <div class="split" data-draw="split" data-area="Pages"></div>
-          <p class="score"><b data-draw="score" data-area="Pages">—</b></p>
+          <p class="score"><b data-draw="score" data-area="Pages">—</b><small data-draw="score-of" data-area="Pages"></small></p>
         </li>
         <li>
           <div><h4>Other</h4><p class="sub">Everything else, such as the shared Sport header. <code>src/app</code></p></div>
           <div class="split" data-draw="split" data-area="Other"></div>
-          <p class="score"><b data-draw="score" data-area="Other">—</b></p>
+          <p class="score"><b data-draw="score" data-area="Other">—</b><small data-draw="score-of" data-area="Other"></small></p>
         </li>
       </ul>
     </section>
@@ -333,7 +338,7 @@ body{margin:0;background:var(--color-bg)}
     <section id="trend">
       <h3 id="trend-title" data-when="going">Left to do</h3>
       <p class="sub">Components and pages not fully on SCSS, each week.<span data-draw="projection" hidden> The dashed line carries on at the last 8 weeks' pace.</span></p>
-      <div class="box chart" data-draw="trend"></div>
+      <div class="chart-panel"><div class="box chart" data-draw="trend"></div></div>
     </section>
   </section>
 
@@ -701,7 +706,12 @@ draw('split', (el) => {
 });
 draw('score', (el) => {
   const a = areaTotals(el);
-  el.textContent = `${a.done} of ${a.total} (${a.total ? Math.round(100 * a.done / a.total) : 0}%)`;
+  // Like the headline, it only says 100% when nothing is left.
+  el.textContent = `${a.done === a.total ? 100 : Math.min(99, Math.round(100 * a.done / a.total))}%`;
+});
+draw('score-of', (el) => {
+  const a = areaTotals(el);
+  el.textContent = `${a.done} of ${a.total}`;
 });
 const left = (w) => w.partly + w.emotion;
 // A rough finish date from recent progress, or null when there isn't any. Long enough that a quiet week or two doesn't throw it.
