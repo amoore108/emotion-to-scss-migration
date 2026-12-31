@@ -1748,7 +1748,14 @@
    "style_lines": 109,
    "lines_note": "",
    "plan_note": "",
-   "reviews": [],
+   "reviews": [
+    {
+     "pull": 14937,
+     "effect": "finishes",
+     "opened": "2026-12-31T13:58:48Z",
+     "draft": true
+    }
+   ],
    "converted": false
   },
   {
