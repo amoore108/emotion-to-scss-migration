@@ -3752,6 +3752,48 @@
    },
    "started": 0,
    "finished": 0
+  },
+  {
+   "week": "2027-01-08",
+   "date": "2027-01-02",
+   "done": 120,
+   "partly": 20,
+   "emotion": 91,
+   "total": 231,
+   "areas": {
+    "Components": {
+     "done": 85,
+     "partly": 9,
+     "emotion": 40,
+     "total": 134
+    },
+    "Legacy": {
+     "done": 1,
+     "partly": 7,
+     "emotion": 33,
+     "total": 41
+    },
+    "Next.js app": {
+     "done": 21,
+     "partly": 3,
+     "emotion": 6,
+     "total": 30
+    },
+    "Pages": {
+     "done": 8,
+     "partly": 1,
+     "emotion": 10,
+     "total": 19
+    },
+    "Other": {
+     "done": 5,
+     "partly": 0,
+     "emotion": 2,
+     "total": 7
+    }
+   },
+   "started": 0,
+   "finished": 0
   }
  ],
  "plan_notes": {
@@ -4011,7 +4053,7 @@
   "ws-nextjs-app/pages/[service]/watch/[id]/[live]"
  ],
  "week_start": {
-  "week": "2027-01-01",
+  "week": "2027-01-08",
   "status": {
    "src/app/components-webcore/SportDataHeader/head-to-head-v2": "Done",
    "src/app/components-webcore/SportDataHeader/head-to-head-v2/components": "Done",
